@@ -93,7 +93,20 @@ Bagian dan link menunya baru tampil kalau saklar menyala **dan** ada minimal sat
 - **Database sedang tidak bisa diakses:** pengunjung tetap melihat website versi terakhir yang tersimpan di kode, bukan halaman error.
 - **Website rusak setelah ganti kode:** di Vercel, buka project *suniltolani* > *Deployments*, pilih deployment sebelumnya, klik **Instant Rollback**.
 
-## 11. Batas layanan gratis
+## 11. Siapa yang boleh masuk
+
+Hanya email yang terdaftar di **Pengaturan > Pengguna**. Sekarang isinya cuma akun lo (Admin). Email lain yang mencoba masuk tidak menerima apa-apa.
+
+**Menambah orang:** **Pengaturan > Pengguna > Buat Baru**. Isi nama dan email, isi password sementara apa saja (tidak dipakai, mereka masuk lewat link email), pilih peran, lalu simpan.
+
+| Peran | Boleh |
+| --- | --- |
+| **Editor** | Mengubah, melihat preview dan mempublikasikan isi website |
+| **Admin** | Semua, termasuk menambah dan menghapus pengguna serta menghapus data |
+
+**Mencabut akses:** buka penggunanya, lalu hapus dari menu titik tiga. Link masuk yang belum dipakai ikut tidak berlaku.
+
+## 12. Batas layanan gratis
 
 | Layanan | Batas |
 | --- | --- |
