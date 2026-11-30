@@ -1,17 +1,36 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "regions": ["sin1"],
+  "regions": [
+    "sin1"
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "*": false,
+      "**": false,
+      "main": true
+    }
+  },
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "suniltolani.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "suniltolani.vercel.app"
+        }
+      ],
       "destination": "https://suniltolani.com/",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "suniltolani.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "suniltolani.vercel.app"
+        }
+      ],
       "destination": "https://suniltolani.com/:path*",
       "permanent": true
     }
