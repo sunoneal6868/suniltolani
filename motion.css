@@ -20,16 +20,22 @@ html, body { overflow-x: clip; }
 .motion .lit-word.lit { opacity: 1; }
 
 /* Horizontal venture scene */
-.v-bar { display: none; }
 .v-pin.horizontal .v-stage { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding-top: 3.5rem; }
-.v-pin.horizontal .head { width: 100%; max-width: 1440px; margin: 0 auto clamp(1.5rem, 4vh, 3rem); padding: 0 var(--pad); }
+.v-pin.horizontal { max-width: none; padding-left: 0; padding-right: 0; --edge: calc(max(0px, (100vw - 1440px) / 2) + var(--pad)); }
+.v-pin.horizontal .head { margin-bottom: clamp(1.5rem, 4vh, 3rem); padding: 0 var(--edge); }
 .v-pin.horizontal .head h2 { font-size: clamp(2.4rem, 7vh, 5rem); }
-.v-pin.horizontal ul { display: flex; width: max-content; gap: clamp(2rem, 4vw, 4rem); padding: 0 var(--pad); will-change: transform; }
-.v-pin.horizontal li { flex: none; width: min(48vw, 90vh, 700px); }
+.v-pin.horizontal ul { display: flex; width: max-content; gap: clamp(2rem, 4vw, 4rem); padding: 0 var(--edge); will-change: transform; cursor: grab; -webkit-user-select: none; user-select: none; }
+.v-pin.horizontal ul.dragging, .v-pin.horizontal ul.dragging a { cursor: grabbing; }
+.v-pin.horizontal li { flex: none; width: min(56vw, 96vh, 1100px); }
+.v-pin.horizontal .v-img { will-change: translate, scale; }
 .v-pin.horizontal .v-img { height: 42vh; }
-.v-pin.horizontal .v-bar { display: block; height: 2px; margin: clamp(1.5rem, 4vh, 2.5rem) var(--pad) 0; background: var(--line); }
+.v-pin.horizontal .v-foot { display: flex; align-items: center; gap: 2rem; margin-top: clamp(1.25rem, 3.5vh, 2.25rem); padding: 0 var(--edge); }
+.v-bar { flex: 1; height: 2px; background: var(--line); }
+.v-nav { display: flex; gap: .75rem; }
+.v-nav button { width: 3.25rem; height: 3.25rem; border: 1px solid var(--sand); border-radius: 50%; background: transparent; color: var(--paper); font: 400 1.25rem/1 var(--text); cursor: pointer; transition: background-color .25s, color .25s, opacity .25s; }
+.v-nav button:hover:not(:disabled) { background: var(--paper); color: var(--ink); }
+.v-nav button:disabled { opacity: .3; cursor: default; }
 .v-bar i { display: block; height: 100%; background: var(--sand); transform: scaleX(0); transform-origin: left; }
-.ventures:has(.horizontal) { max-width: none; padding-left: 0; padding-right: 0; }
 
 /* Pointer effects */
 .peek { position: fixed; left: 0; top: 0; z-index: 25; width: 12.5rem; aspect-ratio: 4 / 5; overflow: hidden; pointer-events: none; opacity: 0; scale: .8; rotate: -5deg; transition: opacity .35s, scale .5s var(--ease), rotate .5s var(--ease), translate .25s ease-out; }

@@ -106,15 +106,21 @@
   const pin = $(".v-pin");
   const track = $(".v-pin ul");
   const bar = $(".v-bar i");
+  const stage = $(".v-stage");
+  const cards = $$(".v-pin li");
+  const [prev, next] = $$(".v-nav button");
 
   let travel = 0;
+  let centres = [];
   const measure = () => {
     pin.classList.toggle("horizontal", wide.matches);
     pin.style.height = "";
     track.style.transform = "";
+    cards.forEach((card) => { card.style.opacity = card.firstElementChild.firstElementChild.style.translate = card.firstElementChild.firstElementChild.style.scale = ""; });
     if (!wide.matches) { travel = 0; return; }
-    travel = Math.max(0, track.scrollWidth - window.innerWidth);
+    travel = Math.max(0, track.scrollWidth - root.clientWidth);
     pin.style.height = `${travel + window.innerHeight}px`;
+    centres = cards.map((card) => card.offsetLeft + card.offsetWidth / 2);
   };
 
   let smooth = window.scrollY;
@@ -158,6 +164,17 @@
       const p = clamp((smooth - (pin.getBoundingClientRect().top + y)) / travel);
       track.style.transform = `translate3d(${-p * travel}px, 0, 0)`;
       bar.style.transform = `scaleX(${p})`;
+      prev.disabled = p < 0.005;
+      next.disabled = p > 0.995;
+      // depth: the card in view comes forward, its picture drifting against the direction of travel
+      const half = root.clientWidth / 2;
+      cards.forEach((card, i) => {
+        const away = clamp((centres[i] - p * travel - half) / (half * 2), -1, 1);
+        const picture = card.firstElementChild.firstElementChild;
+        card.style.opacity = 1 - clamp(Math.abs(away) - 0.28) * 0.9;
+        picture.style.translate = `${away * -70}px 0`;
+        picture.style.scale = 1.06 - Math.abs(away) * 0.2;
+      });
     }
 
     frame = smooth === y ? 0 : requestAnimationFrame(draw);
@@ -171,6 +188,66 @@
   document.fonts.ready.then(relayout);
   measure();
   draw();
+
+  /* The rail moves with the page, and also with sideways swipes, dragging and the arrows. */
+  const range = () => {
+    const top = pin.getBoundingClientRect().top + window.scrollY;
+    return [top, top + travel];
+  };
+  const heading = () => (window.__lenis ? window.__lenis.targetScroll : window.scrollY);
+  const goTo = (top) => {
+    if (window.__lenis) window.__lenis.scrollTo(top, { programmatic: false, lerp: 0.12 });
+    else window.scrollTo({ top, behavior: "instant" });
+  };
+
+  stage.addEventListener("wheel", (e) => {
+    if (!travel || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    const box = pin.getBoundingClientRect();
+    if (box.top > window.innerHeight * 0.4 || box.bottom < window.innerHeight * 0.6) return;
+    // keeps the browser from reading the swipe as "back" or "forward"
+    e.preventDefault();
+    e.stopPropagation();
+    const [start, end] = range();
+    const now = heading();
+    const dx = e.deltaX * (e.deltaMode === 1 ? 16 : 1);
+    if ((now < start && dx < 0) || (now > end && dx > 0)) return;
+    goTo(clamp(now + dx, start, end));
+  }, { passive: false });
+
+  let drag = null;
+  track.addEventListener("dragstart", (e) => { if (travel) e.preventDefault(); });
+  track.addEventListener("pointerdown", (e) => {
+    if (!travel || e.pointerType !== "mouse" || e.button !== 0) return;
+    const [start, end] = range();
+    drag = { x: e.clientX, from: clamp(heading(), start, end), start, end, moved: false };
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) < 8) return;
+    drag.moved = true;
+    track.classList.add("dragging");
+    goTo(clamp(drag.from - dx * 1.4, drag.start, drag.end));
+  });
+  const release = () => {
+    if (drag && drag.moved) {
+      // a drag must not open the card it started on
+      const swallow = (e) => { e.preventDefault(); e.stopPropagation(); };
+      track.addEventListener("click", swallow, { capture: true });
+      setTimeout(() => track.removeEventListener("click", swallow, { capture: true }), 50);
+    }
+    track.classList.remove("dragging");
+    drag = null;
+  };
+  window.addEventListener("pointerup", release);
+  window.addEventListener("pointercancel", release);
+
+  [prev, next].forEach((button) => button.addEventListener("click", () => {
+    const [start] = range();
+    const step = travel / Math.max(1, cards.length - 1);
+    const at = Math.round(clamp(heading() - start, 0, travel) / step);
+    goTo(start + clamp((at + Number(button.dataset.step)) * step, 0, travel));
+  }));
 
   // Keyboard users: bring a focused venture into view inside the horizontal scene.
   track.addEventListener("focusin", (e) => {
