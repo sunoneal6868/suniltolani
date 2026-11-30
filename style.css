@@ -113,9 +113,9 @@ em { font-style: italic; }
 .mirror button:hover::before, .mirror button:focus-visible::before { transform: scaleY(1); }
 .mirror button:hover { padding-left: 1rem; }
 .mirror q { font: italic 300 clamp(1.6rem, 3.5vw, 3.3rem)/1.2 var(--display); letter-spacing: -.012em; }
-.mirror span { font-weight: 500; font-size: .98rem; color: var(--sand); white-space: nowrap; }
-.mirror span::after { content: "  \2192"; white-space: pre; }
-.mirror button:hover span { color: var(--paper); }
+.mirror button > span { font-weight: 500; font-size: .98rem; color: var(--sand); white-space: nowrap; }
+.mirror button > span::after { content: "  \2192"; white-space: pre; }
+.mirror button:hover > span { color: var(--paper); }
 
 /* Profile: the paper spread */
 .profile { background: var(--paper); color: var(--ink); padding: var(--section) 0; }
