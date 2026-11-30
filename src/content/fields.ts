@@ -40,6 +40,19 @@ const emphasis = 'Apit kata dengan *bintang* supaya tampil miring.'
 export const withEmphasis = (field: Field): Field => ({ ...field, admin: { description: emphasis } }) as Field
 
 const drafts = { drafts: { autosave: { interval: 1500 } }, maxPerDoc: 30 }
+
+/** The page as visitors will see it, drafts included, beside the form. Signed-in only. */
+const preview = {
+  livePreview: {
+    url: '/preview',
+    breakpoints: [
+      { label: 'HP', name: 'mobile', width: 390, height: 844 },
+      { label: 'Tablet', name: 'tablet', width: 820, height: 1180 },
+      { label: 'Desktop', name: 'desktop', width: 1440, height: 900 },
+    ],
+  },
+  preview: () => '/preview',
+}
 const access = { read: publishedOrTeam, readVersions: editors, create: editors, update: editors, delete: admins }
 
 export const contentCollection = (
@@ -51,7 +64,7 @@ export const contentCollection = (
 ): CollectionConfig => ({
   slug,
   labels,
-  admin: { useAsTitle, group: 'Koleksi', hideAPIURL: true, description: options.about, defaultColumns: [...options.columns, '_status', 'order'] },
+  admin: { useAsTitle, group: 'Koleksi', hideAPIURL: true, description: options.about, defaultColumns: [...options.columns, '_status', 'order'], ...preview },
   access,
   versions: drafts,
   defaultSort: 'order',
@@ -61,7 +74,7 @@ export const contentCollection = (
 export const contentGlobal = (group: 'Halaman' | 'Link' | 'Pengaturan', slug: string, label: string, fields: Field[], description?: string): GlobalConfig => ({
   slug,
   label,
-  admin: { group, hideAPIURL: true, description },
+  admin: { group, hideAPIURL: true, description, ...preview },
   access: { read: publishedOrTeam, readVersions: editors, update: editors },
   versions: { drafts: { autosave: { interval: 1500 } }, max: 30 },
   fields,
