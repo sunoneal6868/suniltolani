@@ -49,3 +49,38 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .progress, .peek { display: none; }
 }
+
+/* Smooth scroll (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* Cursor ring */
+.cursor { position: fixed; left: 0; top: 0; z-index: 45; width: 2.25rem; height: 2.25rem; margin: -1.125rem 0 0 -1.125rem; display: grid; place-items: center; border: 1px solid var(--sand); border-radius: 50%; pointer-events: none; opacity: 0; transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), background-color .3s, border-color .3s, opacity .25s; }
+.cursor.is-ready { opacity: .85; }
+.cursor.is-link { width: 3.5rem; height: 3.5rem; margin: -1.75rem 0 0 -1.75rem; background: rgba(189,167,132,.18); }
+.cursor.is-card { width: 5.25rem; height: 5.25rem; margin: -2.625rem 0 0 -2.625rem; background: var(--paper); border-color: var(--wine); opacity: .96; }
+.cursor.is-card.is-ready span { opacity: 1; }
+.cursor span { font: 600 .85rem var(--text); color: var(--ink); opacity: 0; transition: opacity .2s; }
+.cursor.is-hidden { opacity: 0; }
+/* while the labelled ring is showing, it replaces the pointer so the word stays readable */
+body:has(> .cursor.is-card.is-ready) :is(a, a *, button, button *) { cursor: none; }
+
+/* Rotating badge */
+.badge { position: absolute; z-index: 3; right: clamp(1rem, 2.6vw, 2.75rem); bottom: calc(var(--bar) + 1.25rem); display: grid; place-items: center; width: clamp(6.75rem, 9.5vw, 9.25rem); aspect-ratio: 1; border-radius: 50%; color: var(--paper); text-decoration: none; background: rgba(16,15,14,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .35s, scale .5s var(--ease); animation: rise .8s .6s var(--ease) both; }
+.badge svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 22s linear infinite; }
+.badge text { font: 600 14.5px var(--text); letter-spacing: .12em; text-transform: uppercase; fill: currentColor; }
+.badge span { font-size: 1.75rem; line-height: 1; transition: rotate .5s var(--ease); }
+.badge:hover { background: var(--wine); scale: 1.07; }
+.badge:hover span { rotate: 45deg; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 1040px) {
+  .badge { top: calc(min(44svh, 100vw) - 8.25rem); bottom: auto; width: 5.75rem; right: .75rem; }
+  .badge span { font-size: 1.25rem; }
+}
+@media (max-width: 1040px) and (max-height: 780px) {
+  .badge { top: calc(min(39svh, 100vw) - 8.75rem); width: 5.25rem; }
+}
+@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
+.feature figure a { display: block; }

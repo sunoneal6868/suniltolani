@@ -121,7 +121,7 @@
   let frame = 0;
   const draw = () => {
     const y = window.scrollY;
-    smooth += (y - smooth) * 0.12;
+    smooth += (y - smooth) * (window.__lenis ? 1 : 0.12);
     if (Math.abs(y - smooth) < 0.4) smooth = y;
     const vh = window.innerHeight;
 
@@ -145,7 +145,7 @@
       const box = line.parentElement.getBoundingClientRect();
       const p = clamp((vh - box.top) / (vh + box.height));
       const dir = Number(line.dataset.drift);
-      line.style.transform = `translateX(${dir < 0 ? -p * 35 : -35 + p * 35}%)`;
+      line.style.transform = `translateX(${dir < 0 ? -p * 35 : -35 + p * 35}%) skewX(var(--skew, 0deg))`;
     });
 
     if (quote) {

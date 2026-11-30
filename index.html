@@ -320,7 +320,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link href="https://api.fontshare.com/v2/css?f[]=boska@300,400,401,500&f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=25" />
-  <link rel="stylesheet" href="motion.css?v=16" />
+  <link rel="stylesheet" href="motion.css?v=32" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -353,6 +353,13 @@
         <p class="hero-say">For founders, leaders and teams who feel stuck: life and business coaching, AI consulting that fits real work, and talks that change how a room thinks.</p>
         <p class="hero-proof">25+ years of experience. Author of 4 books. Co-Founder and Host of BigThinkersID.</p>
       </div>
+      <a class="badge" href="#speak" data-open="speak" aria-label="Open for speaking. Invite Sunil to speak">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="badge-circle" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" /></defs>
+          <text><textPath href="#badge-circle" textLength="474" lengthAdjust="spacing">Open for speaking &#183; Invite Sunil &#183;</textPath></text>
+        </svg>
+        <span aria-hidden="true">&#8599;</span>
+      </a>
       <ul class="hero-actions" aria-label="How to work with Sunil">
         <li><a href="#consult" data-open="consult"><b>Consult with me</b><span>Life coaching, business coaching, AI consulting</span></a></li>
         <li><a href="#speak" data-open="speak"><b>Invite me to speak</b><span>Keynotes, workshops, corporate training, podcasts</span></a></li>
@@ -473,7 +480,7 @@
         <p>Life, mindset, spirituality and human consciousness through an unconventional yet practical lens.</p>
       </header>
       <article class="feature">
-        <figure data-reveal><img class="cut cut-gini" src="assets/book-udah-gini-aja.webp" alt="Book: Udah, Gini Aja!" width="1199" height="1312" loading="lazy" /></figure>
+        <figure data-reveal><a href="https://udahginiaja.com/" target="_blank" rel="noopener" tabindex="-1"><img class="cut cut-gini" src="assets/book-udah-gini-aja.webp" alt="Book: Udah, Gini Aja!" width="1199" height="1312" loading="lazy" /></a></figure>
         <div data-reveal>
           <h3>Udah, Gini Aja!</h3>
           <p lang="id">Lebih dari 100 mindset hacks simple yang bisa langsung dipraktekin.</p>
@@ -717,6 +724,8 @@
   </dialog>
 
   <script src="script.js?v=16"></script>
-  <script src="motion.js?v=16"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
+  <script src="smooth.js?v=3"></script>
+  <script src="motion.js?v=30"></script>
 </body>
 </html>
