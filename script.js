@@ -1,4 +1,4 @@
-const WHATSAPP = "6281287770687";
+const WHATSAPP = "6281218182841";
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
@@ -103,12 +103,20 @@ dialog.addEventListener("close", () => {
   if (location.hash.slice(1) in intents) history.replaceState(null, "", location.pathname + location.search);
 });
 
+// Asterisks make text bold inside WhatsApp.
 const compose = (form) => {
-  const lines = [...new FormData(form)]
+  const answers = [...new FormData(form)]
     .map(([label, value]) => [label, String(value).trim()])
     .filter(([, value]) => value)
-    .map(([label, value]) => `${label}: ${value}`);
-  return [`Halo Sunil, ${form.dataset.intent} from suniltolani.com`, "", ...lines].join("\n");
+    .map(([label, value]) => `*${label}:* ${value}`);
+  return [
+    `*${form.dataset.header}*`,
+    "_via suniltolani.com_",
+    "",
+    `Halo Sunil, ${form.dataset.opening}`,
+    "",
+    ...answers,
+  ].join("\n");
 };
 
 $$("#engage form").forEach((form) => {
