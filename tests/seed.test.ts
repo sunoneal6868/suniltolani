@@ -73,7 +73,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing into the Studio', () => {
     expect((await global('page-media')).photo.originalAsset).toBe('bigthinkers-solo.jpg')
     expect((await global('headings')).footerLine).toBe('Question deeply. Live consciously. *Create freely.*')
     const home = await global('home')
-    expect(home.headline.map((l: { text: string }) => l.text)).toEqual(['Hire me to', '*coach,* *consult*', 'or *speak.*'])
+    expect(home.headline.map((l: { text: string }) => l.text)).toEqual(['Coaching,', '*consulting and*', 'speaking.'])
     expect(home.portrait.originalAsset).toBe('portrait.jpg')
     expect(home._status).toBe('published')
   })

@@ -11,14 +11,14 @@ const host = image('bigthinkers-solo.jpg', 708, 941, 'Sunil Tolani hosting at th
 
 /** The live page as it stood when the Studio was introduced. Words are copied, never rewritten. */
 export const seedContent: SiteContent = {
-  modified: '2026-11-30',
+  modified: '2026-12-01',
   site: {
     seoTitle: 'Sunil Tolani | Mindset Hacker, Coach, AI Consultant & Speaker',
-    seoDescription: 'Hire Sunil Tolani, the Mindset Hacker, for life and business coaching, AI consulting and speaking. Author, BigThinkersID host, Satori Triveka founder.',
-    shareTitle: 'Hire Sunil Tolani to coach, consult or speak',
+    seoDescription: 'Sunil Tolani, the Mindset Hacker: life and business coaching, AI consulting and speaking. Author, BigThinkersID host, Satori Triveka founder.',
+    shareTitle: 'Sunil Tolani: coaching, consulting and speaking',
     shareDescription: 'Life and business coaching, AI consulting and speaking. Consult, invite to speak, or collaborate.',
-    shareImageAlt: 'Sunil Tolani, the Mindset Hacker. Hire me to coach, consult or speak.',
-    shareImage: image('og-image.jpg', 1200, 630, 'Sunil Tolani, the Mindset Hacker. Hire me to coach, consult or speak.'),
+    shareImageAlt: 'Sunil Tolani, the Mindset Hacker. Coaching, consulting and speaking.',
+    shareImage: image('og-image.jpg', 1200, 630, 'Sunil Tolani, the Mindset Hacker. Coaching, consulting and speaking.'),
     whatsapp: '6281218182841',
   },
   links: {
@@ -56,12 +56,12 @@ export const seedContent: SiteContent = {
       { label: 'Media', href: '#media' },
       { label: 'Writing', href: '#writing' },
     ],
-    ctaLabel: 'Hire Sunil',
+    ctaLabel: 'Let’s talk',
   },
   home: {
     name: 'Sunil Tolani',
     tagline: 'The Mindset Hacker',
-    headline: [{ text: 'Hire me to' }, { text: '*coach,* *consult*' }, { text: 'or *speak.*' }],
+    headline: [{ text: 'Coaching,' }, { text: '*consulting and*' }, { text: 'speaking.' }],
     intro: 'For founders, leaders and teams who feel stuck: life and business coaching, AI consulting that fits real work, and talks that change how a room thinks.',
     proof: '25+ years of experience. Author of 4 books. Co-Founder and Host of BigThinkersID.',
     heroWord: 'Mindset Hacker',
