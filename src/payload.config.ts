@@ -9,8 +9,11 @@ import { fileURLToPath } from 'url'
 import { loginLinkEndpoints } from './auth/endpoints'
 import { ensureAdmin } from './auth/loginLink'
 import { LoginLinks } from './collections/LoginLinks'
+import { Books, Essays, Gallery, Press, Testimonials, Ventures } from './collections/content'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
+import { EngageForms, Home, Navigation, Profile, SectionsContent, SiteSettings } from './globals'
+import { seedEndpoint } from './seed/run'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const blobToken = process.env.BLOB_READ_WRITE_TOKEN || ''
@@ -23,12 +26,16 @@ export default buildConfig({
     user: Users.slug,
     avatar: 'default',
     // sign-in is by emailed link, so the password form is replaced
-    components: { views: { login: { Component: '/components/studio/EmailLogin#EmailLogin', path: '/login' } } },
+    components: {
+      beforeDashboard: ['/components/studio/SeedButton#SeedButton'],
+      views: { login: { Component: '/components/studio/EmailLogin#EmailLogin', path: '/login' } },
+    },
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' | Sunil Tolani Studio', icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }] },
   },
-  collections: [Media, Users, LoginLinks],
-  endpoints: loginLinkEndpoints,
+  collections: [Testimonials, Books, Ventures, Press, Essays, Gallery, Media, Users, LoginLinks],
+  globals: [Home, Profile, SectionsContent, EngageForms, Navigation, SiteSettings],
+  endpoints: [...loginLinkEndpoints, seedEndpoint],
   email: resendKey
     ? resendAdapter({ apiKey: resendKey, defaultFromAddress: 'studio@suniltolani.com', defaultFromName: 'Sunil Tolani Studio' })
     : undefined,

@@ -33,7 +33,14 @@ export const Media: CollectionConfig = {
       return headers
     },
   },
+  hooks: {
+    beforeChange: [
+      // a replaced photo is no longer the original file, so it loses the special treatment
+      ({ context, data, operation, req }) => (operation === 'update' && req.file && !context.keepOriginal ? { ...data, originalAsset: null } : data),
+    ],
+  },
   fields: [
+    { name: 'originalAsset', type: 'text', index: true, admin: { readOnly: true, position: 'sidebar', description: 'Set for photos that came with the website.' } },
     {
       name: 'alt',
       label: 'What the image shows',

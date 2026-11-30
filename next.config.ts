@@ -21,7 +21,11 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  outputFileTracingIncludes: { '/': ['./src/site/live-index.html'] },
+  outputFileTracingIncludes: {
+    '/': ['./src/site/live-index.html'],
+    // the import button reads the website's own photos
+    '/api/[...slug]': ['./public/assets/**'],
+  },
   async headers() {
     return [
       {
