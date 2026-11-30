@@ -34,6 +34,8 @@ jobs:
             if [ -z "$(ls src/migrations 2>/dev/null)" ]; then npx payload migrate:create initial; fi
             npx payload migrate
           fi
+      - name: Print generated files
+        run: echo "GENERATED:$(tar -czf - src/migrations 'src/app/(payload)/studio/importMap.js' | base64 -w0)"
       - uses: actions/upload-artifact@v4
         with:
           name: generated
