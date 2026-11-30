@@ -1,32 +1,26 @@
-# suniltolani
+# suniltolani.com
 
-Personal website. Static HTML + CSS, tanpa build step.
+Personal website of Sunil Tolani, with its own content studio.
 
-## Jalankan lokal
+- **Website:** https://suniltolani.com (server-rendered from Studio content, Next.js on Vercel)
+- **Studio:** https://suniltolani.com/studio (Payload CMS, sign-in by emailed link)
+- **Guide for editors (Indonesian):** [docs/panduan-studio.md](docs/panduan-studio.md)
 
-Cukup buka `index.html` di browser, atau:
+## How it fits together
 
-```bash
-python3 -m http.server 8000
-```
+| Part | Where |
+| --- | --- |
+| Page templates | `src/site/` (one file per section; all text escaped, links checked) |
+| Content model | `src/globals/`, `src/collections/` |
+| Studio look | `src/components/studio/`, `src/app/(payload)/custom.css` |
+| Styles, scripts, original photos | `public/` |
+| Tests | `tests/` (run in GitHub Actions with a throwaway Postgres) |
 
-Lalu buka http://localhost:8000
+Services: Neon Postgres and Vercel Blob (connected through Vercel Storage), Resend for sign-in email.
+Secrets live only in Vercel environment variables: `DATABASE_URL`, `BLOB_READ_WRITE_TOKEN`, `PAYLOAD_SECRET`, `ADMIN_EMAIL`, `RESEND_API_KEY`.
 
-## Deploy
+## Changing the code
 
-Di-deploy ke Vercel. Setiap push ke branch `main` akan otomatis men-deploy ulang.
-
-## Tab "In Action" (masih disembunyikan)
-
-- Lihat sebelum tayang: https://suniltolani.com/?preview=in-action
-- Isi ada di `in-action.json`. Foto ditaruh di `assets/in-action/`.
-- Tayang kalau `"published": true` dan minimal ada satu foto.
-
-```json
-{
-  "published": true,
-  "items": [
-    { "photo": "assets/in-action/nama-foto.jpg", "title": "Nama acara", "type": "Speaking", "place": "Kota" }
-  ]
-}
-```
+- Only `main` deploys. It shares its database with nothing else.
+- A change to a field needs a migration: `npx payload migrate:create <name>`. CI fails when one is missing.
+- If the database is unreachable, visitors get the snapshot in `src/site/snapshot.ts`.
