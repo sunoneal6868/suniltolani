@@ -46,6 +46,8 @@ describe.skipIf(!process.env.DATABASE_URL)('accounts', () => {
   let payload: Payload
   beforeAll(async () => {
     payload = await getPayload({ config })
+    // other test files share this throwaway database
+    await payload.delete({ collection: 'users', where: { id: { exists: true } } })
   }, 120_000)
 
   const person = (email: string) => ({ name: 'Test person', email, password: 'test-only-password-1' })
