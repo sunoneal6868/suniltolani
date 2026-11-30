@@ -13,19 +13,28 @@ export const photo = (name: string, label: string, required = true, description?
   required,
   admin: { description },
 })
-export const list = (name: string, label: string, fields: Field[], rows?: { min?: number; max?: number }): Field => ({
+/** Presentation only: rows and unnamed tabs never change what is stored. */
+export const row = (...fields: Field[]): Field => ({ type: 'row', fields })
+export const wide = (field: Field, width: string): Field => ({ ...field, admin: { ...(field as { admin?: object }).admin, width } }) as Field
+export const tabs = (...entries: [string, Field[]][]): Field => ({ type: 'tabs', tabs: entries.map(([label, fields]) => ({ label, fields })) })
+
+/** A list opens as one line per row, named after what is in it. `item` is the word on the add button. */
+export const list = (name: string, label: string, item: string, fields: Field[], rows?: { min?: number; max?: number }): Field => ({
   name,
   label,
   type: 'array',
+  labels: { singular: item, plural: item },
+  admin: { initCollapsed: true, components: { RowLabel: '/components/studio/RowLabel#RowLabel' } },
   fields,
   minRows: rows?.min,
   maxRows: rows?.max,
 })
 export const group = (name: string, label: string, fields: Field[]): Field => ({ name, label, type: 'group', fields })
-export const link = (name: string, label: string): Field => group(name, label, [text('label', 'Tulisan yang tampil', 60), text('url', 'Alamat link', 600)])
-export const links = (name: string, label: string): Field => list(name, label, [text('label', 'Tulisan yang tampil', 60), text('url', 'Alamat link', 600)])
-export const titled = (name: string, label: string, rows?: { min?: number; max?: number }): Field =>
-  list(name, label, [text('title', 'Judul', 60), long('text', 'Teks', 300)], rows)
+const linkFields = (): Field[] => [row(wide(text('label', 'Tulisan yang tampil', 60), '35%'), wide(text('url', 'Alamat link', 600), '65%'))]
+export const link = (name: string, label: string): Field => group(name, label, linkFields())
+export const links = (name: string, label: string): Field => list(name, label, 'Link', linkFields())
+export const titled = (name: string, label: string, item: string, bounds?: { min?: number; max?: number }): Field =>
+  list(name, label, item, [text('title', 'Judul', 60), long('text', 'Teks', 300)], bounds)
 
 const emphasis = 'Apit kata dengan *bintang* supaya tampil miring.'
 export const withEmphasis = (field: Field): Field => ({ ...field, admin: { description: emphasis } }) as Field
@@ -37,11 +46,12 @@ export const contentCollection = (
   slug: string,
   labels: { singular: string; plural: string },
   useAsTitle: string,
+  options: { about: string; columns: string[] },
   fields: Field[],
 ): CollectionConfig => ({
   slug,
   labels,
-  admin: { useAsTitle, group: 'Koleksi', hideAPIURL: true },
+  admin: { useAsTitle, group: 'Koleksi', hideAPIURL: true, description: options.about, defaultColumns: [...options.columns, '_status', 'order'] },
   access,
   versions: drafts,
   defaultSort: 'order',

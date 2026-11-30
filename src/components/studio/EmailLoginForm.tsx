@@ -35,7 +35,7 @@ export function EmailLoginForm() {
     return <p role="status">Kalau alamat itu terdaftar, link masuk sudah dikirim. Cek inbox (dan folder spam). Link berlaku 15 menit.</p>
 
   return (
-    <form onSubmit={submit} style={{ display: 'grid', gap: '1rem' }}>
+    <form onSubmit={submit} className="studio-login__form">
       {step === 'failed' && <p role="alert">Link sudah dipakai atau kedaluwarsa. Minta link baru.</p>}
       {step === 'offline' && <p role="alert">Tidak bisa menghubungi Studio. Coba lagi.</p>}
       <label htmlFor="email">Email</label>
@@ -46,7 +46,6 @@ export function EmailLoginForm() {
         autoComplete="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        style={{ padding: '0.75rem', background: 'var(--theme-input-bg)', color: 'var(--theme-text)', border: '1px solid var(--theme-elevation-150)' }}
       />
       <button type="submit" className="btn btn--style-primary btn--size-large" disabled={step === 'sending'}>
         {step === 'sending' ? 'Mengirim…' : 'Kirim link masuk'}

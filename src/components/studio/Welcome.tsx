@@ -2,16 +2,19 @@ import Link from 'next/link'
 import type { Payload, TypedUser } from 'payload'
 import React from 'react'
 
+import { EXTRA_ICONS, ICONS } from '../../studio/icons'
 import { MODULES } from '../../studio/modules'
+import { Icon } from './Icon'
 import { SeedButton } from './SeedButton'
 
 type Props = { payload: Payload; user?: TypedUser | null }
 
 const shortcuts = [
-  ['Upload gambar', '/studio/collections/media/create'],
-  ['Tambah testimoni', '/studio/collections/testimonials/create'],
-  ['Tambah foto In Action', '/studio/collections/gallery/create'],
-] as const
+  { title: 'Ganti judul utama', text: 'Baris besar di atas website', href: '/studio/globals/home', icon: ICONS['globals/home'] },
+  { title: 'Upload gambar', text: 'Foto atau logo baru', href: '/studio/collections/media/create', icon: EXTRA_ICONS.upload },
+  { title: 'Tambah testimoni', text: 'Kutipan klien baru', href: '/studio/collections/testimonials/create', icon: ICONS['collections/testimonials'] },
+  { title: 'Tambah foto In Action', text: 'Speaking atau workshop', href: '/studio/collections/gallery/create', icon: ICONS['collections/gallery'] },
+]
 
 export async function Welcome({ payload, user }: Props) {
   const counts = new Map<string, number>()
@@ -29,20 +32,36 @@ export async function Welcome({ payload, user }: Props) {
 
   return (
     <div className="welcome gutter--left gutter--right">
-      <header className="welcome__head">
-        <h1>Selamat datang{name && name !== 'Admin' ? `, ${name}` : ', Sunil'}</h1>
-        <p>Pilih bagian yang mau diubah. Perubahan baru tampil setelah di-Publish.</p>
-        <nav className="welcome__shortcuts" aria-label="Pintasan">
-          {shortcuts.map(([label, href]) => (
-            <Link key={href} href={href} className="welcome__button">
-              {label}
-            </Link>
-          ))}
-          <a href="https://suniltolani.com" target="_blank" rel="noopener" className="welcome__button welcome__button--quiet">
-            Lihat website
-          </a>
-        </nav>
+      <header className="welcome__hero">
+        <div>
+          <p className="welcome__eyebrow">suniltolani.com</p>
+          <h1>Selamat datang, {name && name !== 'Admin' ? name : 'Sunil'}</h1>
+          <ol className="welcome__steps">
+            <li>Pilih bagian</li>
+            <li>Ubah teks atau gambar</li>
+            <li>Klik Publikasikan</li>
+          </ol>
+        </div>
+        <a href="https://suniltolani.com" target="_blank" rel="noopener" className="welcome__site">
+          Lihat website <Icon paths={EXTRA_ICONS.external} />
+        </a>
       </header>
+
+      <nav aria-label="Aksi cepat">
+        <ul className="welcome__quick">
+          {shortcuts.map((s) => (
+            <li key={s.href}>
+              <Link href={s.href}>
+                <span className="welcome__icon">
+                  <Icon paths={s.icon} />
+                </span>
+                <strong>{s.title}</strong>
+                <span className="welcome__text">{s.text}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       {empty && (
         <section className="welcome__import">
@@ -56,13 +75,20 @@ export async function Welcome({ payload, user }: Props) {
           <h2>
             {m.group} <small>{m.hint}</small>
           </h2>
-          <ul>
+          <ul className="welcome__cards">
             {m.cards.map((card) => (
               <li key={card.path}>
                 <Link href={`/studio/${card.path}`}>
+                  <span className="welcome__icon">
+                    <Icon paths={ICONS[card.path]} />
+                  </span>
                   <strong>{card.title}</strong>
-                  <span>{card.text}</span>
-                  {counts.has(card.path) && <em>{counts.get(card.path)} data</em>}
+                  <span className="welcome__text">{card.text}</span>
+                  {counts.has(card.path) && (
+                    <em className="welcome__count" title={`${counts.get(card.path)} data`}>
+                      {counts.get(card.path)}
+                    </em>
+                  )}
                 </Link>
               </li>
             ))}

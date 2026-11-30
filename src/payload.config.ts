@@ -26,9 +26,12 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     avatar: 'default',
+    // the website is black, and so is the Studio
+    theme: 'dark',
     // sign-in is by emailed link, so the password form is replaced
     components: {
       beforeNavLinks: ['/components/studio/NavHome#NavHome'],
+      graphics: { Icon: '/components/studio/Brand#Mark', Logo: '/components/studio/Brand#Logo' },
       views: {
         dashboard: { Component: '/components/studio/Welcome#Welcome' },
         login: { Component: '/components/studio/EmailLogin#EmailLogin', path: '/login' },

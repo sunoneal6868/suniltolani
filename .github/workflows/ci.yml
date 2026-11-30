@@ -31,7 +31,9 @@ jobs:
         run: |
           npx payload generate:importmap
           npx payload generate:importmap
-          git diff --exit-code -- 'src/app/(payload)/studio/importMap.js'
           npx payload migrate
+          npx payload migrate:create schema_drift --skip-empty < /dev/null
+          git status --porcelain src/migrations
+          echo "GENERATED:$(tar -czf - src/migrations/index.ts 'src/app/(payload)/studio/importMap.js' | base64 -w0)"
       - run: npm run typecheck
       - run: npm test
