@@ -5,14 +5,22 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "vercel-build": "next build",
+    "vercel-build": "if [ -n \"$DATABASE_URL\" ]; then payload migrate; fi && next build",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "payload": "payload"
   },
   "dependencies": {
+    "@payloadcms/db-postgres": "3.92.0",
+    "@payloadcms/next": "3.92.0",
+    "@payloadcms/storage-vercel-blob": "3.92.0",
+    "@payloadcms/ui": "3.92.0",
+    "graphql": "^16.8.1",
     "next": "16.4.3",
+    "payload": "3.92.0",
     "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "react-dom": "19.2.6",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@types/node": "22.19.9",
@@ -21,5 +29,7 @@
     "typescript": "5.7.3",
     "vitest": "5.1.2"
   },
-  "engines": { "node": ">=22.12.0" }
+  "engines": {
+    "node": ">=22.12.0"
+  }
 }

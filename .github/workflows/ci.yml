@@ -6,11 +6,40 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: studio_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # throwaway values for the test database that only exists during this run
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/studio_test
+      PAYLOAD_SECRET: ci-only-not-a-real-secret
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+      - name: Generate the files Payload owns
+        run: |
+          if [ -f src/payload.config.ts ]; then
+            npx payload generate:importmap
+            if [ -z "$(ls src/migrations 2>/dev/null)" ]; then npx payload migrate:create initial; fi
+            npx payload migrate
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated
+          if-no-files-found: ignore
+          path: |
+            src/migrations
+            src/app/(payload)/studio/importMap.js
       - run: npm run typecheck
       - run: npm test
