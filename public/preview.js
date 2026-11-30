@@ -1,5 +1,7 @@
 /* Live Preview: the Studio sends a message on every change; reload once the draft has autosaved, keeping the place on the page. */
 (() => {
+  // the Studio only sends changes to a preview that has said it is ready
+  if (window.parent && window.parent !== window) window.parent.postMessage({ type: "payload-live-preview", ready: true }, location.origin);
   let wait;
   addEventListener("message", (e) => {
     if (e.origin !== location.origin || !e.data || typeof e.data !== "object") return;
@@ -8,7 +10,7 @@
     wait = setTimeout(() => {
       sessionStorage.setItem("st-preview-y", String(scrollY));
       location.reload();
-    }, 2200);
+    }, 3000);
   });
   const y = Number(sessionStorage.getItem("st-preview-y") || 0);
   if (y) addEventListener("load", () => { (window.__lenis ? window.__lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y)); sessionStorage.removeItem("st-preview-y"); });

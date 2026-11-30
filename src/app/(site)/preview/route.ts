@@ -15,7 +15,7 @@ export async function GET(req: Request): Promise<Response> {
   if (!user)
     return new Response('Masuk ke Studio dulu untuk melihat preview.', { status: 401, headers: { ...private_, 'Content-Type': 'text/plain; charset=utf-8' } })
   const page = renderHome(await loadContent({ draft: true, user }))
-  return new Response(page.replace('</body>', '<script src="preview.js?v=1"></script>\n</body>'), {
+  return new Response(page.replace('</body>', '<script src="preview.js?v=2"></script>\n</body>'), {
     headers: { ...private_, 'Content-Type': 'text/html; charset=utf-8' },
   })
 }
