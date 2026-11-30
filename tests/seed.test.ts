@@ -33,7 +33,7 @@ describe('content taken from the live site', () => {
     expect(seedContent.press).toHaveLength(5)
     expect(seedContent.essays).toHaveLength(3)
     expect(seedContent.gallery).toHaveLength(0)
-    expect(seedContent.sections.inAction.show).toBe(false)
+    expect(seedContent.headings.inAction.show).toBe(false)
     expect(seedContent.site.whatsapp).toBe('6281218182841')
   })
 
@@ -68,7 +68,10 @@ describe.skipIf(!process.env.DATABASE_URL)('importing into the Studio', () => {
     const media = await all('media')
     expect(media.length).toBe(12)
     expect(media.every((m) => typeof m.originalAsset === 'string')).toBe(true)
-    expect(first.created).toBeGreaterThanOrEqual(5 + 4 + 5 + 5 + 3 + 12 + 6)
+    expect(first.created).toBeGreaterThanOrEqual(5 + 4 + 5 + 5 + 3 + 12 + 12)
+    expect((await global('links')).socials).toHaveLength(8)
+    expect((await global('page-media')).photo.originalAsset).toBe('bigthinkers-solo.jpg')
+    expect((await global('headings')).footerLine).toBe('Question deeply. Live consciously. *Create freely.*')
     const home = await global('home')
     expect(home.headline.map((l: { text: string }) => l.text)).toEqual(['Hire me to', '*coach,* *consult*', 'or *speak.*'])
     expect(home.portrait.originalAsset).toBe('portrait.jpg')
@@ -78,11 +81,11 @@ describe.skipIf(!process.env.DATABASE_URL)('importing into the Studio', () => {
   it('creates nothing the second time and never overwrites an edit', async () => {
     const [quote] = await all('testimonials')
     await payload.update({ collection: 'testimonials' as never, id: quote.id as number, data: { quote: 'Edited by the owner.' } as never })
-    await payload.updateGlobal({ slug: 'site' as never, data: { footerLine: 'Edited footer.' } as never })
+    await payload.updateGlobal({ slug: 'headings' as never, data: { footerLine: 'Edited footer.' } as never })
     const again = await runSeed(payload)
     expect(again.created).toBe(0)
     expect((await all('testimonials')).some((t) => t.quote === 'Edited by the owner.')).toBe(true)
-    expect((await global('site')).footerLine).toBe('Edited footer.')
+    expect((await global('headings')).footerLine).toBe('Edited footer.')
   })
 
   it('never shows a draft to visitors', async () => {
