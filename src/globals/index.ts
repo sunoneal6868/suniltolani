@@ -15,7 +15,7 @@ export const Home = contentGlobal('Halaman', 'home', 'Beranda', [
   long('intro', 'Perkenalan', 220),
   long('proof', 'Baris pengalaman', 160),
   text('heroWord', 'Tulisan besar di belakang foto', 20),
-  photo('portrait', `Foto utama. ${softEdge}`),
+  photo('portrait', 'Foto utama', true, softEdge),
   text('badge', 'Tulisan di lencana berputar', 60),
   list('actions', 'Tiga tombol: konsultasi, bicara, kolaborasi', [text('label', 'Tombol', 28), text('detail', 'Keterangan', 80)], { min: 3, max: 3 }),
   group('roles', 'Peran lo', [
@@ -39,7 +39,7 @@ export const Profile = contentGlobal('Halaman', 'profile', 'Profil', [
   titled('values', 'Tiga nilai', { min: 3, max: 3 }),
   text('signoff', 'Kalimat penutup', 120),
   text('certifications', 'Sertifikasi', 200),
-  photo('photo', `Foto profil. ${softEdge}`),
+  photo('photo', 'Foto profil', true, softEdge),
 ])
 
 export const FieldsPage = contentGlobal('Halaman', 'page-fields', 'Fields', [heading(), intro(), titled('items', 'Bidang')])
@@ -48,7 +48,7 @@ export const MediaPage = contentGlobal('Halaman', 'page-media', 'Media', [
   heading(),
   withEmphasis(long('lede', 'Kalimat pembuka (**tebal** boleh)', 240)),
   text('buttonLabel', 'Tombol', 40),
-  photo('photo', `Foto. ${softEdge}`),
+  photo('photo', 'Foto', true, softEdge),
   text('pressHeading', 'Judul daftar press', 40),
 ], 'Link YouTube dan Spotify ada di menu Link. Daftar press ada di Koleksi.')
 
@@ -63,7 +63,7 @@ export const WorkPage = contentGlobal('Halaman', 'page-work', 'Ajakan kerja sama
 
 export const KnowPage = contentGlobal('Halaman', 'page-know', 'Get to know me', [
   heading(), intro(), text('posterLabel', 'Label video', 40), withEmphasis(text('posterTitle', 'Judul video', 40)),
-  text('spotifyHeading', 'Judul Spotify', 80), photo('photo', `Gambar video. ${softEdge}`),
+  text('spotifyHeading', 'Judul Spotify', 80), photo('photo', 'Gambar video', true, softEdge),
   text('followLabel', 'Tombol Spotify', 40), text('watchLabel', 'Tombol YouTube', 40), text('consultLabel', 'Tombol konsultasi', 40),
 ], 'ID playlist dan Spotify ada di menu Link.')
 

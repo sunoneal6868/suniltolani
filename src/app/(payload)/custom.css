@@ -7,6 +7,9 @@
 #nav-group-Link { order: 4; }
 #nav-group-Pengaturan { order: 5; }
 .nav__wrap .nav__controls { order: 20; }
+/* Payload lists collections before globals; settings come first here */
+#nav-group-Pengaturan .nav-group__content { display: flex; flex-direction: column; }
+#nav-group-Pengaturan #nav-users { order: 1; }
 
 /* Welcome screen */
 .welcome { padding-top: 2rem; padding-bottom: 4rem; }

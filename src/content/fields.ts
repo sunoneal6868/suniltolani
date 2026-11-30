@@ -5,7 +5,14 @@ import { admins, editors, publishedOrTeam } from '../access/roles'
 /** Short builders so every collection and global reads the same way. */
 export const text = (name: string, label: string, maxLength?: number, required = true): Field => ({ name, label, type: 'text', required, maxLength })
 export const long = (name: string, label: string, maxLength?: number, required = true): Field => ({ name, label, type: 'textarea', required, maxLength })
-export const photo = (name: string, label: string, required = true): Field => ({ name, label, type: 'upload', relationTo: 'media', required })
+export const photo = (name: string, label: string, required = true, description?: string): Field => ({
+  name,
+  label,
+  type: 'upload',
+  relationTo: 'media',
+  required,
+  admin: { description },
+})
 export const list = (name: string, label: string, fields: Field[], rows?: { min?: number; max?: number }): Field => ({
   name,
   label,
