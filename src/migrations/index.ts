@@ -2,6 +2,7 @@ import * as migration_20261130_093949_initial from './20261130_093949_initial';
 import * as migration_20261130_155114_login_links from './20261130_155114_login_links';
 import * as migration_20261130_161533_content from './20261130_161533_content';
 import * as migration_20261130_162229_regroup_drop from './20261130_162229_regroup_drop';
+import * as migration_20261130_162543_regroup_pages from './20261130_162543_regroup_pages';
 
 export const migrations = [
   {
@@ -22,6 +23,11 @@ export const migrations = [
   {
     up: migration_20261130_162229_regroup_drop.up,
     down: migration_20261130_162229_regroup_drop.down,
-    name: '20261130_162229_regroup_drop'
+    name: '20261130_162229_regroup_drop',
+  },
+  {
+    up: migration_20261130_162543_regroup_pages.up,
+    down: migration_20261130_162543_regroup_pages.down,
+    name: '20261130_162543_regroup_pages'
   },
 ];

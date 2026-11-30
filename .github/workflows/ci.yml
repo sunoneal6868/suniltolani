@@ -31,8 +31,7 @@ jobs:
         run: |
           npx payload generate:importmap
           npx payload generate:importmap
-          npx payload migrate:create regroup_pages --skip-empty
+          git diff --exit-code -- 'src/app/(payload)/studio/importMap.js'
           npx payload migrate
-          echo "GENERATED:$(tar -czf - src/migrations 'src/app/(payload)/studio/importMap.js' | base64 -w0)"
       - run: npm run typecheck
       - run: npm test
