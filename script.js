@@ -15,20 +15,6 @@ menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open"))
 $$("#menu a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
-/* Masthead: set the name to span the full width, like a magazine cover */
-const masthead = $("#masthead");
-const fit = () => {
-  if (window.innerWidth <= 1040) { masthead.style.fontSize = ""; return; }
-  const style = getComputedStyle(masthead.parentElement);
-  const room = masthead.parentElement.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-  masthead.style.fontSize = "100px";
-  const used = $$("span", masthead).reduce((sum, span) => sum + span.offsetWidth, 0) + 24;
-  masthead.style.fontSize = `${Math.min((room / used) * 100, window.innerHeight * 0.27)}px`;
-};
-fit();
-document.fonts.ready.then(fit);
-window.addEventListener("resize", fit);
-
 /* Scroll: solid navigation and a slow parallax on the cover photo */
 let ticking = false;
 const render = () => {
