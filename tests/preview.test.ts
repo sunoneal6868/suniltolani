@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+import vm from 'node:vm'
+
 import { getPayload, type Payload } from 'payload'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
@@ -20,6 +23,26 @@ describe('Live Preview in the Studio', () => {
       expect([item.slug, typeof live?.url === 'function' ? await live.url({} as never) : live?.url]).toEqual([item.slug, '/preview'])
       expect([item.slug, live?.breakpoints?.map((b) => b.width)]).toEqual([item.slug, [390, 820, 1440]])
     }
+  })
+})
+
+describe('the preview page script', () => {
+  it('tells the Studio it is ready, otherwise edits never reach it', () => {
+    const posted: unknown[] = []
+    const page: Record<string, unknown> = {
+      location: { origin: 'https://studio.test', reload() {} },
+      addEventListener() {},
+      sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+      scrollY: 0,
+      scrollTo() {},
+      document: { createElement: () => ({ style: {}, setAttribute() {} }), body: { appendChild() {} } },
+      setTimeout,
+      clearTimeout,
+    }
+    page.window = page
+    page.parent = { postMessage: (message: unknown, origin: string) => posted.push([message, origin]) }
+    vm.runInNewContext(readFileSync('public/preview.js', 'utf8'), page)
+    expect(posted).toEqual([[{ type: 'payload-live-preview', ready: true }, 'https://studio.test']])
   })
 })
 
