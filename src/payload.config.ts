@@ -1,6 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { resendAdapter } from '@payloadcms/email-resend'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
+import { id } from '@payloadcms/translations/languages/id'
 import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
@@ -12,7 +13,7 @@ import { LoginLinks } from './collections/LoginLinks'
 import { Books, Essays, Gallery, Press, Testimonials, Ventures } from './collections/content'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
-import { EngageForms, Home, Navigation, Profile, SectionsContent, SiteSettings } from './globals'
+import { EngageForms, FieldsPage, Headings, Home, KnowPage, LinksPage, MediaPage, Navigation, Profile, SiteSettings, WorkPage, WritingPage } from './globals'
 import { seedEndpoint } from './seed/run'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -27,14 +28,18 @@ export default buildConfig({
     avatar: 'default',
     // sign-in is by emailed link, so the password form is replaced
     components: {
-      beforeDashboard: ['/components/studio/SeedButton#SeedButton'],
-      views: { login: { Component: '/components/studio/EmailLogin#EmailLogin', path: '/login' } },
+      beforeNavLinks: ['/components/studio/NavHome#NavHome'],
+      views: {
+        dashboard: { Component: '/components/studio/Welcome#Welcome' },
+        login: { Component: '/components/studio/EmailLogin#EmailLogin', path: '/login' },
+      },
     },
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' | Sunil Tolani Studio', icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }] },
   },
-  collections: [Testimonials, Books, Ventures, Press, Essays, Gallery, Media, Users, LoginLinks],
-  globals: [Home, Profile, EngageForms, Navigation, SiteSettings],
+  i18n: { supportedLanguages: { id }, fallbackLanguage: 'id' },
+  collections: [Testimonials, Books, Ventures, Gallery, Press, Essays, Media, Users, LoginLinks],
+  globals: [Home, Profile, FieldsPage, MediaPage, WritingPage, WorkPage, KnowPage, Headings, EngageForms, Navigation, LinksPage, SiteSettings],
   endpoints: [...loginLinkEndpoints, seedEndpoint],
   email: resendKey
     ? resendAdapter({ apiKey: resendKey, defaultFromAddress: 'studio@suniltolani.com', defaultFromName: 'Sunil Tolani Studio' })

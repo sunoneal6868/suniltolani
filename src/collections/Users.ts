@@ -10,8 +10,8 @@ const selfOrAdmin: Access = ({ req }) => {
 
 export const Users: CollectionConfig = {
   slug: 'users',
-  labels: { singular: 'User', plural: 'Users & roles' },
-  admin: { useAsTitle: 'name', hideAPIURL: true, defaultColumns: ['name', 'email', 'roles'], group: 'Admin' },
+  labels: { singular: 'Pengguna', plural: 'Pengguna' },
+  admin: { useAsTitle: 'name', hideAPIURL: true, defaultColumns: ['name', 'email', 'roles'], group: 'Pengaturan' },
   auth: {
     tokenExpiration: 60 * 60 * 24, // 1 day
     maxLoginAttempts: 5,
@@ -36,9 +36,10 @@ export const Users: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'name', type: 'text', required: true },
+    { name: 'name', label: 'Nama', type: 'text', required: true },
     {
       name: 'roles',
+      label: 'Peran',
       type: 'select',
       hasMany: true,
       required: true,
@@ -51,7 +52,7 @@ export const Users: CollectionConfig = {
         { label: 'Editor', value: 'editor' },
       ],
       admin: {
-        description: 'Admin: everything. Editor: edit and publish content.',
+        description: 'Admin: semua. Editor: mengubah dan mem-publish isi.',
         condition: (_data, _sibling, { user }) => Boolean(user),
       },
     },

@@ -1,49 +1,49 @@
 import { contentCollection, links, long, photo, text } from '../content/fields'
 
-export const Testimonials = contentCollection('testimonials', { singular: 'Testimonial', plural: 'Testimonials' }, 'name', [
-  long('quote', 'What they said', 600),
-  text('name', 'Name', 60),
-  text('role', 'Role and company', 80),
-  text('relation', 'How you know them', 40),
+export const Testimonials = contentCollection('testimonials', { singular: 'Testimoni', plural: 'Testimoni' }, 'name', [
+  long('quote', 'Kata mereka', 600),
+  text('name', 'Nama', 60),
+  text('role', 'Jabatan dan perusahaan', 80),
+  text('relation', 'Hubungan dengan lo (Client, Worked together)', 40),
 ])
 
-export const Books = contentCollection('books', { singular: 'Book', plural: 'Books' }, 'title', [
-  text('title', 'Title', 60),
-  long('description', 'Description', 220),
-  { name: 'lang', label: 'Language of the description', type: 'select', required: true, defaultValue: 'id', options: [{ label: 'Indonesian', value: 'id' }, { label: 'English', value: 'en' }] },
+export const Books = contentCollection('books', { singular: 'Buku', plural: 'Buku' }, 'title', [
+  text('title', 'Judul', 60),
+  long('description', 'Deskripsi', 220),
+  { name: 'lang', label: 'Bahasa deskripsi', type: 'select', required: true, defaultValue: 'id', options: [{ label: 'Indonesia', value: 'id' }, { label: 'Inggris', value: 'en' }] },
   photo('cover', 'Cover'),
-  { name: 'featured', label: 'Show large at the top', type: 'checkbox', defaultValue: false },
-  links('links', 'Buy or read links (leave empty if not for sale)'),
+  { name: 'featured', label: 'Tampilkan besar di paling atas', type: 'checkbox', defaultValue: false },
+  links('links', 'Link beli atau baca (kosongkan kalau tidak dijual)'),
 ])
 
-export const Ventures = contentCollection('ventures', { singular: 'Venture', plural: 'Services & products' }, 'name', [
-  { name: 'kind', type: 'select', required: true, defaultValue: 'product', options: [{ label: 'Service', value: 'service' }, { label: 'Digital product', value: 'product' }] },
-  text('name', 'Name', 40),
-  text('role', 'Your role', 40),
-  long('description', 'Description', 260),
-  text('url', 'Website', 300),
-  { name: 'look', label: 'Picture style', type: 'select', required: true, defaultValue: 'logo', options: [
-    { label: 'Logo', value: 'logo' }, { label: 'Logo (Sukha Tumuwuh spacing)', value: 'sukha' }, { label: 'Logo (KinerjaTim spacing)', value: 'kinerja' }, { label: 'Product photo', value: 'photo' }, { label: 'Name as words', value: 'word' },
+export const Ventures = contentCollection('ventures', { singular: 'Service atau produk', plural: 'Services & produk' }, 'name', [
+  { name: 'kind', label: 'Jenis', type: 'select', required: true, defaultValue: 'product', options: [{ label: 'Service', value: 'service' }, { label: 'Digital product', value: 'product' }] },
+  text('name', 'Nama', 40),
+  text('role', 'Peran lo', 40),
+  long('description', 'Deskripsi', 260),
+  text('url', 'Alamat website', 300),
+  { name: 'look', label: 'Gaya gambar', type: 'select', required: true, defaultValue: 'logo', options: [
+    { label: 'Logo', value: 'logo' }, { label: 'Logo (jarak Sukha Tumuwuh)', value: 'sukha' }, { label: 'Logo (jarak KinerjaTim)', value: 'kinerja' }, { label: 'Foto produk', value: 'photo' }, { label: 'Nama sebagai tulisan', value: 'word' },
   ] },
-  photo('logo', 'Logo or photo', false),
-  text('wordmarkTagline', 'Line under the name (for "Name as words")', 80, false),
+  photo('logo', 'Logo atau foto', false),
+  text('wordmarkTagline', 'Kalimat di bawah nama (untuk "Nama sebagai tulisan")', 80, false),
 ])
 
-export const Press = contentCollection('press', { singular: 'Press item', plural: 'Press' }, 'title', [
-  text('title', 'Outlet name', 60),
-  text('url', 'Article address', 600),
+export const Gallery = contentCollection('gallery', { singular: 'Foto In Action', plural: 'Foto In Action' }, 'title', [
+  photo('photo', 'Foto'),
+  text('title', 'Nama acara', 60),
+  text('type', 'Jenis (Speaking, Workshop...)', 30, false),
+  text('place', 'Kota', 40, false),
 ])
 
-export const Essays = contentCollection('essays', { singular: 'Essay', plural: 'Essays' }, 'title', [
-  text('title', 'Title', 140),
-  text('url', 'Address', 600),
-  text('category', 'Topic', 40),
-  { name: 'date', type: 'date', required: true, admin: { date: { pickerAppearance: 'dayOnly' } } },
+export const Press = contentCollection('press', { singular: 'Liputan press', plural: 'Press' }, 'title', [
+  text('title', 'Nama media', 60),
+  text('url', 'Alamat artikel', 600),
 ])
 
-export const Gallery = contentCollection('gallery', { singular: 'In Action photo', plural: 'In Action photos' }, 'title', [
-  photo('photo', 'Photo'),
-  text('title', 'Event name', 60),
-  text('type', 'Kind (Speaking, Workshop...)', 30, false),
-  text('place', 'City', 40, false),
+export const Essays = contentCollection('essays', { singular: 'Essay', plural: 'Essay' }, 'title', [
+  text('title', 'Judul', 140),
+  text('url', 'Alamat link', 600),
+  text('category', 'Topik', 40),
+  { name: 'date', label: 'Tanggal', type: 'date', required: true, admin: { date: { pickerAppearance: 'dayOnly' } } },
 ])

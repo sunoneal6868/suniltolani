@@ -1,0 +1,25 @@
+/* Menu order: the way the owner thinks about the site */
+.nav__wrap { display: flex; flex-direction: column; }
+.studio-home { display: block; margin-bottom: 1rem; font-weight: 600; text-decoration: none; }
+#nav-group-Halaman { order: 1; }
+#nav-group-Koleksi { order: 2; }
+#nav-group-Gambar { order: 3; }
+#nav-group-Link { order: 4; }
+#nav-group-Pengaturan { order: 5; }
+.nav__wrap .nav__controls { order: 20; }
+
+/* Welcome screen */
+.welcome { padding-top: 2rem; padding-bottom: 4rem; }
+.welcome__head p { color: var(--theme-elevation-600); max-width: 40rem; }
+.welcome__shortcuts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 2.5rem; }
+.welcome__button { padding: 0.7rem 1.1rem; background: var(--theme-elevation-1000); color: var(--theme-elevation-0); text-decoration: none; border-radius: 4px; font-weight: 600; }
+.welcome__button--quiet { background: transparent; color: var(--theme-text); border: 1px solid var(--theme-elevation-200); }
+.welcome__import { border: 1px solid #81252d; border-radius: 6px; padding: 1.25rem 1.5rem; margin-bottom: 2.5rem; }
+.welcome__group { margin-bottom: 2.5rem; }
+.welcome__group h2 { font-size: 1.25rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem; }
+.welcome__group h2 small { font-size: 0.85rem; font-weight: 400; color: var(--theme-elevation-500); }
+.welcome__group ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.75rem; }
+.welcome__group a { display: flex; flex-direction: column; gap: 0.35rem; height: 100%; padding: 1rem 1.15rem; border: 1px solid var(--theme-elevation-150); border-radius: 6px; text-decoration: none; transition: border-color 0.2s, background-color 0.2s; }
+.welcome__group a:hover, .welcome__group a:focus-visible { border-color: #bda784; background: var(--theme-elevation-50); }
+.welcome__group span { color: var(--theme-elevation-600); font-size: 0.9rem; }
+.welcome__group em { margin-top: auto; font-style: normal; font-size: 0.8rem; color: #bda784; }

@@ -4,12 +4,12 @@ import { admins, anyone, editors } from '../access/roles'
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  labels: { singular: 'Image', plural: 'Images' },
+  labels: { singular: 'Gambar', plural: 'Pustaka gambar' },
   admin: {
     hideAPIURL: true,
-    group: 'Library',
+    group: 'Gambar',
     defaultColumns: ['filename', 'alt', 'updatedAt'],
-    description: 'Upload photos here. Each one is turned into a light WebP in several sizes.',
+    description: 'Upload foto di sini. Tiap foto otomatis dibuat ringan dalam beberapa ukuran.',
   },
   access: { read: anyone, create: editors, update: editors, delete: admins },
   upload: {
@@ -40,14 +40,14 @@ export const Media: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'originalAsset', type: 'text', index: true, admin: { readOnly: true, position: 'sidebar', description: 'Set for photos that came with the website.' } },
+    { name: 'originalAsset', type: 'text', index: true, admin: { readOnly: true, position: 'sidebar', description: 'Terisi untuk foto bawaan website.' } },
     {
       name: 'alt',
-      label: 'What the image shows',
+      label: 'Isi gambar',
       type: 'text',
       required: true,
       maxLength: 160,
-      admin: { description: 'One short sentence for screen readers and Google.' },
+      admin: { description: 'Satu kalimat pendek, dibaca Google dan pembaca layar.' },
     },
   ],
 }

@@ -19,7 +19,8 @@ export const seedContent: SiteContent = {
     shareImageAlt: 'Sunil Tolani, the Mindset Hacker. Hire me to coach, consult or speak.',
     shareImage: image('og-image.jpg', 1200, 630, 'Sunil Tolani, the Mindset Hacker. Hire me to coach, consult or speak.'),
     whatsapp: '6281218182841',
-    footerLine: 'Question deeply. Live consciously. *Create freely.*',
+  },
+  links: {
     socials: [
       { label: 'Instagram', url: 'https://instagram.com/nealtolani' },
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/suniltolani' },
@@ -30,6 +31,19 @@ export const seedContent: SiteContent = {
       { label: 'Medium', url: medium },
       { label: 'Lynk.id', url: lynk },
     ],
+    voices: { label: 'All recommendations on LinkedIn', url: 'https://www.linkedin.com/in/suniltolani/details/recommendations/' },
+    booksFoot: { label: 'All digital products', url: lynk },
+    media: [
+      { label: 'YouTube', url: youtube },
+      { label: 'Mindset Merdeka on Spotify', url: spotify },
+      { label: 'Interviews', url: playlist },
+    ],
+    writing: [
+      { label: 'All essays on Substack', url: substack },
+      { label: 'Medium', url: medium },
+    ],
+    playlistId: 'PLhyzAe2jW86_OkD_Vhe8sD1OoDQXaRa2Q',
+    spotifyShowId: '7d5vn9weUU2uWFTvy7e0xR',
   },
   navigation: {
     items: [
@@ -101,77 +115,59 @@ export const seedContent: SiteContent = {
     certifications: 'Certified Hypnotherapist (CHt), NLP Associate Coach, Certified Life Coach',
     photo: image('sunil-seated.webp', 1122, 1402, 'Sunil Tolani writing notes in his study'),
   },
-  sections: {
-    areas: {
-      heading: 'The fields I work in',
-      intro: 'Technology, business, people and media.',
-      items: [
-        { title: 'Technology', text: 'Digital transformation, software, AI at work and agritech.' },
-        { title: 'Business', text: 'Building companies and mentoring startups and small businesses.' },
-        { title: 'Leadership & mindset', text: 'Training, mentoring and coaching for people and teams.' },
-        { title: 'Media & authorship', text: 'BigThinkersID, MindsetMerdeka and four books.' },
-      ],
-    },
-    voices: {
-      heading: 'In their words',
-      intro: 'From clients and collaborators, as written on LinkedIn.',
-      link: { label: 'All recommendations on LinkedIn', url: 'https://www.linkedin.com/in/suniltolani/details/recommendations/' },
-    },
+  fieldsPage: {
+    heading: 'The fields I work in',
+    intro: 'Technology, business, people and media.',
+    items: [
+      { title: 'Technology', text: 'Digital transformation, software, AI at work and agritech.' },
+      { title: 'Business', text: 'Building companies and mentoring startups and small businesses.' },
+      { title: 'Leadership & mindset', text: 'Training, mentoring and coaching for people and teams.' },
+      { title: 'Media & authorship', text: 'BigThinkersID, MindsetMerdeka and four books.' },
+    ],
+  },
+  mediaPage: {
+    heading: 'Conversations that matter',
+    lede: '**BigThinkersID**, co-founded and hosted by Sunil. Real conversations, real decisions, real perspectives.',
+    buttonLabel: 'Partner with BigThinkersID',
+    photo: host,
+    pressHeading: 'As covered in',
+  },
+  writingPage: {
+    heading: 'I simplify the complex.',
+    beliefs: [
+      { text: 'Clarity beats motivation.' },
+      { text: 'Questions create more change than advice.' },
+      { text: 'Growth is subtraction.' },
+      { text: 'Simplicity is a superpower.' },
+      { text: 'You’re not broken. You’re just human.' },
+    ],
+  },
+  workPage: {
+    heading: 'Let’s do the *real* work.',
+    panels: [
+      { title: 'Consult with me', text: 'For founders, leaders and individuals who need to see the real problem and decide with confidence.', topics: 'Life coaching. Business coaching. Tech consulting and AI enablement.', buttonLabel: 'Start a consultation' },
+      { title: 'Invite me to speak', text: 'For companies, communities and event organisers who want a room to leave thinking differently.', topics: 'Mindset, leadership and AI at work. Keynotes, workshops, corporate training, panels and podcasts.', buttonLabel: 'Send an invitation' },
+      { title: 'Collaborate with me', text: 'For brands, media and builders with an idea worth putting real effort behind.', topics: 'BigThinkersID partnerships, content, publishing and business ventures.', buttonLabel: 'Propose an idea' },
+    ],
+  },
+  knowPage: {
+    heading: 'Get to know me',
+    intro: 'Interviews and conversations. Hear how I think before we talk.',
+    posterLabel: 'The interview playlist',
+    posterTitle: 'Sunil,*unfiltered.*',
+    spotifyHeading: 'Mindset Merdeka, my podcast on Spotify',
+    photo: host,
+    followLabel: 'Follow on Spotify',
+    watchLabel: 'Watch the full playlist',
+    consultLabel: 'Consult with me',
+  },
+  headings: {
+    voices: { heading: 'In their words', intro: 'From clients and collaborators, as written on LinkedIn.' },
     inAction: { show: false, heading: 'In Action', intro: 'Stages, rooms and conversations.', buttonLabel: 'Invite me to speak' },
-    books: {
-      heading: 'Words that challenge',
-      intro: 'Life, mindset, spirituality and human consciousness through an unconventional yet practical lens.',
-      footLink: { label: 'All digital products', url: lynk },
-    },
+    books: { heading: 'Words that challenge', intro: 'Life, mindset, spirituality and human consciousness through an unconventional yet practical lens.' },
     services: { heading: 'Services', intro: 'Two practices you can work with.' },
     products: { heading: 'Digital products', intro: 'Frameworks and platforms built to be used, not admired.' },
-    media: {
-      heading: 'Conversations that matter',
-      lede: '**BigThinkersID**, co-founded and hosted by Sunil. Real conversations, real decisions, real perspectives.',
-      links: [
-        { label: 'YouTube', url: youtube },
-        { label: 'Mindset Merdeka on Spotify', url: spotify },
-        { label: 'Interviews', url: playlist },
-      ],
-      buttonLabel: 'Partner with BigThinkersID',
-      photo: host,
-      pressHeading: 'As covered in',
-    },
-    writing: {
-      heading: 'I simplify the complex.',
-      beliefs: [
-        { text: 'Clarity beats motivation.' },
-        { text: 'Questions create more change than advice.' },
-        { text: 'Growth is subtraction.' },
-        { text: 'Simplicity is a superpower.' },
-        { text: 'You’re not broken. You’re just human.' },
-      ],
-      links: [
-        { label: 'All essays on Substack', url: substack },
-        { label: 'Medium', url: medium },
-      ],
-    },
-    work: {
-      heading: 'Let’s do the *real* work.',
-      panels: [
-        { title: 'Consult with me', text: 'For founders, leaders and individuals who need to see the real problem and decide with confidence.', topics: 'Life coaching. Business coaching. Tech consulting and AI enablement.', buttonLabel: 'Start a consultation' },
-        { title: 'Invite me to speak', text: 'For companies, communities and event organisers who want a room to leave thinking differently.', topics: 'Mindset, leadership and AI at work. Keynotes, workshops, corporate training, panels and podcasts.', buttonLabel: 'Send an invitation' },
-        { title: 'Collaborate with me', text: 'For brands, media and builders with an idea worth putting real effort behind.', topics: 'BigThinkersID partnerships, content, publishing and business ventures.', buttonLabel: 'Propose an idea' },
-      ],
-    },
-    know: {
-      heading: 'Get to know me',
-      intro: 'Interviews and conversations. Hear how I think before we talk.',
-      posterLabel: 'The interview playlist',
-      posterTitle: 'Sunil,*unfiltered.*',
-      playlistId: 'PLhyzAe2jW86_OkD_Vhe8sD1OoDQXaRa2Q',
-      spotifyShowId: '7d5vn9weUU2uWFTvy7e0xR',
-      spotifyHeading: 'Mindset Merdeka, my podcast on Spotify',
-      photo: host,
-      followLabel: 'Follow on Spotify',
-      watchLabel: 'Watch the full playlist',
-      consultLabel: 'Consult with me',
-    },
+    footerLine: 'Question deeply. Live consciously. *Create freely.*',
   },
   engage: {
     consult: { dialogTitle: 'Consult with me', dialogSubtitle: 'Tell me where you are. The more honest the answer, the more useful the first conversation.', header: 'CONSULTATION REQUEST', opening: 'saya ingin konsultasi. Berikut detailnya:' },

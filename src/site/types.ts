@@ -13,8 +13,15 @@ export type Site = {
   shareImageAlt: string
   shareImage: Image | null
   whatsapp: string
-  footerLine: string
+}
+export type Links = {
   socials: Link[]
+  voices: Link
+  booksFoot: Link
+  media: Link[]
+  writing: Link[]
+  playlistId: string
+  spotifyShowId: string
 }
 export type Navigation = { items: { label: string; href: string }[]; ctaLabel: string }
 export type Home = {
@@ -41,29 +48,27 @@ export type Profile = {
   certifications: string
   photo: Image | null
 }
-export type Sections = {
-  areas: { heading: string; intro: string; items: Titled[] }
-  voices: { heading: string; intro: string; link: Link }
-  inAction: { show: boolean; heading: string; intro: string; buttonLabel: string }
-  books: { heading: string; intro: string; footLink: Link }
-  services: { heading: string; intro: string }
-  products: { heading: string; intro: string }
-  media: { heading: string; lede: string; links: Link[]; buttonLabel: string; photo: Image | null; pressHeading: string }
-  writing: { heading: string; beliefs: Line[]; links: Link[] }
-  work: { heading: string; panels: { title: string; text: string; topics: string; buttonLabel: string }[] }
-  know: {
-    heading: string
-    intro: string
-    posterLabel: string
-    posterTitle: string
-    playlistId: string
-    spotifyShowId: string
-    spotifyHeading: string
-    photo: Image | null
-    followLabel: string
-    watchLabel: string
-    consultLabel: string
-  }
+type Headed = { heading: string; intro: string }
+export type FieldsPage = Headed & { items: Titled[] }
+export type MediaPage = { heading: string; lede: string; buttonLabel: string; photo: Image | null; pressHeading: string }
+export type WritingPage = { heading: string; beliefs: Line[] }
+export type WorkPage = { heading: string; panels: { title: string; text: string; topics: string; buttonLabel: string }[] }
+export type KnowPage = Headed & {
+  posterLabel: string
+  posterTitle: string
+  spotifyHeading: string
+  photo: Image | null
+  followLabel: string
+  watchLabel: string
+  consultLabel: string
+}
+export type Headings = {
+  voices: Headed
+  inAction: Headed & { show: boolean; buttonLabel: string }
+  books: Headed
+  services: Headed
+  products: Headed
+  footerLine: string
 }
 export type Engage = { consult: Form; speak: Form; collaborate: Form }
 
@@ -88,8 +93,14 @@ export type SiteContent = {
   site: Site
   navigation: Navigation
   home: Home
+  links: Links
   profile: Profile
-  sections: Sections
+  fieldsPage: FieldsPage
+  mediaPage: MediaPage
+  writingPage: WritingPage
+  workPage: WorkPage
+  knowPage: KnowPage
+  headings: Headings
   engage: Engage
   testimonials: Testimonial[]
   books: Book[]

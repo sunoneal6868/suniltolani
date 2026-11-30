@@ -30,7 +30,9 @@ jobs:
       - name: Check the import map and apply migrations
         run: |
           npx payload generate:importmap
-          npx payload migrate:create regroup_drop --skip-empty
-          echo "GENERATED:$(tar -czf - src/migrations | base64 -w0)"
+          npx payload generate:importmap
+          npx payload migrate:create regroup_pages --skip-empty
+          npx payload migrate
+          echo "GENERATED:$(tar -czf - src/migrations 'src/app/(payload)/studio/importMap.js' | base64 -w0)"
       - run: npm run typecheck
       - run: npm test

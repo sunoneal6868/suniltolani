@@ -2,81 +2,118 @@ import type { Field } from 'payload'
 
 import { contentGlobal, group, link, links, list, long, photo, text, titled, withEmphasis } from '../content/fields'
 
-export const SiteSettings = contentGlobal('site', 'Site settings', [
-  text('seoTitle', 'Title in Google', 70),
-  long('seoDescription', 'Description in Google', 160),
-  text('shareTitle', 'Title when shared', 70),
-  long('shareDescription', 'Description when shared', 160),
-  text('shareImageAlt', 'What the share image shows', 160),
-  photo('shareImage', 'Share image (1200 x 630)'),
-  { ...(text('whatsapp', 'WhatsApp number for the forms', 20) as object), validate: (v: unknown) => /^[0-9]{8,20}$/.test(String(v ?? '')) || 'Digits only, with country code, for example 6281234567890' } as Field,
-])
+const heading = (name = 'heading') => withEmphasis(text(name, 'Judul', 60))
+const intro = (max = 160) => long('intro', 'Kalimat pembuka', max)
+const softEdge = 'Foto pengganti tampil dengan tepi yang dilembutkan.'
 
-export const Navigation = contentGlobal('navigation', 'Menu', [
-  list('items', 'Menu items', [text('label', 'Words shown', 18), text('href', 'Goes to', 300)]),
-  text('ctaLabel', 'Button', 18),
-])
+/* ---------- Halaman: teks tiap bagian website ---------- */
 
-export const Home = contentGlobal('home', 'Home page', [
-  text('name', 'Name', 40),
-  text('tagline', 'Tagline', 40),
-  list('headline', 'Headline (three lines)', [withEmphasis(text('text', 'Line', 24))], { min: 3, max: 3 }),
-  long('intro', 'Introduction', 220),
-  long('proof', 'Proof line', 160),
-  text('heroWord', 'Large background words', 20),
-  photo('portrait', 'Portrait (a replacement shows with a soft edge)'),
-  text('badge', 'Round badge text', 60),
-  list('actions', 'Three buttons: consult, speak, collaborate', [text('label', 'Button', 28), text('detail', 'Detail', 80)], { min: 3, max: 3 }),
-  group('roles', 'What you do', [
-    withEmphasis(text('heading', 'Heading', 40)),
-    long('intro', 'Introduction', 260),
-    list('items', 'Roles', [text('title', 'Role', 40), long('text', 'Text', 240), text('linkLabel', 'Link words', 40), text('area', 'Consultation topic this opens', 60, false), text('url', 'Or an address', 300, false)]),
+export const Home = contentGlobal('Halaman', 'home', 'Beranda', [
+  text('name', 'Nama', 40),
+  text('tagline', 'Julukan', 40),
+  list('headline', 'Judul utama (tiga baris)', [withEmphasis(text('text', 'Baris', 24))], { min: 3, max: 3 }),
+  long('intro', 'Perkenalan', 220),
+  long('proof', 'Baris pengalaman', 160),
+  text('heroWord', 'Tulisan besar di belakang foto', 20),
+  photo('portrait', `Foto utama. ${softEdge}`),
+  text('badge', 'Tulisan di lencana berputar', 60),
+  list('actions', 'Tiga tombol: konsultasi, bicara, kolaborasi', [text('label', 'Tombol', 28), text('detail', 'Keterangan', 80)], { min: 3, max: 3 }),
+  group('roles', 'Peran lo', [
+    withEmphasis(text('heading', 'Judul', 40)),
+    long('intro', 'Kalimat pembuka', 260),
+    list('items', 'Daftar peran', [text('title', 'Peran', 40), long('text', 'Teks', 240), text('linkLabel', 'Tulisan link', 40), text('area', 'Topik konsultasi yang dibuka', 60, false), text('url', 'Atau alamat link', 300, false)]),
   ]),
   group('mirror', 'Which one sounds like you?', [
-    text('heading', 'Heading', 60),
-    long('intro', 'Introduction', 200),
-    list('items', 'Sentences', [text('text', 'Sentence', 90), text('label', 'Label', 20), text('area', 'Consultation topic', 60)]),
+    text('heading', 'Judul', 60),
+    long('intro', 'Kalimat pembuka', 200),
+    list('items', 'Kalimat pilihan', [text('text', 'Kalimat', 90), text('label', 'Label', 20), text('area', 'Topik konsultasi', 60)]),
   ]),
-  list('band', 'Moving band (two lines)', [text('text', 'Line', 160)], { min: 2, max: 2 }),
+  list('band', 'Pita berjalan (dua baris)', [text('text', 'Baris', 160)], { min: 2, max: 2 }),
+], 'Bagian paling atas website sampai pita berjalan.')
+
+export const Profile = contentGlobal('Halaman', 'profile', 'Profil', [
+  text('heading', 'Judul', 60),
+  long('lede', 'Paragraf pembuka', 400),
+  list('paragraphs', 'Paragraf', [withEmphasis(long('text', 'Paragraf', 500))]),
+  long('quote', 'Kutipan', 240),
+  titled('values', 'Tiga nilai', { min: 3, max: 3 }),
+  text('signoff', 'Kalimat penutup', 120),
+  text('certifications', 'Sertifikasi', 200),
+  photo('photo', `Foto profil. ${softEdge}`),
 ])
 
-export const Profile = contentGlobal('profile', 'Profile', [
-  text('heading', 'Heading', 60),
-  long('lede', 'Opening paragraph', 400),
-  list('paragraphs', 'Paragraphs', [withEmphasis(long('text', 'Paragraph', 500))]),
-  long('quote', 'Quote', 240),
-  titled('values', 'Three values', { min: 3, max: 3 }),
-  text('signoff', 'Sign-off line', 120),
-  text('certifications', 'Certifications', 200),
-  photo('photo', 'Photo (a replacement shows with a soft edge)'),
+export const FieldsPage = contentGlobal('Halaman', 'page-fields', 'Fields', [heading(), intro(), titled('items', 'Bidang')])
+
+export const MediaPage = contentGlobal('Halaman', 'page-media', 'Media', [
+  heading(),
+  withEmphasis(long('lede', 'Kalimat pembuka (**tebal** boleh)', 240)),
+  text('buttonLabel', 'Tombol', 40),
+  photo('photo', `Foto. ${softEdge}`),
+  text('pressHeading', 'Judul daftar press', 40),
+], 'Link YouTube dan Spotify ada di menu Link. Daftar press ada di Koleksi.')
+
+export const WritingPage = contentGlobal('Halaman', 'page-writing', 'Tulisan', [
+  heading(), list('beliefs', 'Kalimat keyakinan', [text('text', 'Kalimat', 80)]),
+], 'Daftar essay ada di Koleksi.')
+
+export const WorkPage = contentGlobal('Halaman', 'page-work', 'Ajakan kerja sama', [
+  heading(),
+  list('panels', 'Tiga panel', [text('title', 'Judul', 40), long('text', 'Teks', 220), long('topics', 'Topik', 220), text('buttonLabel', 'Tombol', 40)], { min: 3, max: 3 }),
 ])
 
-const heading = (name = 'heading') => withEmphasis(text(name, 'Heading', 60))
+export const KnowPage = contentGlobal('Halaman', 'page-know', 'Get to know me', [
+  heading(), intro(), text('posterLabel', 'Label video', 40), withEmphasis(text('posterTitle', 'Judul video', 40)),
+  text('spotifyHeading', 'Judul Spotify', 80), photo('photo', `Gambar video. ${softEdge}`),
+  text('followLabel', 'Tombol Spotify', 40), text('watchLabel', 'Tombol YouTube', 40), text('consultLabel', 'Tombol konsultasi', 40),
+], 'ID playlist dan Spotify ada di menu Link.')
 
-export const SectionsContent = contentGlobal('sections', 'Sections', [
-  group('areas', 'Fields', [heading(), text('intro', 'Introduction', 160), titled('items', 'Fields')]),
-  group('voices', 'Testimonials', [heading(), text('intro', 'Introduction', 160), link('link', 'Link below')]),
+const headed = (name: string, label: string, extra: Field[] = []) => group(name, label, [heading(), intro(200), ...extra])
+
+export const Headings = contentGlobal('Halaman', 'headings', 'Judul section', [
+  headed('voices', 'Testimoni'),
   group('inAction', 'In Action', [
-    { name: 'show', label: 'Show this section on the website', type: 'checkbox', defaultValue: false },
-    heading(), text('intro', 'Introduction', 160), text('buttonLabel', 'Button', 40),
+    { name: 'show', label: 'Tampilkan bagian ini di website', type: 'checkbox', defaultValue: false },
+    heading(), intro(), text('buttonLabel', 'Tombol', 40),
   ]),
-  group('books', 'Books', [heading(), long('intro', 'Introduction', 200), link('footLink', 'Link below')]),
-  group('services', 'Services', [heading(), text('intro', 'Introduction', 160)]),
-  group('products', 'Digital products', [heading(), text('intro', 'Introduction', 160)]),
-  group('media', 'Media', [heading(), withEmphasis(long('lede', 'Introduction (**bold** allowed)', 240)), links('links', 'Links'), text('buttonLabel', 'Button', 40), photo('photo', 'Photo'), text('pressHeading', 'Press heading', 40)]),
-  group('writing', 'Writing', [heading(), list('beliefs', 'Beliefs', [text('text', 'Line', 80)]), links('links', 'Links')]),
-  group('work', 'Work with me', [heading(), list('panels', 'Three panels', [text('title', 'Title', 40), long('text', 'Text', 220), long('topics', 'Topics', 220), text('buttonLabel', 'Button', 40)], { min: 3, max: 3 })]),
-  group('know', 'Get to know me', [
-    heading(), text('intro', 'Introduction', 160), text('posterLabel', 'Video label', 40), withEmphasis(text('posterTitle', 'Video title', 40)),
-    text('playlistId', 'YouTube playlist ID', 60), text('spotifyShowId', 'Spotify show ID', 40), text('spotifyHeading', 'Spotify heading', 80), photo('photo', 'Video picture'),
-    text('followLabel', 'Spotify button', 40), text('watchLabel', 'YouTube button', 40), text('consultLabel', 'Consult button', 40),
-  ]),
-])
+  headed('books', 'Buku'),
+  headed('services', 'Services'),
+  headed('products', 'Digital products'),
+  withEmphasis(text('footerLine', 'Kalimat penutup di footer', 80)),
+], 'Judul bagian yang daftar isinya ada di Koleksi.')
 
 const form = (name: string, label: string) =>
   group(name, label, [
-    text('dialogTitle', 'Form title', 60), long('dialogSubtitle', 'Line under the title', 200),
-    text('header', 'First line of the WhatsApp message', 60), text('opening', 'Opening sentence after "Halo Sunil,"', 160),
+    text('dialogTitle', 'Judul form', 60), long('dialogSubtitle', 'Kalimat di bawah judul', 200),
+    text('header', 'Baris pertama pesan WhatsApp', 60), text('opening', 'Kalimat setelah "Halo Sunil,"', 160),
   ])
 
-export const EngageForms = contentGlobal('engage', 'Forms', [form('consult', 'Consultation'), form('speak', 'Speaking'), form('collaborate', 'Collaboration')])
+export const EngageForms = contentGlobal('Halaman', 'engage', 'Form', [form('consult', 'Konsultasi'), form('speak', 'Undangan bicara'), form('collaborate', 'Kolaborasi')])
+
+/* ---------- Link ---------- */
+
+export const Navigation = contentGlobal('Link', 'navigation', 'Menu', [
+  list('items', 'Menu di atas', [text('label', 'Tulisan', 18), text('href', 'Menuju ke', 300)]),
+  text('ctaLabel', 'Tombol menu', 18),
+])
+
+export const LinksPage = contentGlobal('Link', 'links', 'Sosial media & link tombol', [
+  links('socials', 'Sosial media (footer)'),
+  link('voices', 'Di bawah testimoni'),
+  link('booksFoot', 'Di bawah daftar buku'),
+  links('media', 'Link di bagian Media'),
+  links('writing', 'Link di bawah essay'),
+  text('playlistId', 'ID playlist YouTube', 60),
+  text('spotifyShowId', 'ID podcast Spotify', 40),
+], 'Link milik satu buku, produk atau artikel diedit di datanya masing-masing.')
+
+/* ---------- Pengaturan ---------- */
+
+export const SiteSettings = contentGlobal('Pengaturan', 'site', 'Google & WhatsApp', [
+  { ...(text('whatsapp', 'Nomor WhatsApp untuk form', 20) as object), validate: (v: unknown) => /^[0-9]{8,20}$/.test(String(v ?? '')) || 'Angka saja, pakai kode negara, contoh 6281234567890' } as Field,
+  text('seoTitle', 'Judul di Google', 70),
+  long('seoDescription', 'Deskripsi di Google', 160),
+  text('shareTitle', 'Judul saat dibagikan', 70),
+  long('shareDescription', 'Deskripsi saat dibagikan', 160),
+  text('shareImageAlt', 'Isi gambar saat dibagikan', 160),
+  photo('shareImage', 'Gambar saat dibagikan (1200 x 630)'),
+])

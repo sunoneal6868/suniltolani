@@ -76,14 +76,18 @@ export async function runSeed(payload: Payload, assetsDir = path.join(process.cw
     }
   }
 
-  const globals = ['site', 'navigation', 'home', 'profile', 'sections', 'engage'] as const
-  for (const slug of globals) {
+  const globals = [
+    ['site', 'site'], ['navigation', 'navigation'], ['links', 'links'], ['home', 'home'], ['profile', 'profile'],
+    ['page-fields', 'fieldsPage'], ['page-media', 'mediaPage'], ['page-writing', 'writingPage'], ['page-work', 'workPage'],
+    ['page-know', 'knowPage'], ['headings', 'headings'], ['engage', 'engage'],
+  ] as const
+  for (const [slug, key] of globals) {
     const current = (await payload.findGlobal({ slug: slug as never, depth: 0, draft: true })) as unknown as Doc
     if (current.createdAt || current.updatedAt) {
       result.skipped++
       continue
     }
-    const data = (await withPhotos(seedContent[slug])) as Doc
+    const data = (await withPhotos(seedContent[key])) as Doc
     await payload.updateGlobal({ slug: slug as never, data: { ...data, _status: 'published' } as never })
     result.created++
   }
