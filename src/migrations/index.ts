@@ -1,5 +1,6 @@
 import * as migration_20261130_093949_initial from './20261130_093949_initial';
 import * as migration_20261130_155114_login_links from './20261130_155114_login_links';
+import * as migration_20261130_161533_content from './20261130_161533_content';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261130_155114_login_links.up,
     down: migration_20261130_155114_login_links.down,
-    name: '20261130_155114_login_links'
+    name: '20261130_155114_login_links',
+  },
+  {
+    up: migration_20261130_161533_content.up,
+    down: migration_20261130_161533_content.down,
+    name: '20261130_161533_content'
   },
 ];
