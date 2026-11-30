@@ -1,4 +1,4 @@
-const WHATSAPP = "6281218182841";
+const WHATSAPP = document.documentElement.dataset.whatsapp || "6281218182841";
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
@@ -48,11 +48,8 @@ const ready = $("#ready");
 const preview = $("#preview");
 const waLink = $("#waLink");
 const copyBtn = $("#copyBtn");
-const intents = {
-  consult: ["Consult with me", "Tell me where you are. The more honest the answer, the more useful the first conversation."],
-  speak: ["Invite me to speak", "Share the room, the date and what people should leave with."],
-  collaborate: ["Collaborate with me", "Tell me the idea and why it deserves to exist."],
-};
+// Dialog titles come from the page, so the owner can edit them in the Studio.
+const intents = Object.fromEntries($$("#engage form").map((form) => [form.id.replace("form-", ""), [form.dataset.title, form.dataset.subtitle]]));
 let current = "consult";
 
 const show = (name) => {

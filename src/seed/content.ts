@@ -11,6 +11,7 @@ const host = image('bigthinkers-solo.jpg', 708, 941, 'Sunil Tolani hosting at th
 
 /** The live page as it stood when the Studio was introduced. Words are copied, never rewritten. */
 export const seedContent: SiteContent = {
+  modified: '2026-11-30',
   site: {
     seoTitle: 'Sunil Tolani | Mindset Hacker, Coach, AI Consultant & Speaker',
     seoDescription: 'Hire Sunil Tolani, the Mindset Hacker, for life and business coaching, AI consulting and speaking. Author, BigThinkersID host, Satori Triveka founder.',

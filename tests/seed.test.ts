@@ -9,13 +9,13 @@ import { runSeed, seedEndpoint } from '../src/seed/run'
 
 const entities: Record<string, string> = { '&rsquo;': '’', '&lsquo;': '‘', '&ldquo;': '“', '&rdquo;': '”', '&amp;': '&', '&#183;': '·', '&quot;': '"', '&#39;': "'" }
 const decode = (s: string) => s.replace(/&[#a-z0-9]+;/gi, (e) => entities[e] ?? e)
-const source = readFileSync('tests/fixtures/live-index.html', 'utf8') + readFileSync('public/script.js', 'utf8')
+const source = readFileSync('tests/fixtures/live-index.html', 'utf8') + readFileSync('tests/fixtures/live-script.js', 'utf8')
 const raw = decode(source)
 const visible = decode(source.replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, ''))
 
 /** Every piece of text in the seed, except file names, fixed choices and machine values. */
 const texts = (value: unknown, key = ''): string[] => {
-  if (['originalAsset', 'kind', 'look', 'lang', 'date'].includes(key)) return []
+  if (['originalAsset', 'kind', 'look', 'lang', 'date', 'modified'].includes(key)) return []
   if (typeof value === 'string') return [value]
   if (Array.isArray(value)) return value.flatMap((v) => texts(v, key))
   if (value && typeof value === 'object') return Object.entries(value).flatMap(([k, v]) => texts(v, k))

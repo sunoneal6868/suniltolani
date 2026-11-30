@@ -15,6 +15,7 @@ import { Media } from './collections/Media'
 import { Users } from './collections/Users'
 import { EngageForms, FieldsPage, Headings, Home, KnowPage, LinksPage, MediaPage, Navigation, Profile, SiteSettings, WorkPage, WritingPage } from './globals'
 import { seedEndpoint } from './seed/run'
+import { withRevalidate, withRevalidateGlobal } from './site/revalidate'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const blobToken = process.env.BLOB_READ_WRITE_TOKEN || ''
@@ -41,8 +42,9 @@ export default buildConfig({
     meta: { titleSuffix: ' | Sunil Tolani Studio', icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }] },
   },
   i18n: { supportedLanguages: { id }, fallbackLanguage: 'id' },
-  collections: [Testimonials, Books, Ventures, Gallery, Press, Essays, Media, Users, LoginLinks],
-  globals: [Home, Profile, FieldsPage, MediaPage, WritingPage, WorkPage, KnowPage, Headings, EngageForms, Navigation, LinksPage, SiteSettings],
+  // publishing any of these refreshes the website
+  collections: [...[Testimonials, Books, Ventures, Gallery, Press, Essays, Media].map(withRevalidate), Users, LoginLinks],
+  globals: [Home, Profile, FieldsPage, MediaPage, WritingPage, WorkPage, KnowPage, Headings, EngageForms, Navigation, LinksPage, SiteSettings].map(withRevalidateGlobal),
   endpoints: [...loginLinkEndpoints, seedEndpoint],
   email: resendKey
     ? resendAdapter({ apiKey: resendKey, defaultFromAddress: 'studio@suniltolani.com', defaultFromName: 'Sunil Tolani Studio' })

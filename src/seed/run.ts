@@ -6,6 +6,13 @@ import type { Image } from '../site/types'
 import { seedContent } from './content'
 
 type Result = { created: number; skipped: number }
+/** Each page in the Studio and the part of the website it was copied from. */
+export const GLOBALS = [
+    ['site', 'site'], ['navigation', 'navigation'], ['links', 'links'], ['home', 'home'], ['profile', 'profile'],
+    ['page-fields', 'fieldsPage'], ['page-media', 'mediaPage'], ['page-writing', 'writingPage'], ['page-work', 'workPage'],
+    ['page-know', 'knowPage'], ['headings', 'headings'], ['engage', 'engage'],
+] as const
+
 type Doc = Record<string, unknown>
 
 const isImage = (value: unknown): value is Image => Boolean(value && typeof value === 'object' && 'originalAsset' in value && 'alt' in value)
@@ -76,12 +83,7 @@ export async function runSeed(payload: Payload, assetsDir = path.join(process.cw
     }
   }
 
-  const globals = [
-    ['site', 'site'], ['navigation', 'navigation'], ['links', 'links'], ['home', 'home'], ['profile', 'profile'],
-    ['page-fields', 'fieldsPage'], ['page-media', 'mediaPage'], ['page-writing', 'writingPage'], ['page-work', 'workPage'],
-    ['page-know', 'knowPage'], ['headings', 'headings'], ['engage', 'engage'],
-  ] as const
-  for (const [slug, key] of globals) {
+  for (const [slug, key] of GLOBALS) {
     const current = (await payload.findGlobal({ slug: slug as never, depth: 0, draft: true })) as unknown as Doc
     if (current.createdAt || current.updatedAt) {
       result.skipped++

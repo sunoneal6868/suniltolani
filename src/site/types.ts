@@ -90,6 +90,8 @@ export type Essay = { title: string; url: string; category: string; date: string
 export type GalleryItem = { photo: Image | null; title: string; type: string; place: string; order: number }
 
 export type SiteContent = {
+  /** day of the latest edit, yyyy-mm-dd */
+  modified: string
   site: Site
   navigation: Navigation
   home: Home
