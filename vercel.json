@@ -1,13 +1,14 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "suniltolani.vercel.app" }],
+      "destination": "https://suniltolani.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "suniltolani.vercel.app"
-        }
-      ],
+      "has": [{ "type": "host", "value": "suniltolani.vercel.app" }],
       "destination": "https://suniltolani.com/:path*",
       "permanent": true
     }
