@@ -366,7 +366,7 @@ body:has(.engage[open]) { overflow: hidden; }
 
 /* ---------- Seamless imagery: cut-outs, no boxes ---------- */
 .cut { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-.cut-portrait { -webkit-mask-image: url("assets/mask-portrait.png?v=2"), linear-gradient(90deg, #000 80%, rgba(0,0,0,.55) 88%, transparent 95%), linear-gradient(180deg, #000 72%, rgba(0,0,0,.82) 84%, rgba(0,0,0,.4) 93%, transparent 99.5%); mask-image: url("assets/mask-portrait.png?v=2"), linear-gradient(90deg, #000 80%, rgba(0,0,0,.55) 88%, transparent 95%), linear-gradient(180deg, #000 72%, rgba(0,0,0,.82) 84%, rgba(0,0,0,.4) 93%, transparent 99.5%); -webkit-mask-composite: source-in, source-in; mask-composite: intersect, intersect; }
+.cut-portrait { -webkit-mask-image: url("assets/mask-portrait.png?v=3"), linear-gradient(90deg, #000 80%, rgba(0,0,0,.55) 88%, transparent 95%), linear-gradient(180deg, #000 72%, rgba(0,0,0,.82) 84%, rgba(0,0,0,.4) 93%, transparent 99.5%); mask-image: url("assets/mask-portrait.png?v=3"), linear-gradient(90deg, #000 80%, rgba(0,0,0,.55) 88%, transparent 95%), linear-gradient(180deg, #000 72%, rgba(0,0,0,.82) 84%, rgba(0,0,0,.4) 93%, transparent 99.5%); -webkit-mask-composite: source-in, source-in; mask-composite: intersect, intersect; }
 .cut-seated { -webkit-mask-image: url("assets/mask-seated.png"); mask-image: url("assets/mask-seated.png"); }
 .cut-gini { -webkit-mask-image: url("assets/mask-gini.png"); mask-image: url("assets/mask-gini.png"); }
 .cut-ribet { -webkit-mask-image: url("assets/mask-ribet.png"); mask-image: url("assets/mask-ribet.png"); }
