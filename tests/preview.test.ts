@@ -71,7 +71,9 @@ describe.skipIf(!process.env.DATABASE_URL)('the draft preview page', () => {
     expect(page).not.toContain(draft)
   })
 
-  it('refuses text longer than the design allows', async () => {
-    await expect(payload.updateGlobal({ slug: 'home' as never, data: { heroWord: 'x'.repeat(21) } as never, draft: true })).rejects.toThrow()
+  it('refuses to publish text longer than the design allows', async () => {
+    // drafts save as you type; the limit stops it at Publish, before any visitor sees it
+    await expect(payload.updateGlobal({ slug: 'home' as never, data: { heroWord: 'x'.repeat(21), _status: 'published' } as never })).rejects.toThrow('Tulisan besar')
+    expect(((await payload.findGlobal({ slug: 'home' as never })) as unknown as { heroWord: string }).heroWord).toBe('Mindset Hacker')
   })
 })
