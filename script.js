@@ -139,4 +139,16 @@ copyBtn.addEventListener("click", async () => {
   }
 });
 
+/* Interview playlist: the YouTube player loads only when someone presses play */
+$$(".poster").forEach((poster) => poster.addEventListener("click", () => {
+  const frame = document.createElement("iframe");
+  frame.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${poster.dataset.playlist}&autoplay=1`;
+  frame.title = "Sunil Tolani interview playlist on YouTube";
+  frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  frame.allowFullscreen = true;
+  poster.replaceWith(frame);
+  frame.focus();
+}));
+
 $("#year").textContent = new Date().getFullYear();

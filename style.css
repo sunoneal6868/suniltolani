@@ -232,8 +232,35 @@ blockquote { font: italic 300 clamp(2.9rem, 7.6vw, 7.5rem)/1.03 var(--display); 
 /* Get to know me */
 .know { padding-top: var(--section); }
 .know .head h2 { font-size: clamp(3rem, 8vw, 8rem); }
-.player { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); }
+.player { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
 .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.poster { position: absolute; inset: 0; width: 100%; overflow: hidden; text-align: left; isolation: isolate; background: radial-gradient(90% 120% at 0% 100%, var(--wine) 0, #3a1216 45%, #120d0c 80%); }
+.poster-photo { position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: 58%; overflow: hidden; }
+.poster-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; filter: saturate(.78) contrast(1.08); transition: transform 1.4s var(--ease), filter .6s; animation: drift 16s ease-in-out infinite alternate; }
+.poster-photo { -webkit-mask-image: linear-gradient(90deg, transparent 12%, #000 46%); mask-image: linear-gradient(90deg, transparent 12%, #000 46%); }
+.poster-copy { position: absolute; left: 6%; bottom: 9%; display: flex; flex-direction: column; align-items: flex-start; }
+.poster-label { font-weight: 500; font-size: clamp(.8rem, 1.3vw, 1.05rem); color: var(--sand); }
+.poster-title { font: 500 clamp(2.6rem, 8.4vw, 8.4rem)/.92 var(--display); letter-spacing: -.03em; margin: .5rem 0 clamp(1rem, 3vw, 2.5rem); }
+.poster-title em { display: block; font-weight: 300; color: var(--sand); }
+.wave { display: flex; align-items: flex-end; gap: clamp(3px, .45vw, 6px); height: clamp(1.5rem, 4vw, 3.5rem); }
+.wave i { width: clamp(2px, .32vw, 4px); height: var(--h); background: var(--paper); transform-origin: bottom; animation: wave 1.1s var(--d) ease-in-out infinite alternate; }
+.play { position: absolute; left: 89%; top: 78%; translate: -50% -50%; width: clamp(4.25rem, 9vw, 8rem); aspect-ratio: 1; border-radius: 50%; background: var(--paper); transition: scale .5s var(--ease), background-color .35s; }
+.play::before { content: ""; position: absolute; left: 53%; top: 50%; translate: -50% -50%; width: 30%; height: 36%; background: var(--wine); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.play::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--paper); animation: ping 2.4s var(--ease) infinite; }
+.poster:hover .play { scale: 1.1; background: var(--sand); }
+.poster:hover .poster-photo img { filter: saturate(1) contrast(1.06); }
+.poster:focus-visible { outline-offset: -6px; }
+@keyframes drift { from { scale: 1; } to { scale: 1.09; } }
+@keyframes wave { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+@keyframes ping { from { scale: 1; opacity: .8; } to { scale: 1.7; opacity: 0; } }
+@media (max-width: 640px) {
+  .player:has(.poster) { aspect-ratio: 4 / 5; }
+  .poster-photo { width: 100%; bottom: 28%; }
+  .poster-photo { -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 34%), linear-gradient(0deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 8%, #000 34%), linear-gradient(0deg, transparent 0, #000 42%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .poster-copy { bottom: 6%; }
+  .poster-title { font-size: 3.5rem; }
+  .play { left: 83%; top: 13%; }
+}
 .know-foot { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
 
 /* Footer */
