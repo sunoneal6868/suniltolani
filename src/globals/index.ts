@@ -10,8 +10,6 @@ export const SiteSettings = contentGlobal('site', 'Site settings', [
   text('shareImageAlt', 'What the share image shows', 160),
   photo('shareImage', 'Share image (1200 x 630)'),
   { ...(text('whatsapp', 'WhatsApp number for the forms', 20) as object), validate: (v: unknown) => /^[0-9]{8,20}$/.test(String(v ?? '')) || 'Digits only, with country code, for example 6281234567890' } as Field,
-  withEmphasis(text('footerLine', 'Closing line', 80)),
-  links('socials', 'Social media'),
 ])
 
 export const Navigation = contentGlobal('navigation', 'Menu', [

@@ -34,7 +34,7 @@ export default buildConfig({
     meta: { titleSuffix: ' | Sunil Tolani Studio', icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }] },
   },
   collections: [Testimonials, Books, Ventures, Press, Essays, Gallery, Media, Users, LoginLinks],
-  globals: [Home, Profile, SectionsContent, EngageForms, Navigation, SiteSettings],
+  globals: [Home, Profile, EngageForms, Navigation, SiteSettings],
   endpoints: [...loginLinkEndpoints, seedEndpoint],
   email: resendKey
     ? resendAdapter({ apiKey: resendKey, defaultFromAddress: 'studio@suniltolani.com', defaultFromName: 'Sunil Tolani Studio' })
