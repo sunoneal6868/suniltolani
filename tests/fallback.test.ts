@@ -9,13 +9,16 @@ import { snapshot } from '../src/site/snapshot'
 vi.mock('../src/site/data', () => ({ loadContent: vi.fn() }))
 
 describe('visiting the website', () => {
-  it('shows the Studio content and lets the network keep it for a minute', async () => {
+  it('shows the Studio content, never older than a minute', async () => {
     const content = structuredClone(seedContent)
     content.home.tagline = 'Fresh from the Studio'
     vi.mocked(loadContent).mockResolvedValueOnce(content)
     const res = await GET()
     expect(res.status).toBe(200)
-    expect(res.headers.get('cache-control')).toContain('s-maxage=60, stale-while-revalidate=86400')
+    // fresh for 30s, and an older copy may only be served for 30s more while the next one is made
+    const cache = res.headers.get('cache-control') ?? ''
+    const kept = Number(cache.match(/s-maxage=(\d+)/)?.[1]) + Number(cache.match(/stale-while-revalidate=(\d+)/)?.[1])
+    expect(kept).toBeLessThanOrEqual(60)
     expect(await res.text()).toContain('Fresh from the Studio')
   })
 
