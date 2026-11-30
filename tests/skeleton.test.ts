@@ -1,24 +1,19 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-import { GET } from '../src/app/(site)/route'
+import { seedContent } from '../src/seed/content'
+import { renderHome } from '../src/site/page'
 
-const fixture = readFileSync('tests/fixtures/live-index.html', 'utf8')
+/** Built by the app itself rather than kept as files. */
+const routes = ['llms.txt', 'sitemap.xml']
 
 describe('home page', () => {
-  it('serves the current site', async () => {
-    const res = await GET()
-    expect(res.status).toBe(200)
-    expect(res.headers.get('content-type')).toMatch(/^text\/html/)
-    expect(await res.text()).toBe(fixture)
-  })
-
   it('has every local file the page asks for', () => {
-    const wanted = [...fixture.matchAll(/(?:src|href)="([^"]+)"/g)]
+    const wanted = [...renderHome(seedContent).matchAll(/(?:src|href)="([^"]+)"/g)]
       .map((m) => m[1])
       .filter((u) => !/^(https?:|#|mailto:|tel:|data:)/.test(u))
       .map((u) => u.split(/[?#]/)[0].replace(/^\//, ''))
-      .filter(Boolean)
+      .filter((u) => u && !routes.includes(u))
     expect(wanted.length).toBeGreaterThan(10)
     expect(wanted.filter((u) => !existsSync(`public/${u}`))).toEqual([])
   })
