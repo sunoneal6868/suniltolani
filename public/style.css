@@ -509,3 +509,14 @@ body:has(.engage[open]) { overflow: hidden; }
   .gallery li:nth-child(5n+1):last-child, .gallery li:nth-child(5n+3):last-child { grid-column: 1 / -1; }
   .gallery li:nth-child(5n+4):last-child { grid-column: span 8; }
 }
+
+/* ---------- Photos uploaded in the Studio ---------- */
+/* A replacement has no hand-made cut-out, so its edges fade into the page instead. */
+img.cut-soft, .profile-photo img.cut-soft, .media figure img.cut-soft, .poster-photo img.cut-soft {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 72%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 72%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+/* keep its own proportions where the original had a fixed shape */
+.hero-photo img.cut-soft, .poster-photo img.cut-soft, .ventures .v-photo img.cut-soft { aspect-ratio: auto; object-fit: cover; }
+.v-pin[hidden], .ventures[hidden] { display: none; }
