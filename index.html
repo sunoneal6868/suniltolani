@@ -2,169 +2,351 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sunil Tolani — Life & Consciousness Mentor</title>
-  <meta name="description" content="Sunil Tolani: Life & Consciousness Mentor, Author, Coach and Business Consultant. Question deeply. Live consciously. Create freely." />
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sunil Tolani — Mindset Hacker. Life Coach, Business Coach, AI Enabler</title>
+  <meta name="description" content="Sunil Tolani, the Mindset Hacker: life coach, business coach, tech consultant and AI enabler, author and podcast host. Consult, invite to speak, or collaborate." />
+  <meta name="theme-color" content="#100f0e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sunil Tolani — Question deeply. Live consciously. Create freely." />
+  <meta property="og:description" content="Consult, invite to speak, or collaborate." />
+  <meta property="og:image" content="https://suniltolani.vercel.app/assets/portrait.jpg" />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=boska@300,400,401,500&f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="motion.css?v=8" />
 </head>
 <body>
-  <header class="site-header">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="curtain" aria-hidden="true"><span><i>Question deeply.</i></span></div>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="peek" aria-hidden="true"><img alt="" /></div>
+
+  <header class="nav" id="nav">
     <a href="#top" class="brand">Sunil Tolani</a>
-    <nav>
-      <a href="#biography">Biography</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#profile">Profile</a>
       <a href="#books">Books</a>
       <a href="#ventures">Ventures</a>
       <a href="#media">Media</a>
-      <a href="#connect">Connect</a>
+      <a href="#writing">Writing</a>
+      <a href="#work" class="nav-cta">Work with me</a>
     </nav>
   </header>
 
-  <main id="top">
-    <!-- 01. Hero -->
-    <section class="hero" id="identity">
-      <p class="kicker">Experience. Perspective. Consciousness.</p>
-      <h1>Sunil Tolani<span>.</span></h1>
-      <p class="title">Life &amp; Consciousness Mentor</p>
-      <p class="roles">Author · Coach · Business Consultant</p>
-      <p class="intro">Over two decades of entrepreneurial and professional experience. A lifelong exploration of human consciousness. A commitment to challenging conventional thinking.</p>
-      <p class="tagline">Question deeply. Live consciously. Create freely.</p>
-      <p class="hero-note">Discover the man. Explore the mind. Experience the work.</p>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-photo">
+        <img src="assets/portrait.jpg" alt="Sunil Tolani, arms crossed, smiling" width="1536" height="1229" fetchpriority="high" />
+      </div>
+      <div class="hero-lead">
+        <p class="hero-role"><strong>The <span data-rotate="Mindset Hacker|Life Coach|Business Coach|AI Enabler|Podcast Host">Mindset Hacker</span></strong><span>Life Coach, Business Coach, AI Enabler, Author and Podcast Host</span></p>
+        <p class="hero-say">I help people and businesses see clearly, decide wisely and grow <em>consciously.</em></p>
+        <ul class="hero-actions">
+          <li><a href="#consult" data-open="consult">Consult with me</a></li>
+          <li><a href="#speak" data-open="speak">Invite me to speak</a></li>
+          <li><a href="#collaborate" data-open="collaborate">Collaborate with me</a></li>
+        </ul>
+      </div>
+      <h1 class="masthead" id="masthead"><span><i>Sunil</i></span> <span><i>Tolani</i></span></h1>
     </section>
 
-    <!-- 02. Authority at a glance -->
-    <section class="credentials" aria-label="Credentials">
-      <div class="cred">
-        <span class="cred-figure">20+</span>
-        <span class="cred-label">Years of Experience</span>
-        <span class="cred-sub">Business &amp; Entrepreneurship</span>
-      </div>
-      <div class="cred">
-        <span class="cred-figure">Author</span>
-        <span class="cred-label">Books &amp; Publications</span>
-        <span class="cred-sub">Physical &amp; Digital Works</span>
-      </div>
-      <div class="cred">
-        <span class="cred-figure">Co-Founder &amp; Host</span>
-        <span class="cred-label">BigThinkersID</span>
-        <span class="cred-sub">Media &amp; Podcast</span>
-      </div>
-      <div class="cred">
-        <span class="cred-figure">Founder</span>
-        <span class="cred-label">Satori Triveka</span>
-        <span class="cred-sub">Integrated Coaching &amp; Consulting</span>
-      </div>
-      <div class="cred">
-        <span class="cred-figure">Framework Creator</span>
-        <span class="cred-label">B.E.S.T.I.E Framework</span>
-        <span class="cred-sub">Business &amp; Leadership Development</span>
-      </div>
-      <div class="cred">
-        <span class="cred-figure">Digital Innovator</span>
-        <span class="cred-label">KinerjaTim.com</span>
-        <span class="cred-sub">People &amp; Organizational Intelligence</span>
-      </div>
-    </section>
-
-    <!-- 03. Biography -->
-    <section class="section bio" id="biography">
-      <p class="section-no">03</p>
-      <h2>Meet Sunil Tolani</h2>
-      <p class="bio-role"><strong>Life &amp; Consciousness Mentor | Author | Coach | Business Consultant</strong></p>
-      <p>At the intersection of consciousness, entrepreneurship and human development, Sunil Tolani brings together over two decades of professional experience, entrepreneurial insights and a lifelong exploration of what it means to live consciously.</p>
-      <p>His work extends across personal development, business transformation, leadership, authorship, media and digital innovation.</p>
-      <p>As an author, his works include <em>Udah, Gini Aja!</em>, <em>Gue Ogah Ribet</em>, and <em>Udah, Tenang Aja!</em>, exploring life, mindset, spirituality and human consciousness through an unconventional yet practical lens.</p>
-      <p>As the Founder of Satori Triveka, Creator of the B.E.S.T.I.E Framework, and Co-Founder &amp; Host of the BigThinkersID Media Podcast, Sunil translates ideas into frameworks, conversations, platforms and meaningful experiences.</p>
-      <p>Beyond his professional endeavors, his work is driven by a deeper purpose: helping individuals recognize their unconscious patterns, challenge their limiting beliefs, and reclaim the freedom to consciously create their lives.</p>
-      <p class="pull">He does not advocate a perfect life, but a conscious one.</p>
-      <p>His philosophy is grounded in a simple distinction: we have the freedom to choose what we create, the responsibility to own our actions, and the wisdom to accept that not every outcome is within our control.</p>
-      <p class="bio-sign"><strong>Professional in conduct. Unfiltered in thought. Conscious in intention.</strong></p>
-    </section>
-
-    <!-- 04. Philosophy -->
-    <section class="section philosophy" id="philosophy">
-      <p class="section-no">04</p>
-      <h2>A Conscious Way of Living</h2>
-      <div class="statements">
-        <p class="statement">The freedom to choose what we create.</p>
-        <p class="statement">The responsibility to own our actions.</p>
-        <p class="statement">The wisdom to accept what lies beyond our control.</p>
-      </div>
-    </section>
-
-    <!-- 05. Books -->
-    <section class="section" id="books">
-      <p class="section-no">05</p>
-      <h2>Words That Challenge</h2>
-      <ul class="books">
-        <li>
-          <h3><em>Udah, Gini Aja!</em></h3>
-          <p>Synopsis to be added.</p>
-          <a href="#" class="link">Buy link (to be added)</a>
+    <section class="roles shell" aria-labelledby="roles-h">
+      <header class="roles-head" data-reveal>
+        <h2 id="roles-h" aria-label="Mindset Hacker.">Mindset <em data-scramble>Hacker.</em></h2>
+        <p>Over two decades of entrepreneurial and professional experience, a lifelong exploration of consciousness, and one habit: questioning what everyone else takes for granted.</p>
+      </header>
+      <ul>
+        <li data-reveal data-preview="assets/sunil-seated.webp">
+          <h3>Life Coach</h3>
+          <p>Life coaching, hypnotherapy and NLP through Sukha Tumuwuh. Recognise the pattern, then choose your response consciously.</p>
+          <a href="#consult" data-open="consult" data-area="Life coaching">Work on your mind</a>
         </li>
-        <li>
-          <h3><em>Gue Ogah Ribet</em></h3>
-          <p>Synopsis to be added.</p>
-          <a href="#" class="link">Buy link (to be added)</a>
+        <li data-reveal data-preview="assets/bestie-framework.jpg">
+          <h3>Business Coach</h3>
+          <p>Strategy, leadership and alignment through Satori Triveka and the B.E.S.T.I.E Framework, for founders tired of thinking alone.</p>
+          <a href="#consult" data-open="consult" data-area="Business coaching">Work on your business</a>
         </li>
-        <li>
-          <h3><em>Udah, Tenang Aja!</em></h3>
-          <p>Synopsis to be added.</p>
-          <a href="#" class="link">Buy link (to be added)</a>
+        <li data-reveal data-preview="assets/portrait.jpg">
+          <h3>AI Enabler</h3>
+          <p>Tech consulting grounded in systems architecture and software development. AI that fits how your team actually works.</p>
+          <a href="#consult" data-open="consult" data-area="Tech consulting &amp; AI enablement">Put AI to work</a>
+        </li>
+        <li data-reveal data-preview="assets/bigthinkers.jpg">
+          <h3>Podcast Host</h3>
+          <p>Co-Founder and Host of BigThinkersID. Real conversations about the decisions behind the success story.</p>
+          <a href="#collaborate" data-open="collaborate">Start a conversation</a>
         </li>
       </ul>
     </section>
 
-    <!-- 06. Ventures -->
-    <section class="section" id="ventures">
-      <p class="section-no">06</p>
-      <h2>Ideas Into Reality</h2>
-      <ul class="ventures">
-        <li>
-          <h3>Satori Triveka</h3>
-          <p>Integrated coaching and consulting. Founder.</p>
-        </li>
-        <li>
-          <h3>B.E.S.T.I.E Framework</h3>
-          <p>Business and leadership development framework. Creator.</p>
-        </li>
-        <li>
-          <h3>KinerjaTim.com</h3>
-          <p>People and organizational intelligence. Digital innovator.</p>
-        </li>
+    <section class="mirror shell" aria-labelledby="mirror-h">
+      <div class="mirror-head" data-reveal>
+        <h2 id="mirror-h">Which one sounds like you?</h2>
+        <p>Pick the sentence that is closest. It becomes the start of our conversation.</p>
+      </div>
+      <ul>
+        <li data-reveal><button type="button" data-open="consult" data-situation="I'm successful, but I still feel stuck." data-area="Leadership &amp; mindset coaching"><q>I&rsquo;m successful, but I still feel stuck.</q><span>Clarity</span></button></li>
+        <li data-reveal><button type="button" data-open="consult" data-situation="My team is talented, but we're not aligned." data-area="Executive consulting"><q>My team is talented, but we&rsquo;re not aligned.</q><span>Authority</span></button></li>
+        <li data-reveal><button type="button" data-open="consult" data-situation="I want to build my personal brand, but I don't know where to start." data-area="Personal &amp; product branding"><q>I want to build my personal brand, but I don&rsquo;t know where to start.</q><span>Attention</span></button></li>
+        <li data-reveal><button type="button" data-open="consult" data-situation="I know AI can help, but it feels overwhelming." data-area="Tech consulting &amp; AI enablement"><q>I know AI can help, but it feels overwhelming.</q><span>Leverage</span></button></li>
       </ul>
     </section>
 
-    <!-- 07. Media -->
-    <section class="section" id="media">
-      <p class="section-no">07</p>
-      <h2>Conversations That Matter</h2>
-      <p><strong>BigThinkersID</strong>, a media and podcast platform. Co-Founder &amp; Host.</p>
-      <p class="placeholder">Featured interviews and appearances to be added.</p>
+    <div class="band" aria-hidden="true">
+      <p data-drift="-1">Question deeply. Live consciously. Create freely. Question deeply. Live consciously.</p>
+      <p data-drift="1">Mindset Hacker, Life Coach, Business Coach, AI Enabler, Podcast Host, Author.</p>
+    </div>
+
+    <section class="profile" id="profile">
+      <div class="shell profile-grid">
+        <figure class="profile-photo" data-wipe>
+          <img src="assets/sunil-seated.webp" alt="Sunil Tolani writing notes in his study" width="1122" height="1402" loading="lazy" />
+        </figure>
+        <div class="profile-text">
+          <h2 data-reveal>The man behind the mind</h2>
+          <p class="lede" data-reveal>At the intersection of consciousness, entrepreneurship and human development, Sunil Tolani brings together over two decades of professional experience, entrepreneurial insights and a lifelong exploration of what it means to live consciously.</p>
+          <div class="columns" data-reveal>
+            <p>His work extends across personal development, business transformation, leadership, authorship, media and digital innovation.</p>
+            <p>As an author, his works include <em>Udah, Gini Aja!</em>, <em>Gue Ogah Ribet</em>, and <em>Udah, Tenang Aja!</em>, exploring life, mindset, spirituality and human consciousness through an unconventional yet practical lens.</p>
+            <p>As the Founder of Satori Triveka, Creator of the B.E.S.T.I.E Framework, and Co-Founder &amp; Host of BigThinkersID Media Podcast, Sunil translates ideas into frameworks, conversations, platforms and meaningful experiences.</p>
+            <p>Beyond his professional endeavors, his work is driven by a deeper purpose: helping individuals recognize their unconscious patterns, challenge their limiting beliefs, and reclaim the freedom to consciously create their lives.</p>
+          </div>
+        </div>
+      </div>
+      <div class="shell">
+        <blockquote data-reveal>He does not advocate a perfect life, but a conscious one.</blockquote>
+        <dl class="triad">
+          <div data-reveal><dt>Freedom</dt><dd>to choose what we create.</dd></div>
+          <div data-reveal><dt>Responsibility</dt><dd>to own our actions.</dd></div>
+          <div data-reveal><dt>Wisdom</dt><dd>to accept that not every outcome is within our control.</dd></div>
+        </dl>
+        <div class="profile-foot" data-reveal>
+          <p class="signoff">Professional in conduct. Unfiltered in thought. Conscious in intention.</p>
+          <p class="certs">Certified Hypnotherapist (CHt), NLP Associate Coach, Certified Life Coach</p>
+        </div>
+      </div>
     </section>
 
-    <!-- 08. Perspectives -->
-    <section class="section" id="perspectives">
-      <p class="section-no">08</p>
-      <h2>The Unfiltered Mind</h2>
-      <p class="placeholder">Selected writings and perspectives to be added.</p>
+    <section class="books shell" id="books">
+      <header class="head" data-reveal>
+        <h2>Words that challenge</h2>
+        <p>Life, mindset, spirituality and human consciousness through an unconventional yet practical lens.</p>
+      </header>
+      <article class="feature">
+        <figure data-wipe><img src="assets/book-udah-gini-aja.webp" alt="Book: Udah, Gini Aja!" width="1199" height="1312" loading="lazy" /></figure>
+        <div data-reveal>
+          <h3>Udah, Gini Aja!</h3>
+          <p lang="id">Lebih dari 100 mindset hacks simple yang bisa langsung dipraktekin.</p>
+          <p class="links"><a href="https://udahginiaja.com/" target="_blank" rel="noopener">Visit the book</a><a href="https://shopee.co.id/Buku-Udah-Gini-Aja-%E2%80%93-Sunil-R.-Tolani-(Original)-Mindset-Hacks-Anti-Overthinking-Mental-Block-Self-Improvement-i.144506165.28542443694" target="_blank" rel="noopener">Buy on Shopee</a></p>
+        </div>
+      </article>
+      <ul class="shelf">
+        <li data-reveal>
+          <a href="https://lynk.id/suniltolani/8xzv35dgvp0w" target="_blank" rel="noopener">
+            <span class="cover"><img src="assets/book-udah-tenang-aja.jpg" alt="" width="1084" height="1500" loading="lazy" /></span>
+            <h3>Udah, Tenang Aja!</h3>
+            <p lang="id">Panduan lembut memprogram ulang pikiran, emosi, rejeki, dan energi hidup kamu.</p>
+            <span class="go">Get the ebook</span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a href="https://lynk.id/suniltolani/w38y9k1xozzz" target="_blank" rel="noopener">
+            <span class="cover"><img src="assets/book-semesta-bukan-atm.jpg" alt="" width="1085" height="1500" loading="lazy" /></span>
+            <h3>Semesta Bukan ATM!</h3>
+            <p lang="id">Kenapa Law of Attraction sering gagal dan bagaimana momentum sebenarnya bekerja.</p>
+            <span class="go">Get the ebook</span>
+          </a>
+        </li>
+        <li data-reveal class="first">
+          <span class="cover"><img src="assets/book-gue-ogah-ribet.jpg" alt="Book: Gue Ogah Ribet, front and back cover" width="450" height="340" loading="lazy" /></span>
+          <h3>Gue Ogah Ribet</h3>
+          <p>Where the writing began. Sunil&rsquo;s first book, published by Aksoro.id in 2021. No longer on sale.</p>
+        </li>
+      </ul>
+      <p class="links shelf-foot" data-reveal><a href="https://lynk.id/suniltolani" target="_blank" rel="noopener">All digital products</a></p>
     </section>
 
-    <!-- 09. Engagement -->
-    <section class="section connect" id="connect">
-      <p class="section-no">09</p>
-      <h2>Meaningful Connections</h2>
-      <p>For coaching, consulting, speaking and collaboration.</p>
-      <p><a href="mailto:hello@example.com" class="cta">Get in touch</a></p>
+    <section class="ventures shell" id="ventures">
+      <div class="v-pin"><div class="v-stage">
+      <header class="head" data-reveal>
+        <h2>Ideas into reality</h2>
+        <p>Frameworks and platforms built to be used, not admired.</p>
+      </header>
+      <ul>
+        <li data-reveal><a href="https://www.satoritriveka.com/" target="_blank" rel="noopener">
+          <span class="v-img v-logo"><img src="assets/satori-triveka.webp" alt="" width="1774" height="887" loading="lazy" /></span>
+          <h3>Satori Triveka</h3><span class="v-role">Founder</span>
+          <p>Coaching, consulting and AI enablement for leaders and teams, through four levers: Clarity, Authority, Attention and Leverage.</p>
+        </a></li>
+        <li data-reveal><a href="https://bestieframework.com/" target="_blank" rel="noopener">
+          <span class="v-img v-photo"><img src="assets/bestie-framework.jpg" alt="" width="1060" height="880" loading="lazy" /></span>
+          <h3>B.E.S.T.I.E Framework</h3><span class="v-role">Creator</span>
+          <p>A clarity-first system that helps entrepreneurs and leaders see where they honestly stand, and grow in a healthy order.</p>
+        </a></li>
+        <li data-reveal><a href="https://www.kinerjatim.com/" target="_blank" rel="noopener">
+          <span class="v-img v-kinerja"><img src="assets/kinerjatim-logo.png" alt="" width="658" height="174" loading="lazy" /></span>
+          <h3>KinerjaTim</h3><span class="v-role">Digital Innovator</span>
+          <p>A research-based assessment of work behaviour and motivation: 8 performance archetypes, 4 core drivers, 50 items.</p>
+        </a></li>
+        <li data-reveal><a href="https://www.sukhatumuwuh.com/" target="_blank" rel="noopener">
+          <span class="v-img v-sukha"><img src="assets/sukhatumuwuh-logo.png" alt="" width="540" height="124" loading="lazy" /></span>
+          <h3>Sukha Tumuwuh</h3><span class="v-role">Life Coach &amp; Practitioner</span>
+          <p>Life coaching, hypnotherapy and NLP in a non-clinical space with clear boundaries.</p>
+        </a></li>
+      </ul>
+      <div class="v-bar" aria-hidden="true"><i></i></div>
+      </div></div>
+    </section>
+
+    <section class="media" id="media">
+      <div class="shell media-grid">
+        <figure data-wipe><img src="assets/bigthinkers.jpg" alt="Sunil Tolani hosting at the BigThinkers podcast table" width="822" height="941" loading="lazy" /></figure>
+        <div data-reveal>
+          <h2>Conversations that matter</h2>
+          <p class="media-lede"><strong>BigThinkersID</strong>, co-founded and hosted by Sunil. Real conversations, real decisions, real perspectives.</p>
+          <p class="links"><a href="https://www.youtube.com/@BigThinkersID" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/show/7d5vn9weUU2uWFTvy7e0xR" target="_blank" rel="noopener">Spotify</a><a href="https://www.youtube.com/playlist?list=PLhyzAe2jW86_OkD_Vhe8sD1OoDQXaRa2Q" target="_blank" rel="noopener">Interviews</a></p>
+          <button type="button" class="btn btn-ghost" data-open="collaborate" data-type="BigThinkersID brand partnership">Partner with BigThinkersID</button>
+        </div>
+      </div>
+      <div class="shell press" data-reveal>
+        <h3>As covered in</h3>
+        <ul>
+          <li><a href="https://mediaindonesia.com/humaniora/858234/sunil-r-tolani-gelar-ajang-meet--greet--book-signing-buku-udah-gini-aja" target="_blank" rel="noopener">Media Indonesia</a></li>
+          <li><a href="https://bisnisjakarta.co.id/ratusan-orang-datang-ke-kota-kasablanka-untuk-satu-pesan-ini-udah-gini-aja/" target="_blank" rel="noopener">Bisnis Jakarta</a></li>
+          <li><a href="https://radarjakarta.id/di-tengah-kesibukan-acara-ini-mengajak-peserta-berhenti-dan-bertanya-tentang-hidup/" target="_blank" rel="noopener">Radar Jakarta</a></li>
+          <li><a href="https://www.detik60.com/profil/37016663831/satu-buku-satu-ebook-dan-satu-ruang-yang-membuat-orang-berhenti-sekadar-sibuk" target="_blank" rel="noopener">Detik60</a></li>
+          <li><a href="https://www.kompasiana.com/tetypolmasari5220/69818663c925c434e9745582/dari-diri-ke-karya-ke-dampak-refleksi-untuk-terlalu-sibuk-mengejar-hidup-sampai-lupa-menikmatinya" target="_blank" rel="noopener">Kompasiana</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="writing shell" id="writing">
+      <div data-reveal>
+        <h2>I simplify the complex.</h2>
+        <ul class="beliefs">
+          <li>Clarity beats motivation.</li>
+          <li>Questions create more change than advice.</li>
+          <li>Growth is subtraction.</li>
+          <li>Simplicity is a superpower.</li>
+          <li>You&rsquo;re not broken. You&rsquo;re just human.</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="essays">
+          <li data-reveal><a href="https://suniltolani.substack.com/p/from-hello-to-hired" target="_blank" rel="noopener"><h3>From Hello to Hired</h3><span>Career &amp; networking, 21 October 2026</span></a></li>
+          <li data-reveal><a href="https://suniltolani.substack.com/p/maybe-youre-not-stuck-maybe-youre" target="_blank" rel="noopener"><h3>Maybe You&rsquo;re Not Stuck. Maybe You&rsquo;re Looking in the Wrong Place.</h3><span>Clarity, 30 August 2026</span></a></li>
+          <li data-reveal><a href="https://suniltolani.substack.com/p/ai-wont-replace-you-but-it-might" target="_blank" rel="noopener"><h3>AI Won&rsquo;t Replace You. But It Might Expose You.</h3><span>AI &amp; work, 16 August 2026</span></a></li>
+        </ul>
+        <p class="links" data-reveal><a href="https://suniltolani.substack.com/" target="_blank" rel="noopener">All essays on Substack</a><a href="https://medium.com/@sunil.tolani" target="_blank" rel="noopener">Medium</a></p>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="shell">
+        <h2 data-reveal>Let&rsquo;s do the <em>real</em> work.</h2>
+        <ul>
+          <li data-reveal>
+            <h3>Consult with me</h3>
+            <p>For founders, leaders and individuals who need to see the real problem and decide with confidence.</p>
+            <p class="topics">Life coaching. Business coaching. Tech consulting and AI enablement.</p>
+            <a href="#consult" class="btn btn-paper" data-open="consult">Start a consultation</a>
+          </li>
+          <li data-reveal>
+            <h3>Invite me to speak</h3>
+            <p>For companies, communities and event organisers who want a room to leave thinking differently.</p>
+            <p class="topics">Mindset, leadership and AI at work. Keynotes, workshops, corporate training, panels and podcasts.</p>
+            <a href="#speak" class="btn btn-paper" data-open="speak">Send an invitation</a>
+          </li>
+          <li data-reveal>
+            <h3>Collaborate with me</h3>
+            <p>For brands, media and builders with an idea worth putting real effort behind.</p>
+            <p class="topics">BigThinkersID partnerships, content, publishing and business ventures.</p>
+            <a href="#collaborate" class="btn btn-paper" data-open="collaborate">Propose an idea</a>
+          </li>
+        </ul>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p class="footer-line">Question deeply. Live consciously. Create freely.</p>
-    <p>&copy; <span id="year"></span> Sunil Tolani</p>
+  <footer class="footer shell">
+    <p class="footer-line">Question deeply. Live consciously. <em>Create freely.</em></p>
+    <ul class="social">
+      <li><a href="https://instagram.com/nealtolani" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/in/suniltolani" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.tiktok.com/@mindsetmerdeka" target="_blank" rel="noopener">TikTok</a></li>
+      <li><a href="https://www.youtube.com/@BigThinkersID" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://open.spotify.com/show/7d5vn9weUU2uWFTvy7e0xR" target="_blank" rel="noopener">Spotify</a></li>
+      <li><a href="https://suniltolani.substack.com/" target="_blank" rel="noopener">Substack</a></li>
+      <li><a href="https://medium.com/@sunil.tolani" target="_blank" rel="noopener">Medium</a></li>
+      <li><a href="https://lynk.id/suniltolani" target="_blank" rel="noopener">Lynk.id</a></li>
+    </ul>
+    <p class="copy">&copy; <span id="year">2026</span> Sunil Tolani</p>
   </footer>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  <dialog class="engage" id="engage" aria-labelledby="engage-title">
+    <div class="engage-top">
+      <div class="tabs" role="tablist" aria-label="How would you like to work together?">
+        <button type="button" role="tab" id="tab-consult" aria-controls="form-consult" data-tab="consult">Consult</button>
+        <button type="button" role="tab" id="tab-speak" aria-controls="form-speak" data-tab="speak">Speaking</button>
+        <button type="button" role="tab" id="tab-collaborate" aria-controls="form-collaborate" data-tab="collaborate">Collaborate</button>
+      </div>
+      <button type="button" class="close" id="closeEngage">Close</button>
+    </div>
+    <h2 id="engage-title">Consult with me</h2>
+    <p class="engage-sub" id="engage-sub"></p>
+
+    <form id="form-consult" role="tabpanel" aria-labelledby="tab-consult" data-intent="Consultation request">
+      <label>Your name<input name="Name" autocomplete="name" required /></label>
+      <label>WhatsApp number<input name="WhatsApp" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+ ()\-]{8,20}" title="8 to 20 digits" required /></label>
+      <label>Email <small>optional</small><input name="Email" type="email" autocomplete="email" /></label>
+      <label>Company and role <small>optional</small><input name="Company and role" autocomplete="organization" /></label>
+      <label>I need help with<select name="Area" required><option value="">Choose one</option><option>Life coaching</option><option>Business coaching</option><option>Leadership &amp; mindset coaching</option><option>Executive consulting</option><option>Tech consulting &amp; AI enablement</option><option>Personal &amp; product branding</option><option>Not sure yet</option></select></label>
+      <label>Preferred format<select name="Format"><option>Online</option><option>In person</option><option>Either</option></select></label>
+      <label class="full">What is going on right now?<textarea name="Situation" rows="4" maxlength="900" required></textarea></label>
+      <button type="submit" class="btn btn-wine full">Continue to WhatsApp</button>
+    </form>
+
+    <form id="form-speak" role="tabpanel" aria-labelledby="tab-speak" data-intent="Speaking invitation" hidden>
+      <label>Your name<input name="Name" autocomplete="name" required /></label>
+      <label>Organisation<input name="Organisation" autocomplete="organization" required /></label>
+      <label>WhatsApp number<input name="WhatsApp" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+ ()\-]{8,20}" title="8 to 20 digits" required /></label>
+      <label>Email<input name="Email" type="email" autocomplete="email" required /></label>
+      <label>Event name<input name="Event" required /></label>
+      <label>Date <small>optional</small><input name="Date" type="date" /></label>
+      <label>City or online<input name="Location" required /></label>
+      <label>Audience size <small>optional</small><input name="Audience size" inputmode="numeric" /></label>
+      <label class="full">Format<select name="Format" required><option value="">Choose one</option><option>Keynote</option><option>Workshop</option><option>Corporate training</option><option>Panel</option><option>Podcast or media</option></select></label>
+      <label class="full">Topic and what the audience should leave with<textarea name="Brief" rows="4" maxlength="900" required></textarea></label>
+      <button type="submit" class="btn btn-wine full">Continue to WhatsApp</button>
+    </form>
+
+    <form id="form-collaborate" role="tabpanel" aria-labelledby="tab-collaborate" data-intent="Collaboration proposal" hidden>
+      <label>Your name<input name="Name" autocomplete="name" required /></label>
+      <label>Brand or organisation <small>optional</small><input name="Organisation" autocomplete="organization" /></label>
+      <label>WhatsApp number<input name="WhatsApp" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+ ()\-]{8,20}" title="8 to 20 digits" required /></label>
+      <label>Email<input name="Email" type="email" autocomplete="email" required /></label>
+      <label>Type of collaboration<select name="Type" required><option value="">Choose one</option><option>BigThinkersID brand partnership</option><option>Content or media</option><option>Books or publishing</option><option>Business partnership</option><option>Something else</option></select></label>
+      <label>Website or social link <small>optional</small><input name="Link" inputmode="url" /></label>
+      <label class="full">Your idea<textarea name="Idea" rows="4" maxlength="900" required></textarea></label>
+      <label class="full">Timeline or budget <small>optional</small><input name="Timeline or budget" /></label>
+      <button type="submit" class="btn btn-wine full">Continue to WhatsApp</button>
+    </form>
+
+    <div class="ready" id="ready" hidden tabindex="-1">
+      <h3>One last step.</h3>
+      <p>Your message is ready. It reaches Sunil only after you press <strong>send</strong> in WhatsApp.</p>
+      <pre id="preview"></pre>
+      <div class="ready-actions">
+        <a class="btn btn-wine" id="waLink" target="_blank" rel="noopener">Open WhatsApp</a>
+        <button type="button" class="btn btn-line" id="copyBtn">Copy message</button>
+        <button type="button" class="btn btn-line" id="editBtn">Edit answers</button>
+      </div>
+    </div>
+    <p class="privacy">This page does not store your answers.</p>
+  </dialog>
+
+  <script src="script.js?v=8"></script>
+  <script src="motion.js?v=8"></script>
 </body>
 </html>
