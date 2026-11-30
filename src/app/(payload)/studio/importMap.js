@@ -1,3 +1,6 @@
+import { RowLabel as RowLabel_0cab9af1de2279618f92f1c54af4afe8 } from '../../../components/studio/RowLabel'
+import { Mark as Mark_53b6d5f15d242368e5d8980135770e76 } from '../../../components/studio/Brand'
+import { Logo as Logo_53b6d5f15d242368e5d8980135770e76 } from '../../../components/studio/Brand'
 import { NavHome as NavHome_c0d3d0cda611e25e84666a5f0f7ea835 } from '../../../components/studio/NavHome'
 import { Welcome as Welcome_b334a13cf2a4c0e37ddfc01744b2529d } from '../../../components/studio/Welcome'
 import { EmailLogin as EmailLogin_c400731527111896205a332955060359 } from '../../../components/studio/EmailLogin'
@@ -6,6 +9,9 @@ import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "/components/studio/RowLabel#RowLabel": RowLabel_0cab9af1de2279618f92f1c54af4afe8,
+  "/components/studio/Brand#Mark": Mark_53b6d5f15d242368e5d8980135770e76,
+  "/components/studio/Brand#Logo": Logo_53b6d5f15d242368e5d8980135770e76,
   "/components/studio/NavHome#NavHome": NavHome_c0d3d0cda611e25e84666a5f0f7ea835,
   "/components/studio/Welcome#Welcome": Welcome_b334a13cf2a4c0e37ddfc01744b2529d,
   "/components/studio/EmailLogin#EmailLogin": EmailLogin_c400731527111896205a332955060359,
