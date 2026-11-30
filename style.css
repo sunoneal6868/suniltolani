@@ -66,7 +66,7 @@ em { font-style: italic; }
 .hero-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; }
 .hero-name strong { font-weight: 600; font-size: 1.15rem; }
 .hero-name span { font: italic 400 1.35rem var(--display); color: var(--sand); }
-.hire { font-weight: 500; font-size: clamp(2.9rem, min(7vw, 11.2vh), 7.5rem); line-height: .98; letter-spacing: -.028em; margin: .9rem 0 1.25rem; }
+.hire { font-weight: 500; font-size: clamp(2.9rem, min(7vw, 11.2vh), 7.25rem); line-height: .98; letter-spacing: -.028em; margin: .9rem 0 1.25rem; }
 .hire em { color: var(--sand); font-weight: 400; }
 .line { display: block; overflow: hidden; padding: 0 .06em .08em 0; margin-bottom: -.08em; }
 .line > span { display: block; animation: lift .9s var(--ease) both; }
