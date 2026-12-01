@@ -13,6 +13,7 @@ import { LoginLinks } from './collections/LoginLinks'
 import { Books, Essays, Gallery, Press, Testimonials, Ventures } from './collections/content'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
+import { withStrictSsl } from './db/connectionString'
 import { EngageForms, FieldsPage, Headings, Home, KnowPage, LinksPage, MediaPage, Navigation, Profile, SiteSettings, WorkPage, WritingPage } from './globals'
 import { seedEndpoint } from './seed/run'
 import { withRevalidate, withRevalidateGlobal } from './site/revalidate'
@@ -61,7 +62,7 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { autoGenerate: false },
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URL || '', max: 5 },
+    pool: { connectionString: withStrictSsl(process.env.DATABASE_URL || ''), max: 5 },
     migrationDir: path.resolve(dirname, 'migrations'),
     push: false,
   }),
