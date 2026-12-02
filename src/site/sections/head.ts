@@ -45,7 +45,7 @@ ${raw(data)}
 </script>
 <link rel="preconnect" href="https://api.fontshare.com" />
 <link href="https://api.fontshare.com/v2/css?f[]=boska@300,400,401,500&f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=30" />
+<link rel="stylesheet" href="style.css?v=31" />
 <link rel="stylesheet" href="motion.css?v=33" />
 </head>`
 }

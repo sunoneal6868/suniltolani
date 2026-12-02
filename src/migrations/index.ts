@@ -4,6 +4,7 @@ import * as migration_20261130_161533_content from './20261130_161533_content';
 import * as migration_20261130_162229_regroup_drop from './20261130_162229_regroup_drop';
 import * as migration_20261130_162543_regroup_pages from './20261130_162543_regroup_pages';
 import * as migration_20261202_070000_hero_word from './20261202_070000_hero_word';
+import * as migration_20261202_090000_portrait_size from './20261202_090000_portrait_size';
 
 export const migrations = [
   {
@@ -35,5 +36,10 @@ export const migrations = [
     up: migration_20261202_070000_hero_word.up,
     down: migration_20261202_070000_hero_word.down,
     name: '20261202_070000_hero_word'
+  },
+  {
+    up: migration_20261202_090000_portrait_size.up,
+    down: migration_20261202_090000_portrait_size.down,
+    name: '20261202_090000_portrait_size'
   },
 ];
