@@ -64,7 +64,7 @@ export const seedContent: SiteContent = {
     headline: [{ text: 'Coaching,' }, { text: '*consulting and*' }, { text: 'speaking.' }],
     intro: 'For founders, leaders and teams who feel stuck: life and business coaching, AI consulting that fits real work, and talks that change how a room thinks.',
     proof: '25+ years of experience. Author of 4 books. Co-Founder and Host of BigThinkersID.',
-    heroWord: 'Clarity Architect',
+    heroWord: 'Mindset Hacker',
     portrait: image('portrait.jpg', 1536, 1229, 'Sunil Tolani, the Mindset Hacker: life coach, business coach, AI consultant and speaker'),
     badge: 'Open for speaking · Invite Sunil ·',
     actions: [
