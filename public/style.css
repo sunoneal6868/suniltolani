@@ -520,3 +520,19 @@ img.cut-soft, .profile-photo img.cut-soft, .media figure img.cut-soft, .poster-p
 /* keep its own proportions where the original had a fixed shape */
 .hero-photo img.cut-soft, .poster-photo img.cut-soft, .ventures .v-photo img.cut-soft { aspect-ratio: auto; object-fit: cover; }
 .v-pin[hidden], .ventures[hidden] { display: none; }
+
+/* Light hero: paper background with ink text. Only the first screen changes; the rest of the site stays dark. */
+.hero { --hero-mute: #5c564d; background: var(--paper); color: var(--ink); }
+.hero-name span, .hire em { color: var(--wine); }
+.hero-proof { color: var(--hero-mute); }
+.hero-photo::before { background: radial-gradient(closest-side at 54% 46%, rgba(129,37,45,.2), rgba(189,167,132,.18) 55%, transparent); }
+.hero-word { -webkit-text-stroke: 1px rgba(129,37,45,.32); }
+.hero-actions a { border-top-color: var(--line-dark); }
+.hero-actions li:nth-child(2) a { background: #E6DFD0; border-color: #E6DFD0; }
+/* the bar at the top reads dark while it sits on the light hero, and turns solid once the page scrolls */
+.nav:not(.solid):not(.open) { color: var(--ink); }
+.nav:not(.solid):not(.open) .menu-btn { color: var(--ink); border-color: var(--line-dark); }
+.nav:not(.solid):not(.open) nav .nav-cta { background: var(--ink); color: var(--paper); }
+.nav:not(.solid):not(.open) nav .nav-cta:hover { background: var(--wine); }
+.hero-actions li:nth-child(1) a, .hero-actions li:nth-child(3) a { color: var(--paper); }
+.hero-actions li:nth-child(n) a:hover { color: var(--ink); }
