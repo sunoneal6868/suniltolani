@@ -21,7 +21,7 @@ const isImage = (value: unknown): value is Image => Boolean(value && typeof valu
  * Copies the website into the Studio. It only adds what is missing, so it is safe to run again:
  * anything already there, edited or not, is left alone.
  */
-export async function runSeed(payload: Payload, assetsDir = path.join(process.cwd(), 'public/assets')): Promise<Result> {
+export async function runSeed(payload: Payload): Promise<Result> {
   const result: Result = { created: 0, skipped: 0 }
   const photos = new Map<string, number>()
 
@@ -36,7 +36,8 @@ export async function runSeed(payload: Payload, assetsDir = path.join(process.cw
       const doc = await payload.create({
         collection: 'media',
         data: { alt: image.alt, originalAsset: asset } as never,
-        filePath: path.join(assetsDir, asset),
+        // Spelled out in full so the build ships only public/assets with the server code, not the whole project.
+        filePath: path.join(process.cwd(), 'public', 'assets', asset),
         context: { keepOriginal: true },
       })
       id = doc.id as number
