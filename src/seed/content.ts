@@ -13,12 +13,12 @@ const host = image('bigthinkers-solo.jpg', 708, 941, 'Sunil Tolani hosting at th
 export const seedContent: SiteContent = {
   modified: '2026-12-01',
   site: {
-    seoTitle: 'Sunil Tolani | Mindset Hacker, Coach, AI Consultant & Speaker',
-    seoDescription: 'Sunil Tolani, the Mindset Hacker: life and business coaching, AI consulting and speaking. Author, BigThinkersID host, Satori Triveka founder.',
+    seoTitle: 'Sunil Tolani | Clarity Architect, Coach, AI Consultant & Speaker',
+    seoDescription: 'Sunil Tolani, the Clarity Architect: life and business coaching, AI consulting and speaking. Author, BigThinkersID host, Satori Triveka founder.',
     shareTitle: 'Sunil Tolani: coaching, consulting and speaking',
     shareDescription: 'Life and business coaching, AI consulting and speaking. Consult, invite to speak, or collaborate.',
-    shareImageAlt: 'Sunil Tolani, the Mindset Hacker. Coaching, consulting and speaking.',
-    shareImage: image('og-image.jpg', 1200, 630, 'Sunil Tolani, the Mindset Hacker. Coaching, consulting and speaking.'),
+    shareImageAlt: 'Sunil Tolani, the Clarity Architect. Coaching, consulting and speaking.',
+    shareImage: image('og-image.jpg', 1200, 630, 'Sunil Tolani, the Clarity Architect. Coaching, consulting and speaking.'),
     whatsapp: '6281218182841',
   },
   links: {
@@ -60,12 +60,12 @@ export const seedContent: SiteContent = {
   },
   home: {
     name: 'Sunil Tolani',
-    tagline: 'The Mindset Hacker',
+    tagline: 'The Clarity Architect',
     headline: [{ text: 'Coaching,' }, { text: '*consulting and*' }, { text: 'speaking.' }],
     intro: 'For founders, leaders and teams who feel stuck: life and business coaching, AI consulting that fits real work, and talks that change how a room thinks.',
     proof: '25+ years of experience. Author of 4 books. Co-Founder and Host of BigThinkersID.',
-    heroWord: 'Mindset Hacker',
-    portrait: image('portrait.jpg', 1199, 1312, 'Sunil Tolani, the Mindset Hacker: life coach, business coach, AI consultant and speaker'),
+    heroWord: 'Clarity Architect',
+    portrait: image('portrait.jpg', 1199, 1312, 'Sunil Tolani, the Clarity Architect: life coach, business coach, AI consultant and speaker'),
     badge: 'Open for speaking · Invite Sunil ·',
     actions: [
       { label: 'Consult with me', detail: 'Life coaching, business coaching, AI consulting' },
@@ -73,7 +73,7 @@ export const seedContent: SiteContent = {
       { label: 'Collaborate with me', detail: 'Brand partnerships, content and ventures' },
     ],
     roles: {
-      heading: 'Mindset *Hacker.*',
+      heading: 'Clarity *Architect.*',
       intro: 'Over 25 years of entrepreneurial and professional experience, a lifelong exploration of consciousness, and one habit: questioning what everyone else takes for granted.',
       items: [
         { title: 'Life Coach', text: 'Life coaching, hypnotherapy and NLP through Sukha Tumuwuh. Recognise the pattern, then choose your response consciously.', linkLabel: 'Work on your mind', area: 'Life coaching' },
@@ -94,7 +94,7 @@ export const seedContent: SiteContent = {
     },
     band: [
       { text: 'Question deeply. Live consciously. Create freely. Question deeply. Live consciously.' },
-      { text: 'Mindset Hacker, Life Coach, Business Coach, AI Enabler, Podcast Host, Author.' },
+      { text: 'Clarity Architect, Life Coach, Business Coach, AI Enabler, Podcast Host, Author.' },
     ],
   },
   profile: {

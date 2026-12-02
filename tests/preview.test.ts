@@ -50,7 +50,7 @@ describe.skipIf(!process.env.DATABASE_URL)('the draft preview page', () => {
   let payload: Payload
   let token = ''
   const email = 'preview-tester@example.test'
-  const published = 'The Mindset Hacker'
+  const published = 'The Clarity Architect'
   const draft = 'Draft only, not for visitors'
 
   beforeAll(async () => {
@@ -97,6 +97,6 @@ describe.skipIf(!process.env.DATABASE_URL)('the draft preview page', () => {
   it('refuses to publish text longer than the design allows', async () => {
     // drafts save as you type; the limit stops it at Publish, before any visitor sees it
     await expect(payload.updateGlobal({ slug: 'home' as never, data: { heroWord: 'x'.repeat(21), _status: 'published' } as never })).rejects.toThrow('Tulisan besar')
-    expect(((await payload.findGlobal({ slug: 'home' as never })) as unknown as { heroWord: string }).heroWord).toBe('Mindset Hacker')
+    expect(((await payload.findGlobal({ slug: 'home' as never })) as unknown as { heroWord: string }).heroWord).toBe('Clarity Architect')
   })
 })

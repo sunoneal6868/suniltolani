@@ -76,7 +76,15 @@ export async function readContent(payload: Payload, { draft = false, user }: Rea
   } as unknown as SiteContent
 }
 
-const published = unstable_cache(async () => readContent(await getPayload({ config })), ['site-content'], { tags: [CMS_TAG], revalidate: 3600 })
+/**
+ * Kept per deployment: the cache outlives deploys, and a deploy can change content through a migration,
+ * which no Studio save announces. A new deployment therefore reads the database afresh.
+ */
+const published = unstable_cache(
+  async () => readContent(await getPayload({ config })),
+  ['site-content', process.env.VERCEL_DEPLOYMENT_ID ?? 'local'],
+  { tags: [CMS_TAG], revalidate: 3600 },
+)
 
 export async function loadContent(options?: ReadOptions): Promise<SiteContent> {
   return options?.draft ? readContent(await getPayload({ config }), options) : published()

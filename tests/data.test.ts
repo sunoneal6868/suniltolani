@@ -47,7 +47,7 @@ describe.skipIf(!process.env.DATABASE_URL)('reading the Studio', () => {
     const [quote] = (await payload.find({ collection: 'testimonials' as never, limit: 1, sort: 'order' })).docs as unknown as { id: number }[]
     await payload.update({ collection: 'testimonials' as never, id: quote.id, data: { quote: 'Draft words', _status: 'draft' } as never, draft: true })
     const seen = await readContent(payload)
-    expect(seen.home.tagline).toBe('The Mindset Hacker')
+    expect(seen.home.tagline).toBe('The Clarity Architect')
     expect(seen.testimonials[0].quote).not.toBe('Draft words')
     const preview = await readContent(payload, { draft: true, user: { id: 1, collection: 'users', roles: ['admin'] } })
     expect(preview.home.tagline).toBe('Draft tagline')

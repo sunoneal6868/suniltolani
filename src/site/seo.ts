@@ -66,7 +66,7 @@ export function structuredData(c: SiteContent): object {
       },
       {
         '@type': 'Person', ...person, name: home.name, alternateName: ['Sunil R. Tolani', home.tagline], url, image: images,
-        description: 'Life and consciousness mentor known as the Mindset Hacker: life coach, business coach, tech consultant and AI enabler, author and podcast host with over 25 years of entrepreneurial and professional experience.',
+        description: 'Life and consciousness mentor known as the Clarity Architect: life coach, business coach, tech consultant and AI enabler, author and podcast host with over 25 years of entrepreneurial and professional experience.',
         jobTitle: ['Life Coach', 'Business Coach', 'Tech Consultant and AI Enabler', 'Author', 'Podcast Host'],
         knowsAbout: ['Mindset coaching', 'Life coaching', 'Business coaching', 'Leadership development', 'AI consulting', 'Hypnotherapy', 'Neuro-linguistic programming', 'Personal branding', 'Overthinking', 'Conscious living'],
         knowsLanguage: ['id', 'en'],
