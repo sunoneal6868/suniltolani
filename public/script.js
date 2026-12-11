@@ -74,12 +74,13 @@ if (typeof dialog.showModal === "function") {
   $$("[data-open]").forEach((trigger) => {
     trigger.addEventListener("click", (e) => {
       e.preventDefault();
-      const { open, situation, area, type } = trigger.dataset;
+      const { open, situation, area, type, format } = trigger.dataset;
       openDialog(open);
       const form = $(`#form-${open}`);
       if (situation) form.elements.Situation.value = situation;
       if (area) form.elements.Area.value = area;
       if (type) form.elements.Type.value = type;
+      if (format) form.elements.Format.value = format;
     });
   });
   // Shareable links such as suniltolani.com/#speak

@@ -1,7 +1,7 @@
 import { plain, safeHref } from './html'
 import { source } from './picture'
 import type { Book, Image, SiteContent } from './types'
-import { SITE_URL, playlistUrl, showUrl } from './urls'
+import { HELP_PATH, SITE_URL, playlistUrl, showUrl } from './urls'
 
 export const absolute = (image: Image) => {
   const path = source(image)
@@ -99,6 +99,10 @@ export function sitemap(c: SiteContent): string {
     <lastmod>${c.modified}</lastmod>
 ${images.filter((i): i is Image => Boolean(i)).map((i) => `    <image:image><image:loc>${xml(absolute(i))}</image:loc></image:image>`).join('\n')}
   </url>
+  <url>
+    <loc>${SITE_URL}${HELP_PATH}</loc>
+    <lastmod>${c.modified}</lastmod>
+  </url>
 </urlset>
 `
 }
@@ -123,6 +127,8 @@ export function llms(c: SiteContent): string {
     `- [Collaboration](${SITE_URL}/#collaborate): BigThinkersID brand partnerships, content, publishing and business ventures.`,
     '',
     `Each link opens a form that sends the request to ${first} through WhatsApp.`,
+    '',
+    `[How Can I Help](${SITE_URL}${HELP_PATH}): life coaching, counseling (non-clinical) and hypnotherapy for individuals; business coaching, business consulting, advisory (Fractional CEO) and corporate training for companies; and who to refer to ${first}.`,
     '',
     ...block('Profile', [
       `- ${oneLine(c.profile.lede)}`,
