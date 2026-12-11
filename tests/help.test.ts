@@ -46,6 +46,14 @@ describe('How Can I Help page', () => {
     expect(page).not.toMatch(/Rp ?\d|IDR|\$\d|—/)
   })
 
+  it('sets expectations for the Fractional CEO advisory role', () => {
+    const card = page.slice(page.indexOf('id="advisory"'), page.indexOf('id="corporate-training"'))
+    expect(card).toContain('Advisory (Fractional CEO)')
+    expect(card).toContain('this is an advisory role')
+    expect(card).toContain('take over day-to-day operational decisions')
+    expect(card).toContain('keep the final call and the execution')
+  })
+
   it('fills the form with the service a button is for', () => {
     expect(page).toContain('data-open="consult" data-area="Hypnotherapy"')
     expect(page).toContain('data-open="speak" data-format="Corporate training"')

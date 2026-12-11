@@ -153,9 +153,10 @@ export const HELP = {
         {
           id: 'advisory',
           title: 'Advisory (Fractional CEO)',
-          opener: 'For founders who need a C-level perspective without a full-time hire.',
+          opener: 'For founders who want a C-level advisor at their side, without a full-time hire.',
           text: 'I sit beside the CEO as an advisor, the way a Fractional CEO does. I take a helicopter view across every department, then go deep into the data and the human behaviour behind it.',
           points: ['**About 4 hours a week**, plus online communication', '**A view across all departments**, not just one', '**Decisions backed by data** and a clear read of your people'],
+          note: '**What to expect:** this is an advisory role. I don’t run the company or take over day-to-day operational decisions. I give about 4 hours a week, plus online communication, to look across your departments, read the data and the people, and challenge your thinking on the decisions that matter. You and your team keep the final call and the execution.',
           outcome: 'You walk away with **a sparring partner at the top** and **a business that runs with more clarity**.',
           form: { open: 'consult', area: 'Advisory (Fractional CEO)' },
         },
