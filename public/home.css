@@ -16,7 +16,7 @@
 /* Shared pieces */
 .v2-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 1.5rem 4rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 .v2-head > p { max-width: 34rem; font-size: 1.12rem; color: var(--mute); }
-.v2-text-link { font-weight: 500; text-decoration: none; color: var(--ink); background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: .15rem; transition: color .15s, background-size .15s; }
+.v2-text-link { white-space: nowrap; font-weight: 500; text-decoration: none; color: var(--ink); background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: .15rem; transition: color .15s, background-size .15s; }
 .v2-text-link::after { content: "\2192"; display: inline-block; margin-left: .45em; transition: transform .15s ease-out; }
 .v2-text-link:hover, .v2-text-link:focus-visible { color: var(--wine); background-size: 100% 2px; }
 .v2-text-link:hover::after, .v2-text-link:focus-visible::after { transform: translateX(4px); }
@@ -60,8 +60,8 @@
 .v2-lines { grid-area: lines; width: 100%; height: clamp(4rem, 8vw, 6.5rem); overflow: visible; }
 .v2-lines path { fill: none; stroke: var(--wine); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .js .v2-diagram[data-reveal] { opacity: 1; transform: none; transition: none; }
-.js .v2-diagram[data-reveal] .v2-lines path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease-out; }
-.js .v2-diagram[data-reveal].in .v2-lines path { stroke-dashoffset: 0; }
+.js .v2-diagram[data-reveal] .v2-lines { opacity: 0; transition: opacity .3s ease-out; }
+.js .v2-diagram[data-reveal].in .v2-lines { opacity: 1; }
 .v2-question { grid-area: question; justify-self: center; padding: 1rem 1.75rem; background: var(--wine); color: var(--paper); font: 400 clamp(1.5rem, 2.6vw, 2.2rem)/1.15 var(--display); text-align: center; }
 .v2-services { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); max-width: 64rem; margin: clamp(3rem, 6vw, 4.5rem) auto 0; padding-top: 1.75rem; border-top: 1px solid var(--line-dark); }
 .v2-services h3 { font: 600 .8rem var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--wine); margin-bottom: .9rem; }
@@ -76,7 +76,8 @@
 .v2-proof h2 em { color: var(--sand); }
 .v2-proof-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4rem); align-items: start; }
 .v2-quote { margin: 0; }
-.v2-quote blockquote p { font: 400 clamp(1.3rem, 1.8vw, 1.6rem)/1.35 var(--display); }
+.v2-quote blockquote { margin: 0; max-width: none; font: inherit; letter-spacing: normal; color: var(--paper); }
+.v2-quote blockquote p { font: 400 clamp(1.3rem, 1.8vw, 1.6rem)/1.35 var(--display); letter-spacing: -.005em; }
 .v2-quote-big blockquote p { font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1.15; letter-spacing: -.015em; }
 .v2-quote figcaption { display: flex; flex-direction: column; gap: .1rem; margin-top: 1.25rem; }
 .v2-quote figcaption strong { font-weight: 600; }
@@ -90,8 +91,9 @@
 /* 5. The stage: one real photo, speaking first, two clear side doors */
 .v2-stage { padding: var(--gap) 0; }
 .v2-stage-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
-.v2-stage-photo { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--cream); }
-.v2-stage-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 30%; }
+/* the frame shows the top of the studio photo, where Sunil and the microphone are, and leaves out its graphic corner */
+.v2-stage-photo { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--cream); }
+.v2-stage-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 0 15%; }
 .v2-stage-text > p { max-width: 34rem; margin-top: 1.25rem; font-size: 1.12rem; color: var(--mute); }
 .v2-stage-text > p:has(.btn) { margin-top: 2rem; }
 .v2-stage-links { display: grid; gap: .9rem; margin-top: 1.75rem; }
@@ -184,6 +186,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .v2-hero-photo img, .home-v2 .engage[open] { animation: none; }
-  .js .v2-diagram[data-reveal] .v2-lines path { stroke-dashoffset: 0; transition: none; }
+  .js .v2-diagram[data-reveal] .v2-lines { opacity: 1; transition: none; }
   .v2-sit, .v2-text-link, .v2-text-link::after, .v2-go::after, .v2-cover img { transition: none; }
 }
