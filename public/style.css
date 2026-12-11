@@ -582,3 +582,33 @@ img.cut-soft, .profile-photo img.cut-soft, .media figure img.cut-soft, .poster-p
 @media (max-width: 1040px) { .collab-head, .collab-grid { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .collab-card .btn { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .collab::before, .collab-beam, .collab-wave { animation: none; } }
+
+/* How can I help you? A short look at the How Can I Help page, on the home page, just before Collaboration. */
+.hteaser { --mute: #3b3631; position: relative; overflow: hidden; isolation: isolate; background: #ebe5d8; color: var(--ink); padding: var(--section) 0; }
+.hteaser::before { content: ""; position: absolute; z-index: -1; width: min(70vw, 46rem); aspect-ratio: 1; left: -14vw; bottom: -16rem; border-radius: 50%; border: 1px solid rgba(129, 37, 45, .18); background: radial-gradient(circle at 60% 40%, rgba(189, 167, 132, .4), rgba(189, 167, 132, 0) 62%); animation: collab-breathe 11s ease-in-out infinite; }
+.hteaser-head { display: grid; grid-template-columns: 7fr 5fr; gap: 1.25rem 4rem; align-items: end; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.hteaser-eyebrow { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: .75rem; font-weight: 600; font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; color: var(--wine); }
+.hteaser-eyebrow::before { content: ""; width: 2.25rem; height: 1px; background: currentColor; }
+.hteaser-head h2 { font-weight: 300; }
+.hteaser-head h2 em { color: var(--wine); }
+.hteaser-opener { font: italic 400 clamp(1.3rem, 2vw, 1.6rem)/1.35 var(--display); color: var(--wine); max-width: 26ch; }
+.hteaser-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.js .hteaser-area[data-reveal] { transition-delay: calc(var(--i) * 110ms); }
+.hteaser-area { position: relative; padding: clamp(1.75rem, 3vw, 2.75rem); background: #fbf8f1; border: 1px solid var(--line-dark); overflow: hidden; }
+.hteaser-area::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--wine); transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease); }
+.hteaser-area:hover::after { transform: scaleX(1); }
+.hteaser-num { font: 300 clamp(3.5rem, 6vw, 5.5rem)/.85 var(--display); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px var(--wine); margin-bottom: 1rem; }
+.hteaser-area h3 { font-size: clamp(2.1rem, 3.2vw, 3rem); line-height: 1.04; letter-spacing: -.02em; }
+.hteaser-area-opener { font: italic 400 1.2rem var(--display); color: var(--wine); margin: .4rem 0 1.25rem; }
+.hteaser-area ul { list-style: none; }
+.hteaser-area li { border-top: 1px solid var(--line-dark); }
+.hteaser-area li a { position: relative; display: flex; flex-direction: column; gap: .2rem; padding: 1rem 2.5rem 1rem 0; text-decoration: none; transition: padding .5s var(--ease), background-color .4s; }
+.hteaser-area li a::after { content: "\2192"; position: absolute; right: .5rem; top: 1rem; color: var(--wine); transition: translate .45s var(--ease); }
+.hteaser-area li a:hover { padding-left: .75rem; background: rgba(129, 37, 45, .05); }
+.hteaser-area li a:hover::after { translate: 5px 0; }
+.hteaser-area li b { font: 500 clamp(1.25rem, 1.6vw, 1.45rem)/1.2 var(--display); }
+.hteaser-area li span { font-size: .95rem; color: var(--mute); }
+.hteaser-more { margin-top: clamp(2.5rem, 5vw, 3.5rem); text-align: center; }
+@media (max-width: 1040px) { .hteaser-head, .hteaser-areas { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .hteaser-more .btn { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .hteaser::before { animation: none; } }

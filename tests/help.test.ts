@@ -67,6 +67,19 @@ describe('How Can I Help page', () => {
     expect(script).toContain('defaults.forEach((d, form) => Object.assign(form.dataset, d));')
   })
 
+  it('gives the home page a short How can I help you section that leads to this page', () => {
+    const home = renderHome(seedContent)
+    const at = home.indexOf('<section class="hteaser" id="how-i-help"')
+    expect(at).toBeGreaterThan(0)
+    expect(at).toBeLessThan(home.indexOf('id="collaboration"'))
+    const section = home.slice(at, home.indexOf('</section>', at))
+    for (const title of ['Individual Area', 'Business Area', 'Life Coaching', 'Counseling', 'Hypnotherapy Session', 'Business Coaching', 'Business Consulting', 'Advisory (Fractional CEO)', 'Corporate Training'])
+      expect(section).toContain(title)
+    expect(section).toContain('<a href="/how-can-i-help#life-coaching">')
+    expect(section).toContain('<a class="btn btn-wine" href="/how-can-i-help">More on how I can help</a>')
+    for (const id of [...section.matchAll(/how-can-i-help#([a-z-]+)/g)].map((m) => m[1])) expect(page).toContain(`id="${id}"`)
+  })
+
   it('uses the WhatsApp number from the Studio and links back to the home page', () => {
     const content = structuredClone(seedContent)
     content.site.whatsapp = '628000000000'
