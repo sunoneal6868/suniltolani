@@ -178,10 +178,10 @@
 .v2-stage-text > .v2-index { margin-top: 0; font-size: .74rem; color: var(--wine); }
 .v2-stage-links { display: grid; gap: .9rem; margin-top: 1.75rem; }
 /* three more moments from the room, in a strip: the first wide, the others beside it */
-.v2-room { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(3rem, 6vw, 5rem); }
-.v2-room figure { margin: 0; height: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--card); }
+.v2-room { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(11rem, 21vw, 19rem); gap: 1rem; margin-top: clamp(3rem, 6vw, 5rem); }
+.v2-room li { min-width: 0; }
+.v2-room figure { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--card); }
 .v2-room li:first-child { grid-column: span 2; }
-.v2-room li:first-child figure { aspect-ratio: auto; }
 .v2-room img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .v2-room li:hover img { transform: scale(1.04); }
 .js .v2-room [data-reveal] { transition-delay: calc(var(--i, 0) * 120ms); }
@@ -296,7 +296,7 @@
   .v2-services, .v2-secondary, .v2-foot { grid-template-columns: 1fr; }
   .v2-room { grid-template-columns: 1fr 1fr; }
   .v2-room li:first-child { grid-column: 1 / -1; }
-  .v2-room li:first-child figure { aspect-ratio: 3 / 2; }
+  .v2-room { grid-auto-rows: 9.5rem; }
   .v2-books ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .v2-close-panel .btn { width: 100%; }
 }
