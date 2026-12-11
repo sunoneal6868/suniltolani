@@ -48,7 +48,8 @@
 .v2-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 2.25rem; }
 .v2-hero { position: relative; overflow: hidden; }
 .v2-hero h1 { font-size: clamp(3.2rem, 7.2vw, 7.4rem); }
-.v2-hero-visual { position: relative; isolation: isolate; }
+.v2-hero-text { position: relative; z-index: 2; }
+.v2-hero-visual { position: relative; z-index: 1; isolation: isolate; }
 .v2-hero-visual::before { content: ""; position: absolute; z-index: -1; inset: 1.5rem -1.5rem -1.5rem 1.5rem; background: var(--wine); }
 .v2-hero-photo { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--cream); }
 .v2-orbits { position: absolute; z-index: -2; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
