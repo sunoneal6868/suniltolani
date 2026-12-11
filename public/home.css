@@ -1,0 +1,195 @@
+/* Home page, redesigned: warm paper, big type, room to breathe, and wine as the one accent for buttons
+   and active choices. Built on style.css (fonts, buttons, top bar, form). Nothing waits for scrolling to
+   appear; the only motion is the portrait fading in once and the two diagram lines drawing once. */
+.home-v2 { --cream: #ebe5d8; --card: #fbf8f1; --mute: #3b3631; --quiet: #6b645a; --gap: clamp(5rem, 10vw, 9rem); }
+.home-v2 body { background: var(--paper); color: var(--ink); }
+.home-v2 h2 { font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: 1; }
+.home-v2 h2 em, .home-v2 h1 em { color: var(--wine); }
+.home-v2 :focus-visible { outline-color: var(--wine); }
+
+/* Top bar: dark words on the light page, a light bar once the page scrolls or the menu opens */
+.home-v2 .nav.solid, .home-v2 .nav.open { background: rgba(243, 239, 229, .96); color: var(--ink); box-shadow: 0 1px 0 var(--line-dark); }
+.home-v2 .nav .menu-btn { color: var(--ink); }
+.home-v2 .nav nav .nav-cta { background: var(--ink); color: var(--paper); }
+.home-v2 .nav nav .nav-cta:hover { background: var(--wine); }
+
+/* Shared pieces */
+.v2-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 1.5rem 4rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.v2-head > p { max-width: 34rem; font-size: 1.12rem; color: var(--mute); }
+.v2-text-link { white-space: nowrap; font-weight: 500; text-decoration: none; color: var(--ink); background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: .15rem; transition: color .15s, background-size .15s; }
+.v2-text-link::after { content: "\2192"; display: inline-block; margin-left: .45em; transition: transform .15s ease-out; }
+.v2-text-link:hover, .v2-text-link:focus-visible { color: var(--wine); background-size: 100% 2px; }
+.v2-text-link:hover::after, .v2-text-link:focus-visible::after { transform: translateX(4px); }
+.v2-links { display: flex; flex-wrap: wrap; gap: .6rem 1.75rem; margin-top: 1.25rem; }
+.v2-center { margin-top: clamp(2.5rem, 5vw, 4rem); text-align: center; }
+.v2-btn-arrow { color: var(--ink); }
+.v2-btn-arrow::after { content: "\2192"; }
+
+/* 1. Hero: the headline wins, the portrait sits beside it */
+.v2-hero { padding: clamp(7.5rem, 14vh, 10rem) 0 var(--gap); }
+.v2-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.v2-eyebrow { display: inline-flex; align-items: center; gap: .75rem; font-weight: 600; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--wine); }
+.v2-eyebrow::before { content: ""; width: 2.25rem; height: 1px; background: currentColor; }
+.v2-hero h1 { font-weight: 400; font-size: clamp(3rem, 6.6vw, 6.6rem); line-height: .98; letter-spacing: -.03em; margin: 1.5rem 0 1.75rem; text-wrap: balance; }
+.v2-hero h1 em { display: block; }
+.v2-hero-body { max-width: 36rem; font-size: clamp(1.12rem, 1.5vw, 1.3rem); line-height: 1.6; color: var(--mute); }
+.v2-hero-proof { display: flex; flex-wrap: wrap; gap: .4rem 0; margin-top: 1.5rem; font-size: .95rem; color: var(--quiet); }
+.v2-hero-proof span + span::before { content: "\00B7"; margin: 0 .7rem; color: var(--wine); }
+.v2-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 2.25rem; }
+.v2-hero-photo { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--cream); }
+.v2-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; animation: portrait-in .4s ease-out both; }
+
+/* 2. Situations: the visitor's own sentence is the biggest thing on each card */
+.v2-situations { padding: var(--gap) 0; background: var(--cream); }
+.v2-sit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.v2-sit { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; height: 100%; min-height: 15rem; padding: clamp(1.6rem, 3vw, 2.5rem); background: var(--card); border: 1px solid var(--line-dark); text-decoration: none; color: var(--ink); transition: border-color .15s ease-out, background-color .15s ease-out; }
+.v2-sit q { font: 400 clamp(1.55rem, 2.4vw, 2.2rem)/1.2 var(--display); letter-spacing: -.012em; quotes: "\201C" "\201D"; }
+.v2-go { font-weight: 500; color: var(--wine); }
+.v2-go::after { content: "\2192"; display: inline-block; margin-left: .5em; transition: transform .15s ease-out; }
+.v2-sit:hover, .v2-sit:focus-visible { border-color: var(--wine); background: #fffdf8; }
+.v2-sit:hover .v2-go::after, .v2-sit:focus-visible .v2-go::after { transform: translateX(4px); }
+
+/* 3. The person and the system, meeting at one question */
+.v2-lenses { padding: var(--gap) 0; }
+.v2-diagram { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "person system" "lines lines" "question question"; column-gap: clamp(1.5rem, 4vw, 4rem); max-width: 64rem; margin: 0 auto; }
+.v2-lens { padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--line-dark); background: var(--card); }
+.v2-lens-person { grid-area: person; }
+.v2-lens-system { grid-area: system; }
+.v2-lens h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.05; margin-bottom: .75rem; }
+.v2-lens p { color: var(--mute); }
+.v2-lines { grid-area: lines; width: 100%; height: clamp(4rem, 8vw, 6.5rem); overflow: visible; }
+.v2-lines path { fill: none; stroke: var(--wine); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.js .v2-diagram[data-reveal] { opacity: 1; transform: none; transition: none; }
+.js .v2-diagram[data-reveal] .v2-lines { opacity: 0; transition: opacity .3s ease-out; }
+.js .v2-diagram[data-reveal].in .v2-lines { opacity: 1; }
+.v2-question { grid-area: question; justify-self: center; padding: 1rem 1.75rem; background: var(--wine); color: var(--paper); font: 400 clamp(1.5rem, 2.6vw, 2.2rem)/1.15 var(--display); text-align: center; }
+.v2-services { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); max-width: 64rem; margin: clamp(3rem, 6vw, 4.5rem) auto 0; padding-top: 1.75rem; border-top: 1px solid var(--line-dark); }
+.v2-services h3 { font: 600 .8rem var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--wine); margin-bottom: .9rem; }
+.v2-services ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.v2-services a { font: 400 clamp(1.2rem, 1.7vw, 1.45rem)/1.3 var(--display); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: .1rem; transition: color .15s, background-size .15s; }
+.v2-services a:hover, .v2-services a:focus-visible { color: var(--wine); background-size: 100% 2px; }
+.v2-fields { max-width: 64rem; margin: 1.75rem auto 0; font-size: .95rem; color: var(--quiet); }
+.v2-fields b { font-weight: 600; color: var(--ink); }
+
+/* 4. Proof: one recommendation large, two beside it, nothing moving */
+.v2-proof { padding: var(--gap) 0; background: var(--ink); color: var(--paper); }
+.v2-proof h2 em { color: var(--sand); }
+.v2-proof-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4rem); align-items: start; }
+.v2-quote { margin: 0; }
+.v2-quote blockquote { margin: 0; max-width: none; font: inherit; letter-spacing: normal; color: var(--paper); }
+.v2-quote blockquote p { font: 400 clamp(1.3rem, 1.8vw, 1.6rem)/1.35 var(--display); letter-spacing: -.005em; }
+.v2-quote-big blockquote p { font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1.15; letter-spacing: -.015em; }
+.v2-quote figcaption { display: flex; flex-direction: column; gap: .1rem; margin-top: 1.25rem; }
+.v2-quote figcaption strong { font-weight: 600; }
+.v2-quote figcaption span { color: var(--soft); font-size: .95rem; }
+.v2-tag { display: inline-block; margin-bottom: 1.25rem; padding: .25rem .65rem; border: 1px solid var(--line); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sand); }
+.v2-proof-side { display: grid; gap: 2.5rem; padding-left: clamp(0rem, 3vw, 2.5rem); border-left: 1px solid var(--line); }
+.v2-more { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.v2-proof .v2-text-link { color: var(--paper); }
+.v2-proof .v2-text-link:hover, .v2-proof .v2-text-link:focus-visible { color: var(--sand); }
+
+/* 5. The stage: one real photo, speaking first, two clear side doors */
+.v2-stage { padding: var(--gap) 0; }
+.v2-stage-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.v2-stage-photo { margin: 0; aspect-ratio: 6 / 7; overflow: hidden; background: var(--cream); }
+.v2-stage-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; }
+/* the studio photo shows its top, where Sunil and the microphone are, and leaves out its graphic corner */
+.v2-media-photo { margin: 0 0 1.25rem; aspect-ratio: 4 / 3; overflow: hidden; background: var(--card); }
+.v2-media-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 0 15%; }
+.v2-stage-text > p { max-width: 34rem; margin-top: 1.25rem; font-size: 1.12rem; color: var(--mute); }
+.v2-stage-text > p:has(.btn) { margin-top: 2rem; }
+.v2-stage-links { display: grid; gap: .9rem; margin-top: 1.75rem; }
+
+/* 6. Books, writing and media: one book as the door, the rest on the shelf */
+.v2-shelf { padding: var(--gap) 0; background: var(--cream); }
+.v2-shelf-nav { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin-top: 1.25rem; }
+.v2-feature { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; scroll-margin-top: 5rem; }
+.v2-feature figure { margin: 0; }
+.v2-feature img { width: 100%; height: auto; }
+.v2-feature h3 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; margin-bottom: 1rem; }
+.v2-feature p { max-width: 36rem; color: var(--mute); font-size: 1.1rem; }
+.v2-secondary { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: clamp(2rem, 4vw, 3.5rem); margin-top: clamp(3.5rem, 7vw, 6rem); padding-top: 2.5rem; border-top: 1px solid var(--line-dark); }
+.v2-secondary h3, .v2-foot h3 { font: 600 .8rem var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--wine); margin-bottom: 1.25rem; }
+.v2-books ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.v2-books li > a, .v2-books li > div { display: flex; flex-direction: column; gap: .35rem; text-decoration: none; }
+.v2-cover { display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--card); margin-bottom: .5rem; }
+.v2-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .2s ease-out; }
+.v2-books li > a:hover .v2-cover img { transform: scale(1.03); }
+.v2-books b { font: 500 1.1rem/1.2 var(--display); }
+.v2-books span:not(.v2-cover) { font-size: .88rem; color: var(--quiet); }
+.v2-essays ul, .v2-media ul { display: grid; gap: 1.1rem; }
+.v2-essays li > a, .v2-media li > a { display: flex; flex-direction: column; gap: .2rem; text-decoration: none; }
+.v2-essays b, .v2-media b { font: 500 1.2rem/1.25 var(--display); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .15s ease-out, color .15s; width: fit-content; }
+.v2-essays li > a:hover b, .v2-media li > a:hover b, .v2-essays li > a:focus-visible b, .v2-media li > a:focus-visible b { background-size: 100% 1px; color: var(--wine); }
+.v2-essays span, .v2-media span { font-size: .9rem; color: var(--quiet); }
+.v2-about { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr); gap: clamp(2rem, 5vw, 4.5rem); margin-top: clamp(4rem, 8vw, 6.5rem); padding-top: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--line-dark); align-items: start; scroll-margin-top: 5rem; }
+.v2-about-photo { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; }
+.v2-about-photo img { width: 100%; height: 100%; object-fit: cover; }
+.v2-about h3 { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.02; margin-bottom: 1.25rem; }
+.v2-about h3 em { color: var(--wine); }
+.v2-about-text p { max-width: 44rem; color: var(--mute); margin-top: .9rem; }
+.v2-about-text .v2-about-lede { font-size: 1.15rem; color: var(--ink); margin-top: 0; }
+.v2-certs { font-weight: 500; color: var(--ink) !important; }
+.v2-foot { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: 2.5rem; border-top: 1px solid var(--line-dark); }
+.v2-press ul, .v2-ventures ul { display: grid; gap: .7rem; }
+.v2-press a { text-decoration: none; font-weight: 500; }
+.v2-press a:hover, .v2-press a:focus-visible { color: var(--wine); text-decoration: underline; text-underline-offset: .3em; }
+.v2-ventures a { display: flex; justify-content: space-between; gap: 1rem; text-decoration: none; padding-bottom: .7rem; border-bottom: 1px solid var(--line-dark); }
+.v2-ventures b { font-weight: 500; }
+.v2-ventures span { color: var(--quiet); font-size: .92rem; text-align: right; }
+.v2-ventures a:hover b, .v2-ventures a:focus-visible b { color: var(--wine); }
+.v2-ventures[hidden] { display: none; }
+
+/* 7. Closing: a calm, contrasting panel with one main button */
+.v2-close { padding: var(--gap) 0; }
+.v2-close-panel { padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 6vw, 6rem); background: var(--ink); color: var(--paper); text-align: center; }
+.v2-close-panel h2 { max-width: 14em; margin: 0 auto; }
+.v2-close-panel h2 em { color: var(--sand); }
+.v2-close-panel > p { max-width: 36rem; margin: 1.5rem auto 0; color: var(--soft); font-size: 1.12rem; }
+.v2-close-panel > p:has(.btn) { margin-top: 2.25rem; }
+.v2-close-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem .9rem; }
+.v2-close-links a { color: var(--paper); text-decoration: underline; text-underline-offset: .3em; }
+.v2-close-links a:hover, .v2-close-links a:focus-visible { color: var(--sand); }
+
+/* Footer and the gallery, on the light page */
+.home-v2 .footer { border-top: 1px solid var(--line-dark); }
+.home-v2 .footer-line em, .home-v2 .social a:hover { color: var(--wine); }
+.home-v2 .inaction { padding: var(--gap) var(--pad) 0; }
+
+/* The form opens with a short fade, not a slide */
+.home-v2 .engage[open] { animation: fade .2s ease-out; }
+
+@keyframes portrait-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 1040px) {
+  .v2-head, .v2-hero-grid, .v2-stage-grid, .v2-proof-grid, .v2-feature, .v2-about { grid-template-columns: 1fr; }
+  .v2-hero-photo { max-width: 30rem; }
+  .v2-stage-photo { max-width: 30rem; }
+  .v2-proof-side { padding-left: 0; border-left: 0; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+  .v2-secondary { grid-template-columns: 1fr 1fr; }
+  .v2-books { grid-column: 1 / -1; }
+  .v2-feature figure { max-width: 22rem; }
+  .v2-about-photo { max-width: 18rem; }
+}
+@media (max-width: 700px) {
+  .v2-hero { padding-top: 6.5rem; }
+  .v2-hero h1 { font-size: clamp(2.6rem, 11vw, 3.6rem); }
+  .v2-hero-actions .btn { width: 100%; }
+  .v2-hero-proof { flex-direction: column; gap: .2rem; }
+  .v2-hero-proof span + span::before { content: none; }
+  .v2-sit-grid { grid-template-columns: 1fr; }
+  .v2-sit { min-height: 0; }
+  .v2-diagram { grid-template-columns: 1fr; grid-template-areas: "person" "system" "lines" "question"; row-gap: 1rem; }
+  .v2-lines { display: none; }
+  .v2-question { position: relative; justify-self: stretch; margin-top: 2.25rem; }
+  .v2-question::before { content: ""; position: absolute; left: 50%; top: -2.25rem; width: 1.5px; height: 2.25rem; background: var(--wine); }
+  .v2-services, .v2-secondary, .v2-foot { grid-template-columns: 1fr; }
+  .v2-books ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v2-close-panel .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-hero-photo img, .home-v2 .engage[open] { animation: none; }
+  .js .v2-diagram[data-reveal] .v2-lines { opacity: 1; transition: none; }
+  .v2-sit, .v2-text-link, .v2-text-link::after, .v2-go::after, .v2-cover img { transition: none; }
+}

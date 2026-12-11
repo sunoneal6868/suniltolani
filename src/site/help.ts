@@ -28,27 +28,27 @@ type Service = {
 /** The hero title is set in Boska Bold, a weight only this page needs. */
 const BOLD_FONT = 'https://api.fontshare.com/v2/css?f[]=boska@700,701&display=swap'
 
-type Area = { id: string; number: string; title: string; opener: string; services: Service[] }
+type Area = { id: string; number: string; title: string; opener: string; guide?: string; services: Service[] }
 
 export const HELP = {
   title: 'How Can I Help? Sunil Tolani',
   description:
     'Life coaching, counseling and hypnotherapy for individuals. Business coaching, consulting, advisory (Fractional CEO) and corporate training for companies. Invitations to speak or to be a podcast guest. And who you can introduce to Sunil Tolani.',
   heroTitle: ['How can I', '*help you?*'],
-  heroLine: 'I work with people, and with the businesses they build. Where would you like to start?',
+  heroLine: 'Some decisions are personal. Others affect an entire team. Start with what you’re dealing with, and I’ll help you find the right kind of support.',
   paths: [
     {
       href: '#individual',
-      kicker: 'For you',
+      kicker: 'For yourself',
       title: 'I need clarity for myself',
-      text: 'Life coaching, counseling and hypnotherapy, one on one.',
+      text: 'Life Coaching, Counseling and Hypnotherapy, one on one.',
       go: 'See the Individual Area',
     },
     {
       href: '#business',
       kicker: 'For your business',
       title: 'I need a thinking partner for my business',
-      text: 'Business coaching, consulting, advisory and corporate training.',
+      text: 'Business Coaching, Business Consulting, Advisory and Corporate Training.',
       go: 'See the Business Area',
     },
   ],
@@ -80,7 +80,7 @@ export const HELP = {
     ],
     howTitle: 'How to refer someone',
     howText: 'Ask them first whether they’d like to meet me. If they say yes, send me their name on WhatsApp, or simply share this page with them. You don’t need to tell me what they’re going through. They can share that themselves when we talk, with no pressure and no hard sell.',
-    button: 'Introduce Someone',
+    button: 'Make a warm introduction',
     message: 'Hi Sunil, I know someone who’d like to meet you, and they’ve said it’s okay to introduce you.\n\nTheir name:\nHow I know them:',
   },
   help: {
@@ -95,6 +95,7 @@ export const HELP = {
       number: '01',
       title: 'Individual Area',
       opener: 'For you, as a person.',
+      guide: 'Wondering which one fits? **Coaching** suits you when you want to move toward a goal. **Counseling** suits you when you need room to sort through what you’re carrying. **Hypnotherapy** suits you when a pattern keeps coming back even though you understand it. All three are non-clinical.',
       services: [
         {
           id: 'life-coaching',
@@ -120,7 +121,7 @@ export const HELP = {
           opener: 'For patterns that logic alone hasn’t been able to change.',
           text: 'As a Certified Hypnotherapist (CHt), I guide you into a calm, focused state where we work on what sits underneath: limiting beliefs, unhelpful habits and emotional reactions you’re ready to let go of.',
           points: ['**You stay aware and in control** the whole time', '**Focused on one pattern** you want to change', '**Combined with NLP techniques** so the change carries into daily life'],
-          outcome: 'You walk away **lighter**, with **a new response** to an old trigger.',
+          outcome: 'We work toward **a calmer response** to an old trigger, at a pace that feels safe for you.',
           form: { open: 'consult', area: 'Hypnotherapy' },
         },
       ],
@@ -130,6 +131,7 @@ export const HELP = {
       number: '02',
       title: 'Business Area',
       opener: 'For your company, and the people who lead it.',
+      guide: 'These are ways to work **with me directly**, as your coach, consultant or advisor. When your whole organisation needs a structured programme with a team behind it, we run it as an engagement with **Satori Triveka**, the firm I founded.',
       services: [
         {
           id: 'business-coaching',
@@ -256,6 +258,7 @@ const area = (a: Area): Raw => html`<section class="area area-${a.id}" id="${a.i
 <h2 id="${a.id}-h">${a.title}</h2>
 <p class="area-opener"><em>${a.opener}</em></p>
 </header>
+${a.guide && html`<p class="area-guide">${emphasis(a.guide)}</p>`}
 <ul class="svc-grid svc-${a.services.length}">
 ${lines(a.services.map(service))}
 </ul>
@@ -268,7 +271,7 @@ export function renderHelp(content: SiteContent): string {
   const marquee = HELP.areas.flatMap((a) => a.services.map((s) => s.title))
   return `<!DOCTYPE html>
 ${html`<html lang="en" data-whatsapp="${number}" class="help-page">
-${head(content, { title: HELP.title, description: HELP.description, path: HELP_PATH, data: data(content), styles: [BOLD_FONT, '/help.css?v=4'] })}
+${head(content, { title: HELP.title, description: HELP.description, path: HELP_PATH, data: data(content), styles: [BOLD_FONT, '/help.css?v=5'] })}
 <body>
 ${header(content, HELP_PATH)}
 <main id="main">

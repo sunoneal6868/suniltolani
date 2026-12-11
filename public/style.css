@@ -299,6 +299,7 @@ blockquote { font: italic 300 clamp(2.9rem, 7.6vw, 7.5rem)/1.03 var(--display); 
 .engage :is(input, select, textarea):focus { outline: 2px solid var(--wine); outline-offset: 0; border-color: var(--wine); }
 .engage :is(input, select, textarea):user-invalid { border-color: var(--wine); background: #fbecea; }
 .engage form .btn { margin-top: .5rem; }
+.engage-note { margin-top: -.6rem; font-size: .88rem; color: #6d655d; }
 .ready { margin-top: 2rem; }
 .ready h3 { font-size: 2rem; }
 .ready p { margin-top: .5rem; }

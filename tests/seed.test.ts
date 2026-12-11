@@ -9,7 +9,8 @@ import { runSeed, seedEndpoint } from '../src/seed/run'
 
 const entities: Record<string, string> = { '&rsquo;': '’', '&lsquo;': '‘', '&ldquo;': '“', '&rdquo;': '”', '&amp;': '&', '&#183;': '·', '&quot;': '"', '&#39;': "'" }
 const decode = (s: string) => s.replace(/&[#a-z0-9]+;/gi, (e) => entities[e] ?? e)
-const source = readFileSync('tests/fixtures/live-index.html', 'utf8') + readFileSync('tests/fixtures/live-script.js', 'utf8')
+// the page as it stood before the December 2026 redesign, which showed every word the Studio was seeded with
+const source = readFileSync('tests/fixtures/seed-source.html', 'utf8') + readFileSync('tests/fixtures/live-script.js', 'utf8')
 const raw = decode(source)
 const visible = decode(source.replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, ''))
 

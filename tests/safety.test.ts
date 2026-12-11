@@ -14,7 +14,7 @@ const uploaded: Image = { alt: 'New photo', url: '/api/media/file/new-photo.webp
 
 describe('whatever the owner types is shown safely', () => {
   it('shows markup as text', () => {
-    const page = render((c) => (c.fieldsPage.heading = '<script>x</script> "&"'))
+    const page = render((c) => (c.fieldsPage.items[0].title = '<script>x</script> "&"'))
     expect(page).toContain('&lt;script&gt;x&lt;/script&gt; &quot;&amp;&quot;')
     expect(page).not.toContain('<script>x')
   })
@@ -34,7 +34,7 @@ describe('whatever the owner types is shown safely', () => {
   })
 
   it('turns *words* into italics and **words** into bold', () => {
-    const page = render((c) => (c.mediaPage.lede = '**Bold** and *soft*'))
+    const page = render((c) => (c.profile.heading = '**Bold** and *soft*'))
     expect(page).toContain('<strong>Bold</strong> and <em>soft</em>')
   })
 })
@@ -53,27 +53,26 @@ describe('an empty part is left out', () => {
   })
 
   it('drops the shelf when only the featured book is left', () => {
-    expect(render((c) => (c.books = c.books.filter((b) => b.featured)))).not.toContain('class="shelf"')
+    expect(render((c) => (c.books = c.books.filter((b) => b.featured)))).not.toContain('class="v2-books"')
   })
 
   it('shows no picture for a book without a cover', () => {
     const page = render((c) => c.books.forEach((b) => (b.cover = null)))
     expect(section(page, 'books')).toContain('Udah, Tenang Aja!')
-    expect(section(page, 'books')).not.toContain('<img')
+    expect(section(page, 'books')).not.toContain('assets/book-')
+    expect(section(page, 'books')).not.toContain('v2-cover')
   })
 
-  it('drops services or products without leaving their heading', () => {
-    expect(render((c) => (c.ventures = c.ventures.filter((v) => v.kind === 'product')))).not.toContain('v-services')
+  it('lists only the ventures the Studio has', () => {
     const page = render((c) => (c.ventures = c.ventures.filter((v) => v.kind === 'service')))
-    expect(page).not.toContain('Digital products</h2>')
-    // the motion script needs the rail to exist, so it stays but hidden
-    expect(page).toContain('<div class="v-pin shell" hidden>')
+    expect(page).toContain('<b>Satori Triveka</b>')
+    expect(page).not.toContain('<b>KinerjaTim</b>')
   })
 
   it('drops the ventures link when there is nothing to show', () => {
     const page = render((c) => (c.ventures = []))
     expect(page).not.toContain('href="#ventures"')
-    expect(page).toMatch(/<section class="ventures" id="ventures" hidden>/)
+    expect(page).toContain('<div class="v2-ventures" id="ventures" hidden>')
   })
 
   it('drops the press list', () => {
@@ -110,10 +109,9 @@ describe('In Action', () => {
 })
 
 describe('replacement photos', () => {
-  it('keeps the hand-made cut-out only for the original file', () => {
+  it('shows a replacement portrait as it is', () => {
     const page = render((c) => (c.home.portrait = uploaded))
     expect(page).toContain('src="/api/media/file/new-photo.webp"')
-    expect(page).toContain('class="cut cut-soft"')
     expect(page).not.toContain('cut-portrait')
   })
 })
