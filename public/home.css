@@ -177,6 +177,13 @@
 .v2-stage-text > p:has(.btn) { margin-top: 2rem; }
 .v2-stage-text > .v2-index { margin-top: 0; font-size: .74rem; color: var(--wine); }
 .v2-stage-links { display: grid; gap: .9rem; margin-top: 1.75rem; }
+/* three more moments from the room, in a strip: the first wide, the others beside it */
+.v2-room { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1rem; margin-top: clamp(3rem, 6vw, 5rem); }
+.v2-room figure { margin: 0; height: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--card); }
+.v2-room li:first-child figure { aspect-ratio: auto; }
+.v2-room img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.v2-room li:hover img { transform: scale(1.04); }
+.js .v2-room [data-reveal] { transition-delay: calc(var(--i, 0) * 120ms); }
 
 /* 6. Books, writing and media: one book as the door, the rest on the shelf */
 .v2-shelf { padding: var(--gap) 0; background: var(--cream); }
@@ -282,6 +289,9 @@
   .v2-stage-photo { box-shadow: -.75rem .75rem 0 var(--ink); margin-left: .75rem; }
   .v2-stage-photo figcaption { right: -.5rem; }
   .v2-services, .v2-secondary, .v2-foot { grid-template-columns: 1fr; }
+  .v2-room { grid-template-columns: 1fr 1fr; }
+  .v2-room li:first-child { grid-column: 1 / -1; }
+  .v2-room li:first-child figure { aspect-ratio: 3 / 2; }
   .v2-books ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .v2-close-panel .btn { width: 100%; }
 }
@@ -290,6 +300,6 @@
   .v2-ribbon p, .v2-ticker p { flex-wrap: wrap; width: auto; justify-content: center; white-space: normal; row-gap: .4rem; }
   .v2-sit:hover, .v2-sit:focus-visible { transform: none; }
   .js .lens-figure .lens-ring, .js .lens-figure .lens-fill, .js .lens-figure .lens-label, .js .lens-figure .lens-mid { transition: none; stroke-dashoffset: 0; opacity: 1; }
-  .v2-sit, .v2-sit::after, .v2-text-link, .v2-text-link::after, .v2-go::after, .v2-cover img, .v2-row, .v2-chip, .v2-out, .v2-row b { transition: none; }
+  .v2-sit, .v2-sit::after, .v2-text-link, .v2-text-link::after, .v2-go::after, .v2-cover img, .v2-room img, .v2-row, .v2-chip, .v2-out, .v2-row b { transition: none; }
   .v2-row:hover .v2-out, .v2-row:focus-visible .v2-out { transform: none; }
 }

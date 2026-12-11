@@ -96,6 +96,13 @@ export const HOME = {
 
 /** Sunil on stage at AI Boss Camp, December 2026, where the speaking invitation sits. */
 const STAGE_PHOTO: Image = { originalAsset: 'sunil-speaking.webp', width: 1200, height: 1390, alt: HOME.stage.photoAlt }
+/** Three more moments from AI Boss Camp, December 2026, in a strip under the speaking invitation. */
+const ROOM_PHOTOS: Image[] = [
+  { originalAsset: 'sunil-map-the-work.webp', width: 1200, height: 800, alt: 'Sunil Tolani presenting a slide titled Why Map the Work to business owners at AI Boss Camp' },
+  { originalAsset: 'sunil-boss-camp-mic.webp', width: 1200, height: 800, alt: 'Sunil Tolani laughing as he answers a question with a microphone at AI Boss Camp' },
+  { originalAsset: 'boss-camp-room.webp', width: 1200, height: 800, alt: 'A full room of business owners working on laptops during an AI Boss Camp session led by Sunil Tolani' },
+]
+
 /** The BigThinkersID studio, beside the conversations he hosts. */
 const STUDIO_PHOTO: Image = { originalAsset: 'bigthinkers-solo.jpg', width: 708, height: 941, alt: 'Sunil Tolani hosting a conversation in the BigThinkersID studio' }
 
@@ -248,6 +255,11 @@ ${index(4, HOME.index.stage)}
 <li><a class="v2-text-link" href="#collaborate" data-open="collaborate" data-type="BigThinkersID brand partnership">${s.partner}</a></li>
 </ul>
 </div>
+</div>
+<div class="shell">
+<ul class="v2-room">
+${lines(ROOM_PHOTOS.map((img, i) => html`<li data-reveal style="--i:${i}"><figure>${photo(img)}</figure></li>`))}
+</ul>
 </div>
 </section>`
 }
