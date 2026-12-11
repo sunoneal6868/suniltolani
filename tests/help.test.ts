@@ -43,6 +43,17 @@ describe('How Can I Help page', () => {
     expect(link).not.toMatch(/dealing with|problem|struggl/i)
   })
 
+  it('lists phrases that signal someone to introduce, between who to refer and how to refer', () => {
+    const refer = page.slice(page.indexOf('id="refer"'))
+    const at = ['Who can you refer me to?', 'Phrases I love to hear', 'How to refer someone'].map((w) => refer.indexOf(w))
+    expect(at.every((i) => i >= 0)).toBe(true)
+    expect([...at].sort((a, b) => a - b)).toEqual(at)
+    const block = refer.slice(refer.indexOf('class="refer-phrases"'), refer.indexOf('class="refer-how"'))
+    expect(block.match(/<q>/g)).toHaveLength(6)
+    expect(block).toContain('<q>My team keeps coming and going…</q>')
+    expect(block).toContain('ask whether they’d like to meet me')
+  })
+
   it('says counseling is non-clinical and shows no prices or long dashes', () => {
     expect(page).toContain('<strong>non-clinical</strong>')
     expect(page).not.toMatch(/Rp ?\d|IDR|\$\d|—/)

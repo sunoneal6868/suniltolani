@@ -78,6 +78,16 @@ export const HELP = {
         ],
       },
     ],
+    phrasesTitle: 'Phrases I love to hear',
+    phrasesText: 'If you hear someone say one of these, ask whether they’d like to meet me.',
+    phrases: [
+      'My team keeps coming and going…',
+      'Revenue feels stuck, and I can’t tell why…',
+      'Sales keep dropping, even though we’re working harder…',
+      'The market’s slow, so we’re just waiting it out…',
+      'Everything looks fine on paper, but I feel stuck…',
+      'I keep putting off a decision I know I need to make…',
+    ],
     howTitle: 'How to refer someone',
     howText: 'Ask them first whether they’d like to meet me. If they say yes, send me their name on WhatsApp, or simply share this page with them. You don’t need to tell me what they’re going through. They can share that themselves when we talk, with no pressure and no hard sell.',
     button: 'Make a warm introduction',
@@ -271,7 +281,7 @@ export function renderHelp(content: SiteContent): string {
   const marquee = HELP.areas.flatMap((a) => a.services.map((s) => s.title))
   return `<!DOCTYPE html>
 ${html`<html lang="en" data-whatsapp="${number}" class="help-page">
-${head(content, { title: HELP.title, description: HELP.description, path: HELP_PATH, data: data(content), styles: [BOLD_FONT, '/help.css?v=5'] })}
+${head(content, { title: HELP.title, description: HELP.description, path: HELP_PATH, data: data(content), styles: [BOLD_FONT, '/help.css?v=6'] })}
 <body>
 ${header(content, HELP_PATH)}
 <main id="main">
@@ -324,6 +334,15 @@ ${lines(refer.groups.map((g, gi) => html`<div class="refer-group" data-reveal>
 ${lines(g.items.map(([lead, rest], i) => html`<li><span class="refer-n" aria-hidden="true">${String(gi * 3 + i + 1).padStart(2, '0')}</span><p><strong>${lead}</strong> ${rest}</p></li>`))}
 </ol>
 </div>`))}
+</div>
+<div class="refer-phrases" data-reveal>
+<div class="refer-phrases-head">
+<h3>${refer.phrasesTitle}</h3>
+<p>${refer.phrasesText}</p>
+</div>
+<ul>
+${lines(refer.phrases.map((p, i) => html`<li style="--i:${i}"><svg class="refer-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><q>${p}</q></li>`))}
+</ul>
 </div>
 <div class="refer-how" data-reveal>
 <div>
