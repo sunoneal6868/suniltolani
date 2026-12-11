@@ -67,7 +67,7 @@
         part.trim() ? make(part) : document.createTextNode(part)));
     });
   };
-  const headings = $$(".mirror-head h2, .head h2, .profile-text h2, .media h2, .writing h2, .work h2");
+  const headings = $$(".mirror-head h2, .head h2, .profile-text h2, .media h2, .writing h2, .collab-head h2, .work h2");
   headings.forEach((h) => {
     let n = 0;
     splitWords(h, (part) => {

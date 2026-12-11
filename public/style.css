@@ -541,3 +541,44 @@ img.cut-soft, .profile-photo img.cut-soft, .media figure img.cut-soft, .poster-p
 @media (max-width: 1040px) {
   .hero-photo img { left: 50%; right: auto; translate: -50% 0; height: calc(100% - 3.5rem); }
 }
+
+/* Collaboration: invitations to speak, or to be a guest on a podcast. On the home page and on How Can I Help. */
+.collab { --mute: #3b3631; position: relative; overflow: hidden; isolation: isolate; background: var(--paper); color: var(--ink); padding: var(--section) 0; }
+.collab::before { content: ""; position: absolute; z-index: -1; width: min(80vw, 52rem); aspect-ratio: 1; right: -16vw; top: -18rem; border-radius: 50%; background: radial-gradient(circle, rgba(189, 167, 132, .38), rgba(189, 167, 132, 0) 64%); animation: collab-breathe 10s ease-in-out infinite; }
+.collab-head { display: grid; grid-template-columns: 7fr 5fr; gap: 1.25rem 4rem; align-items: end; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.collab-eyebrow { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: .75rem; font-weight: 600; font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; color: var(--wine); }
+.collab-eyebrow::before { content: ""; width: 2.25rem; height: 1px; background: currentColor; }
+.collab-head h2 { font-weight: 300; }
+.collab-head h2 em { color: var(--wine); }
+.collab-opener { font: italic 400 clamp(1.3rem, 2vw, 1.6rem)/1.35 var(--display); color: var(--wine); max-width: 24ch; }
+.collab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; list-style: none; }
+.collab-card { display: flex; }
+.js .collab-card[data-reveal] { transition-delay: calc(var(--i) * 110ms); }
+.collab-card article { position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.75rem, 3vw, 2.75rem); background: #fbf8f1; border: 1px solid var(--line-dark); overflow: hidden; isolation: isolate; transition: border-color .4s, transform .6s var(--ease), box-shadow .6s var(--ease); }
+.collab-card article::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--wine); transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease); }
+.collab-card article:hover { border-color: rgba(129, 37, 45, .4); transform: translateY(-4px); box-shadow: 0 1.5rem 3rem -1.5rem rgba(16, 15, 14, .25); }
+.collab-card article:hover::after { transform: scaleX(1); }
+.collab-art { width: 5.5rem; height: 5.5rem; margin-bottom: 1.5rem; overflow: visible; }
+.collab-stroke { fill: none; stroke: var(--wine); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.collab-beam { fill: rgba(189, 167, 132, .35); transform-origin: 60px 8px; animation: collab-sway 6s ease-in-out infinite; }
+.collab-dot { fill: var(--wine); }
+.collab-wave { fill: none; stroke: var(--sand); stroke-width: 2.5; stroke-linecap: round; animation: collab-wave 2.4s ease-in-out infinite; }
+.collab-wave-2 { animation-delay: .35s; }
+.js .collab-card .collab-stroke { stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s .2s var(--ease); }
+.js .collab-card.in .collab-stroke { stroke-dashoffset: 0; }
+.collab-kind { font: italic 400 1.1rem var(--display); color: var(--wine); margin-bottom: .5rem; }
+.collab-card h3 { font-size: clamp(2.1rem, 3.2vw, 3rem); line-height: 1.04; letter-spacing: -.02em; margin-bottom: 1rem; }
+.collab-text { color: var(--mute); max-width: 46ch; }
+.collab-label { margin-top: 1.5rem; font-weight: 600; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--wine); }
+.collab-topics { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; list-style: none; }
+.collab-topics li { padding: .35rem .85rem; border: 1px solid var(--line-dark); border-radius: 2rem; font-size: .92rem; transition: background-color .3s, color .3s, border-color .3s; }
+.collab-topics li:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.collab-formats { margin: 1.35rem 0 1.75rem; padding-top: 1.1rem; border-top: 1px solid var(--line-dark); color: var(--mute); width: 100%; }
+.collab-formats strong { color: var(--ink); font-weight: 600; }
+.collab-card .btn { margin-top: auto; }
+@keyframes collab-breathe { 0%, 100% { scale: 1; } 50% { scale: 1.07; } }
+@keyframes collab-sway { 0%, 100% { rotate: -5deg; } 50% { rotate: 5deg; } }
+@keyframes collab-wave { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@media (max-width: 1040px) { .collab-head, .collab-grid { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .collab-card .btn { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .collab::before, .collab-beam, .collab-wave { animation: none; } }

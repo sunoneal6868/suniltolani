@@ -17,7 +17,7 @@
         part.trim() ? make(part) : document.createTextNode(part)));
     });
   };
-  const headings = $$(".refer-head h2, .lens-head h2, .area-head h2, .finale h2");
+  const headings = $$(".refer-head h2, .lens-head h2, .area-head h2, .collab-head h2, .finale h2");
   headings.forEach((h) => {
     let n = 0;
     splitWords(h, (part) => {
