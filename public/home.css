@@ -45,6 +45,8 @@
 .v2-hero-body { max-width: 36rem; font-size: clamp(1.12rem, 1.5vw, 1.3rem); line-height: 1.6; color: var(--mute); }
 .v2-hero-proof { display: flex; flex-wrap: wrap; gap: .4rem 0; margin-top: 1.5rem; font-size: .95rem; color: var(--quiet); }
 .v2-hero-proof span + span::before { content: "\00B7"; margin: 0 .7rem; color: var(--wine); }
+.v2-hero-journey { margin-top: .9rem; font-size: .95rem; color: var(--quiet); }
+.v2-hero-journey .v2-text-link { margin-left: .35rem; color: var(--wine); }
 .v2-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 2.25rem; }
 .v2-hero { position: relative; overflow: hidden; }
 .v2-hero h1 { font-size: clamp(3.2rem, 7.2vw, 7.4rem); }

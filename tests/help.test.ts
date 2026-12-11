@@ -14,7 +14,7 @@ describe('How Can I Help page', () => {
       .map((m) => m[1])
       .filter((u) => u.startsWith('/') && !u.startsWith('//'))
       .map((u) => u.split(/[?#]/)[0].replace(/^\//, ''))
-      .filter((u) => u && !['llms.txt', 'how-can-i-help'].includes(u))
+      .filter((u) => u && !['llms.txt', 'how-can-i-help', 'my-journey'].includes(u))
     expect(wanted.length).toBeGreaterThan(5)
     expect(wanted.filter((u) => !existsSync(`public/${u}`))).toEqual([])
   })

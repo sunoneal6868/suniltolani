@@ -4,7 +4,7 @@ import { COLLABORATION } from './sections/collaboration'
 import { inAction } from './sections/about'
 import type { Book, Image, SiteContent, Testimonial } from './types'
 import { HELP, lenses as lensArt } from './help'
-import { HELP_PATH, playlistUrl, showUrl } from './urls'
+import { HELP_PATH, JOURNEY_PATH, playlistUrl, showUrl } from './urls'
 
 /**
  * The home page copy, in the order a new visitor reads it: why talk to Sunil, which situation sounds
@@ -20,6 +20,8 @@ export const HOME = {
     proof: ['25+ years of experience', 'Author of four books', 'Co-founder and host of BigThinkersID'],
     primary: 'Find the right support',
     secondary: 'Invite me to speak',
+    journey: '25+ years, from software architecture to the coaching room.',
+    journeyLink: 'Read my journey',
   },
   situations: {
     heading: 'Which one *sounds like you?*',
@@ -96,7 +98,7 @@ export const HOME = {
 }
 
 /** Sunil on stage at AI Boss Camp, December 2026, where the speaking invitation sits. */
-const STAGE_PHOTO: Image = { originalAsset: 'sunil-speaking.webp', width: 1200, height: 1390, alt: HOME.stage.photoAlt }
+export const STAGE_PHOTO: Image = { originalAsset: 'sunil-speaking.webp', width: 1200, height: 1390, alt: HOME.stage.photoAlt }
 /** Three more moments from AI Boss Camp, December 2026, in a strip under the speaking invitation. */
 const ROOM_PHOTOS: Image[] = [
   { originalAsset: 'sunil-map-the-work.webp', width: 1200, height: 800, alt: 'Sunil Tolani presenting a slide titled Why Map the Work to business owners at AI Boss Camp' },
@@ -110,9 +112,9 @@ const ROOM_PHOTOS: Image[] = [
 const BOOK_GROUP: Image = { originalAsset: 'boss-camp-book-group.webp', width: 667, height: 1000, alt: 'Sunil Tolani with AI Boss Camp participants, each holding a copy of Udah, Gini Aja!' }
 
 /** The BigThinkersID studio, beside the conversations he hosts. */
-const STUDIO_PHOTO: Image = { originalAsset: 'bigthinkers-solo.jpg', width: 708, height: 941, alt: 'Sunil Tolani hosting a conversation in the BigThinkersID studio' }
+export const STUDIO_PHOTO: Image = { originalAsset: 'bigthinkers-solo.jpg', width: 708, height: 941, alt: 'Sunil Tolani hosting a conversation in the BigThinkersID studio' }
 
-const photo = (image: Image, { alt = image.alt, priority = false } = {}): Raw =>
+export const photo = (image: Image, { alt = image.alt, priority = false } = {}): Raw =>
   html`<img src="${source(image)}" alt="${alt}"${image.width && image.height ? raw(` width="${Number(image.width)}" height="${Number(image.height)}"`) : ''}${
     priority ? raw(' fetchpriority="high"') : raw(' loading="lazy"')
   } />`
@@ -128,6 +130,7 @@ export function homeHero({ home }: SiteContent): Raw {
 <h1>${emphasis(h.title)}</h1>
 <p class="v2-hero-body">${h.body}</p>
 <p class="v2-hero-proof">${lines(h.proof.map((item) => html`<span>${item}</span>`))}</p>
+<p class="v2-hero-journey">${h.journey} <a class="v2-text-link" href="${JOURNEY_PATH}">${h.journeyLink}</a></p>
 <p class="v2-hero-actions">
 <a class="btn btn-wine" href="#situations">${h.primary}</a>
 <a class="v2-text-link" href="#speak" data-open="speak">${h.secondary}</a>
@@ -143,7 +146,7 @@ ${badge()}
 }
 
 /** A small numbered label above a section's heading, like the label on a drawing. */
-const index = (n: number, name: string): Raw => html`<p class="v2-index" aria-hidden="true"><b>${String(n).padStart(2, '0')}</b>${name}</p>`
+export const index = (n: number, name: string): Raw => html`<p class="v2-index" aria-hidden="true"><b>${String(n).padStart(2, '0')}</b>${name}</p>`
 
 /** A slowly turning ring of words in the portrait's corner. */
 const badge = (): Raw => html`<svg class="v2-badge" viewBox="0 0 200 200" aria-hidden="true" focusable="false">

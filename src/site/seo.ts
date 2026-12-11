@@ -1,7 +1,7 @@
 import { plain, safeHref } from './html'
 import { source } from './picture'
 import type { Book, Image, SiteContent } from './types'
-import { HELP_PATH, SITE_URL, playlistUrl, showUrl } from './urls'
+import { HELP_PATH, JOURNEY_PATH, SITE_URL, playlistUrl, showUrl } from './urls'
 
 export const absolute = (image: Image) => {
   const path = source(image)
@@ -103,6 +103,10 @@ ${images.filter((i): i is Image => Boolean(i)).map((i) => `    <image:image><ima
     <loc>${SITE_URL}${HELP_PATH}</loc>
     <lastmod>${c.modified}</lastmod>
   </url>
+  <url>
+    <loc>${SITE_URL}${JOURNEY_PATH}</loc>
+    <lastmod>${c.modified}</lastmod>
+  </url>
 </urlset>
 `
 }
@@ -129,6 +133,8 @@ export function llms(c: SiteContent): string {
     `Each link opens a form that sends the request to ${first} through WhatsApp.`,
     '',
     `[How Can I Help](${SITE_URL}${HELP_PATH}): life coaching, counseling (non-clinical) and hypnotherapy for individuals; business coaching, business consulting, advisory (Fractional CEO) and corporate training for companies; and who to refer to ${first}.`,
+    '',
+    `[My Journey](${SITE_URL}${JOURNEY_PATH}): 25+ years, from systems architecture and technology leadership to coaching. Builder, technology leader, a turning point in 2013, then coach, author and speaker, podcast host, founder of Satori Triveka. Certified Hypnotherapist (CHt), NLP Associate Coach, Certified Life Coach, Certified Business Coach.`,
     '',
     ...block('Profile', [
       `- ${oneLine(c.profile.lede)}`,
