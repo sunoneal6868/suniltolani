@@ -7,7 +7,7 @@ import { footer } from './sections/voice'
 import type { SiteContent } from './types'
 
 /** The home page's own styles, loaded after the shared ones. */
-export const HOME_STYLES = 'home.css?v=4'
+export const HOME_STYLES = 'home.css?v=5'
 
 /** The whole public page, built on the server so search engines and assistants read every word. */
 export function renderHome(content: SiteContent): string {
@@ -23,6 +23,7 @@ ${lines(main)}
 ${footer(content)}
 ${engageDialog(content)}
 <script src="script.js?v=19"></script>
+<script src="home.js?v=1" defer></script>
 </body>
 </html>`)}
 `

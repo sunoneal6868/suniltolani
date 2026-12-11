@@ -127,4 +127,19 @@ describe('the redesigned home page', () => {
       expect(row).toContain('(opens in a new tab)')
     }
   })
+
+  it('carries The Clarity Architect and his roles in a moving band that stops for reduced motion', () => {
+    const at = page.indexOf('class="v2-kinetic"')
+    expect(at).toBeGreaterThan(page.indexOf('id="top"'))
+    expect(at).toBeLessThan(page.indexOf('id="situations"'))
+    const band = page.slice(at, page.indexOf('</section>', at))
+    expect(band).toContain('The Clarity Architect')
+    for (const role of ['Life Coach', 'Business Coach', 'AI Enabler', 'Podcast Host']) expect(band).toContain(role)
+    expect(band).toContain('class="sr-only"')
+    const css = readFileSync('public/home.css', 'utf8')
+    const calm = css.slice(css.indexOf('prefers-reduced-motion: reduce'))
+    expect(calm).toContain('.v2-ribbon p')
+    expect(calm).toContain('.v2-ticker p')
+    expect(calm).toContain('.v2-badge')
+  })
 })

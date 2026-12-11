@@ -215,7 +215,7 @@ function data(c: SiteContent): object {
 }
 
 /** Two circles that meet in the middle: the person, the system, and where most challenges live. */
-const lenses = (labels: string[]): Raw => html`<svg class="lens-art" viewBox="0 0 640 360" role="img" aria-label="${labels[0]} and ${labels[1].toLowerCase()} overlap. ${labels[2]}.">
+export const lenses = (labels: string[]): Raw => html`<svg class="lens-art" viewBox="0 0 640 360" role="img" aria-label="${labels[0]} and ${labels[1].toLowerCase()} overlap. ${labels[2]}.">
 <defs>
 <clipPath id="lens-a"><circle cx="250" cy="180" r="150" /></clipPath>
 <radialGradient id="lens-glow"><stop offset="0" stop-color="#BDA784" stop-opacity=".55" /><stop offset="1" stop-color="#BDA784" stop-opacity="0" /></radialGradient>

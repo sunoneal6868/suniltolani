@@ -1,9 +1,9 @@
-import { emphasis, html, lines, link, raw, type Raw } from './html'
+import { emphasis, esc, html, lines, link, raw, type Raw } from './html'
 import { picture, source } from './picture'
 import { COLLABORATION } from './sections/collaboration'
 import { inAction } from './sections/about'
 import type { Book, Image, SiteContent, Testimonial } from './types'
-import { HELP } from './help'
+import { HELP, lenses as lensArt } from './help'
 import { HELP_PATH, playlistUrl, showUrl } from './urls'
 
 /**
@@ -53,6 +53,7 @@ export const HOME = {
     speak: 'Invite Sunil to speak',
     podcast: 'Invite Sunil as a podcast guest',
     partner: 'Partner with BigThinkersID',
+    caption: 'AI Boss Camp, December 2026',
     photoAlt: 'Sunil Tolani speaking to a room of business owners at AI Boss Camp, next to a slide that reads Make the Work Visible',
   },
   shelf: {
@@ -69,6 +70,20 @@ export const HOME = {
     mediaListen: { title: 'Mindset Merdeka', text: 'Sunil’s podcast on Spotify.' },
     mediaInterviews: { title: 'Interviews', text: 'Sunil as a guest on other shows.' },
     venturesHeading: 'Ventures and products',
+  },
+  kinetic: {
+    title: 'The Clarity Architect',
+    // more roles from the Studio's role list are added after these
+    roles: ['Author', 'Speaker'],
+    // what the site should stand for, in his words: technology, creativity, wisdom, leadership, simplicity
+    badge: 'Technology · Creativity · Wisdom · Leadership · Simplicity · ',
+  },
+  index: {
+    situations: 'Start here',
+    lenses: 'The method',
+    proof: 'Proof',
+    stage: 'On stage',
+    shelf: 'Ideas',
   },
   close: {
     heading: 'What are you trying *to figure out?*',
@@ -93,7 +108,7 @@ const podcast = COLLABORATION.invitations.find((v) => v.dialog)
 
 export function homeHero({ home }: SiteContent): Raw {
   const h = HOME.hero
-  return html`<section class="v2-hero" id="top">
+  return html`<section class="v2-hero v2-grid-bg" id="top">
 <div class="shell v2-hero-grid">
 <div class="v2-hero-text">
 <p class="v2-eyebrow">${h.eyebrow}</p>
@@ -105,9 +120,43 @@ export function homeHero({ home }: SiteContent): Raw {
 <a class="v2-text-link" href="#speak" data-open="speak">${h.secondary}</a>
 </p>
 </div>
-${home.portrait && html`<figure class="v2-hero-photo">${photo(home.portrait, { priority: true })}</figure>`}
+${home.portrait && html`<div class="v2-hero-visual">
+<div class="v2-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
+<figure class="v2-hero-photo">${photo(home.portrait, { priority: true })}</figure>
+${badge()}
+</div>`}
 </div>
 </section>`
+}
+
+/** A small numbered label above a section's heading, like the label on a drawing. */
+const index = (n: number, name: string): Raw => html`<p class="v2-index" aria-hidden="true"><b>${String(n).padStart(2, '0')}</b>${name}</p>`
+
+/** A slowly turning ring of words in the portrait's corner. */
+const badge = (): Raw => html`<svg class="v2-badge" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+<defs><path id="v2-badge-ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs>
+<circle cx="100" cy="100" r="99" />
+<text><textPath href="#v2-badge-ring" textLength="462" lengthAdjust="spacing">${HOME.kinetic.badge}</textPath></text>
+<path class="v2-badge-mark" d="M100 80 L104 96 L120 100 L104 104 L100 120 L96 104 L80 100 L96 96 Z" />
+</svg>`
+
+/** The Clarity Architect and the roles it holds, in two ribbons that cross and drift in opposite directions. */
+export function kinetic({ home }: SiteContent): Raw {
+  const k = HOME.kinetic
+  const roles = [...home.roles.items.map((r) => r.title), ...k.roles].filter((t, i, all) => t && all.indexOf(t) === i)
+  const run = (words: string[], times: number) =>
+    raw(Array.from({ length: times }, () => words.map((w, i) => `<span${i % 2 ? ' class="v2-hollow"' : ''}>${esc(w)}</span><i>✦</i>`).join('')).join(''))
+  return html`<section class="v2-kinetic" aria-label="${k.title}">
+<p class="sr-only">${k.title}: ${roles.join(', ')}.</p>
+<div class="v2-ribbon v2-ribbon-a" aria-hidden="true"><p>${run([k.title, k.title], 4)}</p></div>
+<div class="v2-ribbon v2-ribbon-b" aria-hidden="true"><p>${run(roles, 3)}</p></div>
+</section>`
+}
+
+/** Every service, running past in one line, between the two lenses and the proof. */
+export function ribbon(): Raw {
+  const services = HELP.areas.flatMap((a) => a.services.map((s) => s.title))
+  return html`<div class="v2-ticker" aria-hidden="true"><p>${raw(Array.from({ length: 2 }, () => services.map((t) => `<span>${esc(t)}</span><i>✦</i>`).join('')).join(''))}</p></div>`
 }
 
 export function situations(): Raw {
@@ -115,11 +164,12 @@ export function situations(): Raw {
   return html`<section class="v2-situations" id="situations" aria-labelledby="situations-h">
 <div class="shell">
 <header class="v2-head">
+${index(1, HOME.index.situations)}
 <h2 id="situations-h">${emphasis(s.heading)}</h2>
 <p>${s.intro}</p>
 </header>
 <ul class="v2-sit-grid">
-${lines(s.items.map((item) => html`<li><a class="v2-sit" href="#consult" data-open="consult" data-situation="${item.text}"><q>${item.text}</q><span class="v2-go">${item.go}</span></a></li>`))}
+${lines(s.items.map((item, i) => html`<li data-reveal style="--i:${i}"><a class="v2-sit" href="#consult" data-open="consult" data-situation="${item.text}"><span class="v2-sit-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><q>${item.text}</q><span class="v2-go">${item.go}</span></a></li>`))}
 </ul>
 </div>
 </section>`
@@ -127,20 +177,20 @@ ${lines(s.items.map((item) => html`<li><a class="v2-sit" href="#consult" data-op
 
 export function lenses({ fieldsPage }: SiteContent): Raw {
   const l = HOME.lenses
-  return html`<section class="v2-lenses" id="experience" aria-labelledby="lenses-h">
+  return html`<section class="v2-lenses v2-grid-bg" id="experience" aria-labelledby="lenses-h">
 <div class="shell">
 <header class="v2-head">
+${index(2, HOME.index.lenses)}
 <h2 id="lenses-h">${emphasis(l.heading)}</h2>
 <p>${l.intro}</p>
 </header>
-<div class="v2-diagram" data-reveal>
-<div class="v2-lens v2-lens-person"><h3>${l.person.title}</h3><p>${l.person.text}</p></div>
-<div class="v2-lens v2-lens-system"><h3>${l.system.title}</h3><p>${l.system.text}</p></div>
-<svg class="v2-lines" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-<path d="M25 0 C25 22 50 18 50 40" pathLength="1" />
-<path d="M75 0 C75 22 50 18 50 40" pathLength="1" />
-</svg>
-<p class="v2-question">${l.question}</p>
+<div class="v2-diagram">
+<div class="v2-lens-art lens-figure" data-reveal>${lensArt(HELP.help.lenses)}</div>
+<div class="v2-lens-cards">
+<div class="v2-lens v2-lens-person" data-reveal style="--i:0"><h3>${l.person.title}</h3><p>${l.person.text}</p></div>
+<div class="v2-lens v2-lens-system" data-reveal style="--i:1"><h3>${l.system.title}</h3><p>${l.system.text}</p></div>
+<p class="v2-question" data-reveal style="--i:2">${l.question}</p>
+</div>
 </div>
 <div class="v2-services">
 ${lines(HELP.areas.map((a, i) => html`<div>
@@ -169,8 +219,9 @@ export function proof({ testimonials, links }: SiteContent): Raw | null {
   const support = testimonials.filter((t) => t !== featured).slice(0, 2)
   return html`<section class="v2-proof" id="voices" aria-labelledby="proof-h">
 <div class="shell">
+${index(3, HOME.index.proof)}
 <h2 id="proof-h">${emphasis(HOME.proof.heading)}</h2>
-<div class="v2-proof-grid">
+<div class="v2-proof-grid" data-reveal>
 ${quote(featured, true)}
 ${support.length > 0 && html`<div class="v2-proof-side">
 ${lines(support.map((t) => quote(t)))}
@@ -186,8 +237,9 @@ export function stage(): Raw {
   const d = podcast?.dialog
   return html`<section class="v2-stage" id="speaking" aria-labelledby="stage-h">
 <div class="shell v2-stage-grid">
-<figure class="v2-stage-photo">${photo(STAGE_PHOTO)}</figure>
-<div class="v2-stage-text">
+<figure class="v2-stage-photo" data-reveal>${photo(STAGE_PHOTO)}<figcaption>${s.caption}</figcaption></figure>
+<div class="v2-stage-text" data-reveal style="--i:1">
+${index(4, HOME.index.stage)}
 <h2 id="stage-h">${emphasis(s.heading)}</h2>
 <p>${s.body}</p>
 <p><a class="btn btn-wine" href="#speak" data-open="speak">${s.speak}</a></p>
@@ -241,6 +293,7 @@ export function shelf(content: SiteContent): Raw {
   return html`<section class="v2-shelf" id="${books.length ? 'books' : 'shelf'}" aria-labelledby="shelf-h">
 <div class="shell">
 <header class="v2-head">
+${index(5, HOME.index.shelf)}
 <h2 id="shelf-h">${emphasis(s.heading)}</h2>
 <p>${s.body}</p>
 <p class="v2-shelf-nav">
@@ -250,7 +303,7 @@ ${youtube && html`<a class="v2-text-link" ${link(youtube)}>${s.watch}</a>`}
 <a class="v2-text-link" ${link(showUrl(links.spotifyShowId))}>${s.listen}</a>
 </p>
 </header>
-${featured && html`<article class="v2-feature" id="book-shelf">
+${featured && html`<article class="v2-feature" id="book-shelf" data-reveal>
 ${featured.cover && html`<figure>${picture(featured.cover, { lazy: true })}</figure>`}
 <div>
 <h3>${featured.title}</h3>
@@ -258,7 +311,7 @@ ${featured.cover && html`<figure>${picture(featured.cover, { lazy: true })}</fig
 ${featured.links.length > 0 && html`<p class="v2-links">${featured.links.map((l) => html`<a class="v2-text-link" ${link(l.url)}>${l.label}</a>`)}</p>`}
 </div>
 </article>`}
-<div class="v2-secondary">
+<div class="v2-secondary" data-reveal>
 ${rest.length > 0 && html`<div class="v2-books">
 <h3>${s.moreBooks}</h3>
 <ul>
@@ -283,7 +336,7 @@ ${linkRow(playlistUrl(links.playlistId), 'mic', s.mediaInterviews.title, s.media
 </ul>
 </div>
 </div>
-<div class="v2-about" id="profile">
+<div class="v2-about" id="profile" data-reveal>
 ${p.photo && html`<figure class="v2-about-photo">${photo(p.photo)}</figure>`}
 <div class="v2-about-text">
 <h3>${emphasis(p.heading)}</h3>
@@ -314,7 +367,8 @@ export function closing(): Raw {
   const c = HOME.close
   return html`<section class="v2-close" id="work" aria-labelledby="close-h">
 <div class="shell">
-<div class="v2-close-panel">
+<div class="v2-close-panel" data-reveal>
+<div class="v2-orbits v2-orbits-close" aria-hidden="true"><i></i><i></i><i></i></div>
 <h2 id="close-h">${emphasis(c.heading)}</h2>
 <p>${c.body}</p>
 <p><a class="btn btn-paper" href="#consult" data-open="consult">${c.primary}</a></p>
@@ -327,4 +381,4 @@ export function closing(): Raw {
 /** The photo gallery stays where it was in the Studio's control: hidden until the owner switches it on. */
 export const gallery = (content: SiteContent): Raw => inAction(content)
 
-export const HOME_SECTIONS = [homeHero, situations, lenses, proof, stage, gallery, shelf, closing] as const
+export const HOME_SECTIONS = [homeHero, kinetic, situations, lenses, ribbon, proof, stage, gallery, shelf, closing] as const
