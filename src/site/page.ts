@@ -1,5 +1,6 @@
 import { html, lines, toString, type Raw } from './html'
 import { fields, inAction, profile, voices } from './sections/about'
+import { collaboration } from './sections/collaboration'
 import { engageDialog } from './sections/engage'
 import { head } from './sections/head'
 import { header } from './sections/header'
@@ -10,7 +11,7 @@ import type { SiteContent } from './types'
 
 /** The whole public page, built on the server so search engines and assistants read every word. */
 export function renderHome(content: SiteContent): string {
-  const sections = [hero, roles, mirror, band, profile, fields, voices, inAction, books, ventures, media, writing, work, know]
+  const sections = [hero, roles, mirror, band, profile, fields, voices, inAction, books, ventures, media, writing, collaboration, work, know]
   const main = sections.map((section) => section(content)).filter((s): s is Raw => Boolean(s))
   return `<!DOCTYPE html>
 ${toString(html`<html lang="en" data-whatsapp="${content.site.whatsapp}">
@@ -25,7 +26,7 @@ ${engageDialog(content)}
 <script src="script.js?v=18"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
 <script src="smooth.js?v=3"></script>
-<script src="motion.js?v=31"></script>
+<script src="motion.js?v=32"></script>
 </body>
 </html>`)}
 `

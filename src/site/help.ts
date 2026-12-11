@@ -1,4 +1,5 @@
 import { emphasis, html, lines, plain, raw, type Raw } from './html'
+import { collaboration } from './sections/collaboration'
 import { engageDialog } from './sections/engage'
 import { head } from './sections/head'
 import { header } from './sections/header'
@@ -24,18 +25,23 @@ type Service = {
   form: { open: 'consult' | 'speak'; area?: string; format?: string }
 }
 
+/** The hero title is set in Boska Bold, a weight only this page needs. */
+const BOLD_FONT = 'https://api.fontshare.com/v2/css?f[]=boska@700,701&display=swap'
+
 type Area = { id: string; number: string; title: string; opener: string; services: Service[] }
 
 export const HELP = {
   title: 'How Can I Help? Sunil Tolani',
   description:
-    'Life coaching, counseling and hypnotherapy for individuals. Business coaching, consulting, advisory (Fractional CEO) and corporate training for companies. And who you can refer to Sunil Tolani.',
-  heroTitle: ['How can', 'I *help?*'],
+    'Life coaching, counseling and hypnotherapy for individuals. Business coaching, consulting, advisory (Fractional CEO) and corporate training for companies. Invitations to speak or to be a podcast guest. And who you can introduce to Sunil Tolani.',
+  heroTitle: ['How can I', '*help you?*'],
   heroLine: 'I work with people, and with the businesses they build. Before we get to that, a small ask.',
   refer: {
-    heading: 'Who can you *refer me to?*',
+    heading: 'How can you *help me?*',
     opener: 'Most of my best work started with one warm introduction.',
-    text: 'If someone comes to mind while you read this page, introducing us may be the most useful thing you do for them this week. Here is who I help best.',
+    text: 'When someone they already trust introduces us, people skip weeks of searching and second-guessing, and I get to meet the people I can serve best. If someone comes to mind while you read this page, introducing us may be the most useful thing you do for them this week.',
+    listTitle: 'Who can you refer me to?',
+    listText: 'Here is who I help best.',
     groups: [
       {
         title: 'People who are ready for change',
@@ -243,20 +249,21 @@ export function renderHelp(content: SiteContent): string {
   const marquee = HELP.areas.flatMap((a) => a.services.map((s) => s.title))
   return `<!DOCTYPE html>
 ${html`<html lang="en" data-whatsapp="${number}" class="help-page">
-${head(content, { title: HELP.title, description: HELP.description, path: HELP_PATH, data: data(content), styles: ['/help.css?v=2'] })}
+${head(content, { title: HELP.title, description: HELP.description, path: HELP_PATH, data: data(content), styles: [BOLD_FONT, '/help.css?v=3'] })}
 <body>
 ${header(content, HELP_PATH)}
 <main id="main">
 <section class="hh" id="top">
 <div class="hh-art" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="shell hh-inner">
-<p class="hh-eyebrow">How Can I Help?</p>
+<p class="hh-eyebrow">Sunil Tolani</p>
 <h1 class="hh-title">${raw(HELP.heroTitle.map((line) => `<span class="line"><span>${emphasis(line).__raw}</span></span>`).join(' '))}</h1>
 <p class="hh-line"><em>${HELP.heroLine}</em></p>
 <nav class="hh-jump" aria-label="On this page">
-<a href="#refer"><b>Refer someone</b><span>Who I help best</span></a>
+<a href="#refer"><b>How you can help me</b><span>Who to introduce to me</span></a>
 <a href="#individual"><b>Individual Area</b><span>Coaching, counseling, hypnotherapy</span></a>
 <a href="#business"><b>Business Area</b><span>Coaching, consulting, advisory, training</span></a>
+<a href="#collaboration"><b>Collaboration</b><span>Speaking and podcast guesting</span></a>
 </nav>
 </div>
 <div class="hh-scroll" aria-hidden="true"><span></span></div>
@@ -271,6 +278,10 @@ ${header(content, HELP_PATH)}
 <p>${refer.text}</p>
 </div>
 </header>
+<div class="refer-list" data-reveal>
+<h3>${refer.listTitle}</h3>
+<p>${refer.listText}</p>
+</div>
 <div class="refer-groups">
 ${lines(refer.groups.map((g, gi) => html`<div class="refer-group" data-reveal>
 <h3>${g.title}</h3>
@@ -302,13 +313,15 @@ ${lines(g.items.map(([lead, rest], i) => html`<li><span class="refer-n" aria-hid
 
 ${lines(HELP.areas.map(area))}
 
+${collaboration()}
+
 <section class="finale" aria-labelledby="close-h">
 <div class="shell finale-inner" data-reveal>
 <h2 id="close-h">${emphasis(close.heading)}</h2>
 <p class="finale-opener"><em>${close.opener}</em></p>
 <div class="finale-actions">
-<a class="btn btn-paper" href="#consult" data-open="consult">${close.button}</a>
-<a class="btn btn-ghost" href="${wa(number, close.message)}" target="_blank" rel="noopener">${close.whatsapp}</a>
+<a class="btn btn-wine" href="#consult" data-open="consult">${close.button}</a>
+<a class="btn btn-line" href="${wa(number, close.message)}" target="_blank" rel="noopener">${close.whatsapp}</a>
 </div>
 </div>
 </section>
@@ -318,7 +331,7 @@ ${engageDialog(content)}
 <script src="/script.js?v=18"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
 <script src="/smooth.js?v=3"></script>
-<script src="/help.js?v=1"></script>
+<script src="/help.js?v=2"></script>
 </body>
 </html>`.__raw}
 `

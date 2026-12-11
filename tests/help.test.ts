@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 import { seedContent } from '../src/seed/content'
@@ -19,8 +19,8 @@ describe('How Can I Help page', () => {
     expect(wanted.filter((u) => !existsSync(`public/${u}`))).toEqual([])
   })
 
-  it('opens with who to refer, then both areas and every service', () => {
-    const order = ['Who can you', 'Individual Area', 'Life Coaching', 'Counseling', 'Hypnotherapy Session', 'Business Area', 'Business Coaching', 'Business Consulting', 'Advisory (Fractional CEO)', 'Corporate Training', 'Not sure which']
+  it('opens with how you can help me, then both areas, every service and collaboration', () => {
+    const order = ['How can you', 'Who can you refer me to?', 'Individual Area', 'Life Coaching', 'Counseling', 'Hypnotherapy Session', 'Business Area', 'Business Coaching', 'Business Consulting', 'Advisory (Fractional CEO)', 'Corporate Training', 'Invite as a Speaker', 'Invite as a Podcast Guest', 'Not sure which']
     // from the referral section on, leaving out the moving band of service names
     const body = page.slice(page.indexOf('id="refer"')).replace(/<div class="ticker"[\s\S]*?<\/div>/, '')
     const at = order.map((word) => body.indexOf(word))
@@ -38,6 +38,28 @@ describe('How Can I Help page', () => {
     expect(page).toContain('data-open="speak" data-format="Corporate training"')
     for (const area of [...page.matchAll(/data-area="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')))
       expect(page).toContain(`<option>${area.replace(/&/g, '&amp;')}</option>`)
+  })
+
+  it('sets the hero title in bold and keeps the page light', () => {
+    expect(page).toContain('<h1 class="hh-title"><span class="line"><span>How can I</span></span> <span class="line"><span><em>help you?</em></span></span></h1>')
+    expect(page).toContain('boska@700')
+    const css = readFileSync('public/help.css', 'utf8')
+    expect(css).toMatch(/\.hh-title \{[^}]*font-weight: 700/)
+    expect(css).toMatch(/\.help-page body \{ background: var\(--paper\)/)
+    expect(css).not.toMatch(/\.(hh|refer|refer-how|ticker|area-individual|area-business|svc article|finale) \{[^}]*background: var\(--(ink|ink-2|wine)\)/)
+  })
+
+  it('invites Sunil to speak or to be a podcast guest, here and on the home page', () => {
+    const home = renderHome(seedContent)
+    for (const html of [page, home]) {
+      expect(html).toContain('<section class="collab" id="collaboration"')
+      expect(html).toContain('data-open="speak" data-format="Keynote">Invite me to speak</a>')
+      expect(html).toContain('data-open="speak" data-format="Podcast or media">Invite me as a guest</a>')
+      const section = html.slice(html.indexOf('id="collaboration"'), html.indexOf('</section>', html.indexOf('id="collaboration"')))
+      expect(section).not.toMatch(/host/i)
+    }
+    expect(home.indexOf('id="collaboration"')).toBeLessThan(home.indexOf('id="work"'))
+    for (const format of ['Keynote', 'Podcast or media']) expect(home).toContain(`<option>${format}</option>`)
   })
 
   it('uses the WhatsApp number from the Studio and links back to the home page', () => {
