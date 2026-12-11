@@ -4,6 +4,8 @@
 
 /* Hero: the portrait from the profile, with the years in a turning seal */
 .j-hero .v2-hero-photo img { object-position: 50% 35%; }
+.j-hero h1 { font-size: clamp(2.9rem, 5.6vw, 6rem); }
+.j-nowrap { white-space: nowrap; }
 .j-years { position: absolute; z-index: 3; right: -2.25rem; top: -2.25rem; display: grid; place-content: center; text-align: center; width: clamp(7.5rem, 11vw, 9.5rem); aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: var(--paper); box-shadow: 0 1.25rem 2.5rem rgba(16, 15, 14, .25); }
 .j-years::before { content: ""; position: absolute; inset: .45rem; border: 1px dashed rgba(189, 167, 132, .6); border-radius: 50%; animation: v2-spin 30s linear infinite; }
 .j-years b { font: 400 clamp(2.4rem, 4vw, 3.3rem)/1 var(--display); letter-spacing: -.03em; color: var(--sand); }
@@ -83,6 +85,7 @@
   .j-bring-grid, .j-cert-grid { grid-template-columns: 1fr; }
   .j-cert { min-height: 0; flex-direction: row; align-items: center; gap: 1rem; }
   .j-years { right: -.5rem; top: -1.75rem; width: 6.5rem; }
+  .j-hero h1 { font-size: clamp(2.5rem, 10vw, 3.4rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .j-years::before, .j-steps::after, .j-turn-panel::before, .j-seal { animation: none !important; }

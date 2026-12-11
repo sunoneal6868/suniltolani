@@ -141,7 +141,7 @@ ${header(content, JOURNEY_PATH)}
 <div class="shell v2-hero-grid">
 <div class="v2-hero-text">
 <p class="v2-eyebrow">${j.eyebrow}</p>
-<h1>${emphasis(j.heading)}</h1>
+<h1>${raw(emphasis(j.heading).__raw.replace('Twenty-five', '<span class="j-nowrap">Twenty-five</span>'))}</h1>
 <p class="v2-hero-body">${j.intro}</p>
 <p class="v2-hero-proof">${lines(j.roles.map((r) => html`<span>${r}</span>`))}</p>
 </div>
