@@ -91,9 +91,11 @@
 /* 5. The stage: one real photo, speaking first, two clear side doors */
 .v2-stage { padding: var(--gap) 0; }
 .v2-stage-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
-/* the frame shows the top of the studio photo, where Sunil and the microphone are, and leaves out its graphic corner */
-.v2-stage-photo { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--cream); }
-.v2-stage-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 0 15%; }
+.v2-stage-photo { margin: 0; aspect-ratio: 6 / 7; overflow: hidden; background: var(--cream); }
+.v2-stage-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; }
+/* the studio photo shows its top, where Sunil and the microphone are, and leaves out its graphic corner */
+.v2-media-photo { margin: 0 0 1.25rem; aspect-ratio: 4 / 3; overflow: hidden; background: var(--card); }
+.v2-media-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 0 15%; }
 .v2-stage-text > p { max-width: 34rem; margin-top: 1.25rem; font-size: 1.12rem; color: var(--mute); }
 .v2-stage-text > p:has(.btn) { margin-top: 2rem; }
 .v2-stage-links { display: grid; gap: .9rem; margin-top: 1.75rem; }

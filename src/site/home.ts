@@ -53,7 +53,7 @@ export const HOME = {
     speak: 'Invite Sunil to speak',
     podcast: 'Invite Sunil as a podcast guest',
     partner: 'Partner with BigThinkersID',
-    photoAlt: 'Sunil Tolani in conversation in the BigThinkersID studio',
+    photoAlt: 'Sunil Tolani speaking to a room of business owners at AI Boss Camp, next to a slide that reads Make the Work Visible',
   },
   shelf: {
     heading: 'Get to know *how I think.*',
@@ -79,8 +79,10 @@ export const HOME = {
   },
 }
 
-/** The real photo from a BigThinkersID recording, used where the speaking invitation sits. */
-const STUDIO_PHOTO: Image = { originalAsset: 'bigthinkers-solo.jpg', width: 708, height: 941, alt: HOME.stage.photoAlt }
+/** Sunil on stage at AI Boss Camp, December 2026, where the speaking invitation sits. */
+const STAGE_PHOTO: Image = { originalAsset: 'sunil-speaking.webp', width: 1200, height: 1390, alt: HOME.stage.photoAlt }
+/** The BigThinkersID studio, beside the conversations he hosts. */
+const STUDIO_PHOTO: Image = { originalAsset: 'bigthinkers-solo.jpg', width: 708, height: 941, alt: 'Sunil Tolani hosting a conversation in the BigThinkersID studio' }
 
 const photo = (image: Image, { alt = image.alt, priority = false } = {}): Raw =>
   html`<img src="${source(image)}" alt="${alt}"${image.width && image.height ? raw(` width="${Number(image.width)}" height="${Number(image.height)}"`) : ''}${
@@ -184,7 +186,7 @@ export function stage(): Raw {
   const d = podcast?.dialog
   return html`<section class="v2-stage" id="speaking" aria-labelledby="stage-h">
 <div class="shell v2-stage-grid">
-<figure class="v2-stage-photo">${photo(STUDIO_PHOTO)}</figure>
+<figure class="v2-stage-photo">${photo(STAGE_PHOTO)}</figure>
 <div class="v2-stage-text">
 <h2 id="stage-h">${emphasis(s.heading)}</h2>
 <p>${s.body}</p>
@@ -256,6 +258,7 @@ ${lines(essays.slice(0, 4).map((e) => html`<li><a ${link(e.url)}><b>${e.title}</
 </div>
 <div class="v2-media" id="media">
 <h3>${s.mediaHeading}</h3>
+<figure class="v2-media-photo">${photo(STUDIO_PHOTO)}</figure>
 <ul>
 ${youtube && html`<li><a ${link(youtube)}><b>${s.mediaWatch.title}</b><span>${s.mediaWatch.text}</span></a></li>`}
 <li><a ${link(showUrl(links.spotifyShowId))}><b>${s.mediaListen.title}</b><span>${s.mediaListen.text}</span></a></li>
