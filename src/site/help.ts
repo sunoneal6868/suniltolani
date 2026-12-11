@@ -35,7 +35,25 @@ export const HELP = {
   description:
     'Life coaching, counseling and hypnotherapy for individuals. Business coaching, consulting, advisory (Fractional CEO) and corporate training for companies. Invitations to speak or to be a podcast guest. And who you can introduce to Sunil Tolani.',
   heroTitle: ['How can I', '*help you?*'],
-  heroLine: 'I work with people, and with the businesses they build. Before we get to that, a small ask.',
+  heroLine: 'I work with people, and with the businesses they build. Where would you like to start?',
+  paths: [
+    {
+      href: '#individual',
+      kicker: 'For you',
+      title: 'I need clarity for myself',
+      text: 'Life coaching, counseling and hypnotherapy, one on one.',
+      go: 'See the Individual Area',
+    },
+    {
+      href: '#business',
+      kicker: 'For your business',
+      title: 'I need a thinking partner for my business',
+      text: 'Business coaching, consulting, advisory and corporate training.',
+      go: 'See the Business Area',
+    },
+  ],
+  stage: { lead: 'Want me on your stage or your podcast?', go: 'Speaking and podcast guesting', href: '#collaboration' },
+  referLink: { lead: 'Know someone I could help?', go: 'How you can help me', href: '#refer' },
   refer: {
     heading: 'How can you *help me?*',
     opener: 'Most of my best work started with one warm introduction.',
@@ -61,9 +79,9 @@ export const HELP = {
       },
     ],
     howTitle: 'How to refer someone',
-    howText: 'Introduce us on WhatsApp or by email, or simply send them this page. I’ll take good care of the conversation, with no pressure and no hard sell.',
+    howText: 'Ask them first whether they’d like to meet me. If they say yes, send me their name on WhatsApp, or simply share this page with them. You don’t need to tell me what they’re going through. They can share that themselves when we talk, with no pressure and no hard sell.',
     button: 'Introduce Someone',
-    message: 'Hi Sunil, I’d like to introduce you to someone who could use your help.\n\nTheir name:\nHow I know them:\nWhat they’re dealing with:',
+    message: 'Hi Sunil, I know someone who’d like to meet you, and they’ve said it’s okay to introduce you.\n\nTheir name:\nHow I know them:',
   },
   help: {
     heading: 'How can I *help you?*',
@@ -249,7 +267,7 @@ export function renderHelp(content: SiteContent): string {
   const marquee = HELP.areas.flatMap((a) => a.services.map((s) => s.title))
   return `<!DOCTYPE html>
 ${html`<html lang="en" data-whatsapp="${number}" class="help-page">
-${head(content, { title: HELP.title, description: HELP.description, path: HELP_PATH, data: data(content), styles: [BOLD_FONT, '/help.css?v=3'] })}
+${head(content, { title: HELP.title, description: HELP.description, path: HELP_PATH, data: data(content), styles: [BOLD_FONT, '/help.css?v=4'] })}
 <body>
 ${header(content, HELP_PATH)}
 <main id="main">
@@ -259,15 +277,28 @@ ${header(content, HELP_PATH)}
 <p class="hh-eyebrow">Sunil Tolani</p>
 <h1 class="hh-title">${raw(HELP.heroTitle.map((line) => `<span class="line"><span>${emphasis(line).__raw}</span></span>`).join(' '))}</h1>
 <p class="hh-line"><em>${HELP.heroLine}</em></p>
-<nav class="hh-jump" aria-label="On this page">
-<a href="#refer"><b>How you can help me</b><span>Who to introduce to me</span></a>
-<a href="#individual"><b>Individual Area</b><span>Coaching, counseling, hypnotherapy</span></a>
-<a href="#business"><b>Business Area</b><span>Coaching, consulting, advisory, training</span></a>
-<a href="#collaboration"><b>Collaboration</b><span>Speaking and podcast guesting</span></a>
+<nav class="hh-paths" aria-label="Where to start">
+${lines(HELP.paths.map((p, i) => html`<a class="hh-path" href="${p.href}"><span class="hh-path-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="hh-path-kicker">${p.kicker}</span><b>${p.title}</b><span class="hh-path-text">${p.text}</span><span class="hh-path-go">${p.go}</span></a>`))}
 </nav>
+<p class="hh-more">${HELP.stage.lead} <a href="${HELP.stage.href}">${HELP.stage.go}</a><span aria-hidden="true">·</span>${HELP.referLink.lead} <a href="${HELP.referLink.href}">${HELP.referLink.go}</a></p>
 </div>
 <div class="hh-scroll" aria-hidden="true"><span></span></div>
 </section>
+
+<div class="ticker" aria-hidden="true"><p>${raw(Array.from({ length: 2 }, () => marquee.map((t) => `<span>${t}</span><i>✦</i>`).join('')).join(''))}</p></div>
+
+<section class="lens shell" id="help" aria-labelledby="help-h">
+<header class="lens-head" data-reveal>
+<h2 id="help-h">${emphasis(help.heading)}</h2>
+<p class="lens-opener"><em>${help.opener}</em></p>
+<p>${help.text}</p>
+</header>
+<div class="lens-figure" data-reveal>${lenses(help.lenses)}</div>
+</section>
+
+${lines(HELP.areas.map(area))}
+
+${collaboration()}
 
 <section class="refer" id="refer" aria-labelledby="refer-h">
 <div class="shell">
@@ -300,21 +331,6 @@ ${lines(g.items.map(([lead, rest], i) => html`<li><span class="refer-n" aria-hid
 </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><p>${raw(Array.from({ length: 2 }, () => marquee.map((t) => `<span>${t}</span><i>✦</i>`).join('')).join(''))}</p></div>
-
-<section class="lens shell" id="help" aria-labelledby="help-h">
-<header class="lens-head" data-reveal>
-<h2 id="help-h">${emphasis(help.heading)}</h2>
-<p class="lens-opener"><em>${help.opener}</em></p>
-<p>${help.text}</p>
-</header>
-<div class="lens-figure" data-reveal>${lenses(help.lenses)}</div>
-</section>
-
-${lines(HELP.areas.map(area))}
-
-${collaboration()}
-
 <section class="finale" aria-labelledby="close-h">
 <div class="shell finale-inner" data-reveal>
 <h2 id="close-h">${emphasis(close.heading)}</h2>
@@ -331,7 +347,7 @@ ${engageDialog(content)}
 <script src="/script.js?v=19"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
 <script src="/smooth.js?v=3"></script>
-<script src="/help.js?v=2"></script>
+<script src="/help.js?v=3"></script>
 </body>
 </html>`.__raw}
 `

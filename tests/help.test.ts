@@ -19,13 +19,26 @@ describe('How Can I Help page', () => {
     expect(wanted.filter((u) => !existsSync(`public/${u}`))).toEqual([])
   })
 
-  it('opens with how you can help me, then both areas, every service and collaboration', () => {
-    const order = ['How can you', 'Who can you refer me to?', 'Individual Area', 'Life Coaching', 'Counseling', 'Hypnotherapy Session', 'Business Area', 'Business Coaching', 'Business Consulting', 'Advisory (Fractional CEO)', 'Corporate Training', 'Invite as a Speaker', 'Invite as a Podcast Guest', 'Not sure which']
-    // from the referral section on, leaving out the moving band of service names
-    const body = page.slice(page.indexOf('id="refer"')).replace(/<div class="ticker"[\s\S]*?<\/div>/, '')
+  it('opens with two paths, then both areas, every service, collaboration, and how you can help me last', () => {
+    const hero = page.slice(page.indexOf('<section class="hh"'), page.indexOf('</section>', page.indexOf('<section class="hh"')))
+    expect(hero).toContain('<a class="hh-path" href="#individual">')
+    expect(hero).toContain('<b>I need clarity for myself</b>')
+    expect(hero).toContain('<a class="hh-path" href="#business">')
+    expect(hero).toContain('<b>I need a thinking partner for my business</b>')
+    expect(hero).toContain('<a href="#collaboration">Speaking and podcast guesting</a>')
+    expect(hero).not.toContain('small ask')
+    const order = ['Individual Area', 'Life Coaching', 'Counseling', 'Hypnotherapy Session', 'Business Area', 'Business Coaching', 'Business Consulting', 'Advisory (Fractional CEO)', 'Corporate Training', 'Invite as a Speaker', 'Invite as a Podcast Guest', 'How can you', 'Who can you refer me to?', 'Not sure which']
+    // from the two lenses on, after the hero and the moving band of service names
+    const body = page.slice(page.indexOf('id="help"'))
     const at = order.map((word) => body.indexOf(word))
     expect(at.every((i) => i >= 0)).toBe(true)
     expect([...at].sort((a, b) => a - b)).toEqual(at)
+  })
+
+  it('asks only for permission to introduce someone, not about their problems', () => {
+    const link = decodeURIComponent(page.match(/https:\/\/wa\.me\/\d+\?text=([^"]+)"[^>]*>Introduce Someone/)![1])
+    expect(link).toContain('they’ve said it’s okay to introduce you')
+    expect(link).not.toMatch(/dealing with|problem|struggl/i)
   })
 
   it('says counseling is non-clinical and shows no prices or long dashes', () => {
