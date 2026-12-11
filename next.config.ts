@@ -38,6 +38,7 @@ const nextConfig: NextConfig = {
         ],
       },
       { source: '/', headers: [{ key: 'Content-Security-Policy', value: csp }] },
+      { source: '/how-can-i-help', headers: [{ key: 'Content-Security-Policy', value: csp }] },
       { source: '/studio/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/studio', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     ]
