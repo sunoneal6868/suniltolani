@@ -117,10 +117,7 @@
 .v2-books li > a:hover .v2-cover img { transform: scale(1.03); }
 .v2-books b { font: 500 1.1rem/1.2 var(--display); }
 .v2-books span:not(.v2-cover) { font-size: .88rem; color: var(--quiet); }
-.v2-essays ul, .v2-media ul { display: grid; gap: 1.1rem; }
-.v2-essays li > a, .v2-media li > a { display: flex; flex-direction: column; gap: .2rem; text-decoration: none; }
-.v2-essays b, .v2-media b { font: 500 1.2rem/1.25 var(--display); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .15s ease-out, color .15s; width: fit-content; }
-.v2-essays li > a:hover b, .v2-media li > a:hover b, .v2-essays li > a:focus-visible b, .v2-media li > a:focus-visible b { background-size: 100% 1px; color: var(--wine); }
+.v2-essays ul, .v2-media ul { display: grid; gap: .9rem; }
 .v2-essays span, .v2-media span { font-size: .9rem; color: var(--quiet); }
 .v2-about { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr); gap: clamp(2rem, 5vw, 4.5rem); margin-top: clamp(4rem, 8vw, 6.5rem); padding-top: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--line-dark); align-items: start; scroll-margin-top: 5rem; }
 .v2-about-photo { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; }
@@ -131,14 +128,24 @@
 .v2-about-text .v2-about-lede { font-size: 1.15rem; color: var(--ink); margin-top: 0; }
 .v2-certs { font-weight: 500; color: var(--ink) !important; }
 .v2-foot { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: 2.5rem; border-top: 1px solid var(--line-dark); }
-.v2-press ul, .v2-ventures ul { display: grid; gap: .7rem; }
-.v2-press a { text-decoration: none; font-weight: 500; }
-.v2-press a:hover, .v2-press a:focus-visible { color: var(--wine); text-decoration: underline; text-underline-offset: .3em; }
-.v2-ventures a { display: flex; justify-content: space-between; gap: 1rem; text-decoration: none; padding-bottom: .7rem; border-bottom: 1px solid var(--line-dark); }
-.v2-ventures b { font-weight: 500; }
-.v2-ventures span { color: var(--quiet); font-size: .92rem; text-align: right; }
-.v2-ventures a:hover b, .v2-ventures a:focus-visible b { color: var(--wine); }
+.v2-press ul, .v2-ventures ul { display: grid; gap: .6rem; }
 .v2-ventures[hidden] { display: none; }
+
+/* Rows of links: an icon chip, the words, an arrow. Each row reads as something to tap. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.v2-row { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) 1.1rem; align-items: center; gap: .9rem; padding: .7rem .8rem .7rem .7rem; margin: 0 -.8rem 0 -.7rem; text-decoration: none; border: 1px solid transparent; transition: background-color .15s, border-color .15s; }
+.v2-chip { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--line-dark); border-radius: 50%; color: var(--wine); background: var(--paper); transition: background-color .15s, color .15s, border-color .15s; }
+.v2-icon { width: 1.2rem; height: 1.2rem; }
+.v2-out { width: 1.1rem; height: 1.1rem; color: var(--wine); opacity: .7; transition: transform .15s ease-out, opacity .15s; }
+.v2-row-text { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.v2-row b { font: 500 1.15rem/1.25 var(--display); text-decoration: underline; text-decoration-color: var(--line-dark); text-decoration-thickness: 1px; text-underline-offset: .25em; transition: color .15s, text-decoration-color .15s; }
+.v2-press .v2-row b, .v2-ventures .v2-row b { font: 500 1rem/1.3 var(--text); }
+.v2-row-text > span { font-size: .9rem; color: var(--quiet); }
+.v2-row:hover, .v2-row:focus-visible { background: var(--paper); border-color: var(--line-dark); }
+.v2-row:hover .v2-chip, .v2-row:focus-visible .v2-chip { background: var(--wine); border-color: var(--wine); color: var(--paper); }
+.v2-row:hover b, .v2-row:focus-visible b { color: var(--wine); text-decoration-color: currentColor; }
+.v2-row:hover .v2-out, .v2-row:focus-visible .v2-out { opacity: 1; transform: translate(2px, -2px); }
+.v2-row:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
 
 /* 7. Closing: a calm, contrasting panel with one main button */
 .v2-close { padding: var(--gap) 0; }
@@ -191,5 +198,6 @@
 @media (prefers-reduced-motion: reduce) {
   .v2-hero-photo img, .home-v2 .engage[open] { animation: none; }
   .js .v2-diagram[data-reveal] .v2-lines { opacity: 1; transition: none; }
-  .v2-sit, .v2-text-link, .v2-text-link::after, .v2-go::after, .v2-cover img { transition: none; }
+  .v2-sit, .v2-text-link, .v2-text-link::after, .v2-go::after, .v2-cover img, .v2-row, .v2-chip, .v2-out, .v2-row b { transition: none; }
+  .v2-row:hover .v2-out, .v2-row:focus-visible .v2-out { transform: none; }
 }

@@ -7,7 +7,7 @@ import { footer } from './sections/voice'
 import type { SiteContent } from './types'
 
 /** The home page's own styles, loaded after the shared ones. */
-export const HOME_STYLES = 'home.css?v=3'
+export const HOME_STYLES = 'home.css?v=4'
 
 /** The whole public page, built on the server so search engines and assistants read every word. */
 export function renderHome(content: SiteContent): string {
