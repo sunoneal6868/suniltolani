@@ -111,4 +111,35 @@ describe('the redesigned home page', () => {
     expect(css).toContain('prefers-reduced-motion: reduce')
     expect(css).not.toMatch(/parallax|scroll-snap|position: sticky/)
   })
+
+  it('shows the media, essay, press and venture links as rows with an icon and an arrow', () => {
+    const shelf = section('books')
+    for (const id of ['media', 'writing', 'ventures']) {
+      const part = shelf.slice(shelf.indexOf(`id="${id}"`))
+      expect(part.slice(0, part.indexOf('</ul>'))).toContain('class="v2-row"')
+    }
+    const rows = shelf.match(/<a class="v2-row"[\s\S]*?<\/a>/g) ?? []
+    expect(rows.length).toBeGreaterThan(5)
+    for (const row of rows) {
+      expect(row).toContain('class="v2-chip"')
+      expect(row).toContain('class="v2-out"')
+      expect(row).toContain('target="_blank"')
+      expect(row).toContain('(opens in a new tab)')
+    }
+  })
+
+  it('carries The Clarity Architect and his roles in a moving band that stops for reduced motion', () => {
+    const at = page.indexOf('class="v2-kinetic"')
+    expect(at).toBeGreaterThan(page.indexOf('id="top"'))
+    expect(at).toBeLessThan(page.indexOf('id="situations"'))
+    const band = page.slice(at, page.indexOf('</section>', at))
+    expect(band).toContain('The Clarity Architect')
+    for (const role of ['Life Coach', 'Business Coach', 'AI Enabler', 'Podcast Host']) expect(band).toContain(role)
+    expect(band).toContain('class="sr-only"')
+    const css = readFileSync('public/home.css', 'utf8')
+    const calm = css.slice(css.indexOf('prefers-reduced-motion: reduce'))
+    expect(calm).toContain('.v2-ribbon p')
+    expect(calm).toContain('.v2-ticker p')
+    expect(calm).toContain('.v2-badge')
+  })
 })
