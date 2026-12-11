@@ -178,8 +178,9 @@
 .v2-stage-text > .v2-index { margin-top: 0; font-size: .74rem; color: var(--wine); }
 .v2-stage-links { display: grid; gap: .9rem; margin-top: 1.75rem; }
 /* three more moments from the room, in a strip: the first wide, the others beside it */
-.v2-room { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1rem; margin-top: clamp(3rem, 6vw, 5rem); }
+.v2-room { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(3rem, 6vw, 5rem); }
 .v2-room figure { margin: 0; height: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--card); }
+.v2-room li:first-child { grid-column: span 2; }
 .v2-room li:first-child figure { aspect-ratio: auto; }
 .v2-room img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .v2-room li:hover img { transform: scale(1.04); }
@@ -188,8 +189,11 @@
 /* 6. Books, writing and media: one book as the door, the rest on the shelf */
 .v2-shelf { padding: var(--gap) 0; background: var(--cream); }
 .v2-shelf-nav { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin-top: 1.25rem; }
-.v2-feature { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; scroll-margin-top: 5rem; }
+.v2-feature { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.1fr) minmax(0, .6fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; scroll-margin-top: 5rem; }
 .v2-feature figure { margin: 0; }
+.v2-feature-moment { position: relative; aspect-ratio: 2 / 3; box-shadow: 1rem 1rem 0 var(--wine); }
+.v2-feature-moment img { width: 100%; height: 100% !important; object-fit: cover; }
+.v2-feature-moment figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem .9rem .8rem; background: linear-gradient(transparent, rgba(16, 15, 14, .8)); color: var(--paper); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .v2-feature img { width: 100%; height: auto; }
 .v2-feature h3 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; margin-bottom: 1rem; }
 .v2-feature p { max-width: 36rem; color: var(--mute); font-size: 1.1rem; }
@@ -270,6 +274,7 @@
   .v2-secondary { grid-template-columns: 1fr 1fr; }
   .v2-books { grid-column: 1 / -1; }
   .v2-feature figure { max-width: 22rem; }
+  .v2-feature-moment { max-width: 22rem; margin-right: 1rem; }
   .v2-about-photo { max-width: 18rem; }
   .v2-diagram { grid-template-columns: 1fr; }
   .v2-lens-art { max-width: 34rem; margin: 0 auto; width: 100%; }

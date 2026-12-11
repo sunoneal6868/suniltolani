@@ -64,6 +64,7 @@ export const HOME = {
     watch: 'Watch BigThinkersID',
     listen: 'Listen to Mindset Merdeka',
     moreBooks: 'More books',
+    bookMoment: 'With readers at AI Boss Camp, December 2026',
     essaysHeading: 'Recent essays',
     mediaHeading: 'Conversations',
     mediaWatch: { title: 'BigThinkersID', text: 'Co-founded and hosted by Sunil. Real conversations about the decisions behind the success story.' },
@@ -101,7 +102,12 @@ const ROOM_PHOTOS: Image[] = [
   { originalAsset: 'sunil-map-the-work.webp', width: 1200, height: 800, alt: 'Sunil Tolani presenting a slide titled Why Map the Work to business owners at AI Boss Camp' },
   { originalAsset: 'sunil-boss-camp-mic.webp', width: 1200, height: 800, alt: 'Sunil Tolani laughing as he answers a question with a microphone at AI Boss Camp' },
   { originalAsset: 'boss-camp-room.webp', width: 1200, height: 800, alt: 'A full room of business owners working on laptops during an AI Boss Camp session led by Sunil Tolani' },
+  { originalAsset: 'boss-camp-table.webp', width: 1200, height: 800, alt: 'Sunil Tolani pointing at a laptop screen as he works through an exercise with participants at their table' },
+  { originalAsset: 'boss-camp-coaching.webp', width: 1200, height: 800, alt: 'Sunil Tolani laughing with participants at a table during an AI Boss Camp working session' },
 ]
+
+/** Participants holding Udah, Gini Aja! after the session, beside the featured book. */
+const BOOK_GROUP: Image = { originalAsset: 'boss-camp-book-group.webp', width: 667, height: 1000, alt: 'Sunil Tolani with AI Boss Camp participants, each holding a copy of Udah, Gini Aja!' }
 
 /** The BigThinkersID studio, beside the conversations he hosts. */
 const STUDIO_PHOTO: Image = { originalAsset: 'bigthinkers-solo.jpg', width: 708, height: 941, alt: 'Sunil Tolani hosting a conversation in the BigThinkersID studio' }
@@ -322,6 +328,7 @@ ${featured.cover && html`<figure>${picture(featured.cover, { lazy: true })}</fig
 <p${language(featured)}>${featured.description}</p>
 ${featured.links.length > 0 && html`<p class="v2-links">${featured.links.map((l) => html`<a class="v2-text-link" ${link(l.url)}>${l.label}</a>`)}</p>`}
 </div>
+<figure class="v2-feature-moment">${photo(BOOK_GROUP)}<figcaption>${HOME.shelf.bookMoment}</figcaption></figure>
 </article>`}
 <div class="v2-secondary" data-reveal>
 ${rest.length > 0 && html`<div class="v2-books">
