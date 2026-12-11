@@ -20,6 +20,7 @@ export const COLLABORATION = {
       button: 'Invite me to speak',
       format: 'Keynote',
       art: 'stage',
+      dialog: undefined,
     },
     {
       id: 'invite-guest',
@@ -31,6 +32,12 @@ export const COLLABORATION = {
       button: 'Invite me as a guest',
       format: 'Podcast or media',
       art: 'mic',
+      dialog: {
+        title: 'Invite me as a podcast guest',
+        subtitle: 'Share your show, the date and what your listeners care about.',
+        header: 'PODCAST GUEST INVITATION',
+        opening: 'saya ingin mengundang Anda menjadi tamu di podcast kami. Berikut detailnya:',
+      },
     },
   ],
 } as const
@@ -75,7 +82,7 @@ ${v.art === 'stage' ? stage : mic}
 ${lines(v.topics.map((t) => html`<li>${t}</li>`))}
 </ul>
 <p class="collab-formats">${emphasis(v.formats)}</p>
-<a class="btn btn-wine" href="#speak" data-open="speak" data-format="${v.format}">${v.button}</a>
+<a class="btn btn-wine" href="#speak" data-open="speak" data-format="${v.format}"${v.dialog ? html` data-dialog-title="${v.dialog.title}" data-dialog-subtitle="${v.dialog.subtitle}" data-message-header="${v.dialog.header}" data-message-opening="${v.dialog.opening}"` : ''}>${v.button}</a>
 </article>
 </li>`))}
 </ul>

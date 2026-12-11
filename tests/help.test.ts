@@ -54,12 +54,17 @@ describe('How Can I Help page', () => {
     for (const html of [page, home]) {
       expect(html).toContain('<section class="collab" id="collaboration"')
       expect(html).toContain('data-open="speak" data-format="Keynote">Invite me to speak</a>')
-      expect(html).toContain('data-open="speak" data-format="Podcast or media">Invite me as a guest</a>')
+      expect(html).toContain('data-open="speak" data-format="Podcast or media" data-dialog-title="Invite me as a podcast guest"')
+      expect(html).toContain('data-message-header="PODCAST GUEST INVITATION"')
+      expect(html).toMatch(/data-message-opening="[^"]+">Invite me as a guest<\/a>/)
       const section = html.slice(html.indexOf('id="collaboration"'), html.indexOf('</section>', html.indexOf('id="collaboration"')))
       expect(section).not.toMatch(/host/i)
     }
     expect(home.indexOf('id="collaboration"')).toBeLessThan(home.indexOf('id="work"'))
     for (const format of ['Keynote', 'Podcast or media']) expect(home).toContain(`<option>${format}</option>`)
+    const script = readFileSync('public/script.js', 'utf8')
+    expect(script).toContain('if (dialogTitle) $("#engage-title").textContent = dialogTitle;')
+    expect(script).toContain('defaults.forEach((d, form) => Object.assign(form.dataset, d));')
   })
 
   it('uses the WhatsApp number from the Studio and links back to the home page', () => {
