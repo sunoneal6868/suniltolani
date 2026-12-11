@@ -1,5 +1,11 @@
 /* How Can I Help: built on style.css and motion.css, in the same inks, type and easing. */
 
+/* The home page's first screen is light, so its top bar reads dark there. This page opens dark, so the bar stays light. */
+.help-page .nav:not(.solid):not(.open) { color: var(--paper); }
+.help-page .nav:not(.solid):not(.open) .menu-btn { color: var(--paper); border-color: var(--line); }
+.help-page .nav:not(.solid):not(.open) nav .nav-cta { background: var(--paper); color: var(--ink); }
+.help-page .nav:not(.solid):not(.open) nav .nav-cta:hover { background: var(--sand); }
+
 /* Hero */
 .hh { position: relative; min-height: max(92vh, 640px); min-height: max(92svh, 640px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; isolation: isolate; padding: 7.5rem 0 5.5rem; }
 .hh-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -115,7 +121,7 @@
 .svc-note { margin-top: 1.35rem; padding: .9rem 1rem; border-left: 2px solid var(--sand); background: rgba(189, 167, 132, .08); font-size: .92rem; color: #d9d2c4; }
 .svc-outcome { margin-top: 1.35rem; padding-top: 1.1rem; border-top: 1px solid var(--line); color: #d9d2c4; }
 .svc-go { align-self: flex-start; margin-top: auto; padding-top: 1.75rem; font-weight: 500; text-decoration: none; }
-.svc-go::after { content: " \2192"; display: inline-block; transition: translate .45s var(--ease); }
+.svc-go::after { content: "\2192"; display: inline-block; margin-left: .45em; transition: translate .45s var(--ease); }
 .svc-go { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease), color .3s; }
 .svc-go:hover { color: var(--sand); background-size: 100% 1px; }
 .svc-go:hover::after { translate: 5px 0; }

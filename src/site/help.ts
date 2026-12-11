@@ -243,7 +243,7 @@ export function renderHelp(content: SiteContent): string {
   const marquee = HELP.areas.flatMap((a) => a.services.map((s) => s.title))
   return `<!DOCTYPE html>
 ${html`<html lang="en" data-whatsapp="${number}" class="help-page">
-${head(content, { title: HELP.title, description: HELP.description, path: HELP_PATH, data: data(content), styles: ['/help.css?v=1'] })}
+${head(content, { title: HELP.title, description: HELP.description, path: HELP_PATH, data: data(content), styles: ['/help.css?v=2'] })}
 <body>
 ${header(content, HELP_PATH)}
 <main id="main">
