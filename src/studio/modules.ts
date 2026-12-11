@@ -1,6 +1,6 @@
 /** What the welcome screen and the menu show. A test makes sure nothing editable is left out. */
 export type Card = { path: string; title: string; text: string }
-export type Module = { group: 'Halaman' | 'Koleksi' | 'Gambar' | 'Link' | 'Pengaturan'; hint: string; cards: Card[] }
+export type Module = { group: 'Halaman' | 'Koleksi' | 'Gambar' | 'Link' | 'Klien' | 'Pengaturan'; hint: string; cards: Card[] }
 
 const page = (slug: string, title: string, text: string): Card => ({ path: `globals/${slug}`, title, text })
 const list = (slug: string, title: string, text: string): Card => ({ path: `collections/${slug}`, title, text })
@@ -38,6 +38,17 @@ export const MODULES: Module[] = [
     group: 'Link',
     hint: 'Menu dan alamat link',
     cards: [page('navigation', 'Menu', 'Menu atas dan tombol Hire'), page('links', 'Sosial media & link tombol', 'Instagram, LinkedIn, YouTube, Spotify')],
+  },
+  {
+    group: 'Klien',
+    hint: 'Invoice, klien dan pre-assessment',
+    cards: [
+      list('documents', 'Penawaran & invoice', 'Buat invoice, unduh PDF, link WhatsApp'),
+      list('pre-assessments', 'Pre-assessment', 'Jawaban klien sebelum sesi pertama'),
+      list('billing-clients', 'Klien', 'Tersimpan otomatis dari invoice'),
+      page('billing-profile', 'Profil invoice', 'Nama pengirim, rekening, syarat'),
+      page('pre-assessment-templates', 'Template pre-assessment', 'Pertanyaan Life, Business, Hipnoterapi'),
+    ],
   },
   {
     group: 'Pengaturan',

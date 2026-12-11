@@ -7,11 +7,16 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { PreAssessmentTemplates } from './assessment/templates'
 import { loginLinkEndpoints } from './auth/endpoints'
 import { ensureAdmin } from './auth/loginLink'
+import { BillingProfile } from './billing/profile'
+import { BillingClients } from './collections/BillingClients'
 import { LoginLinks } from './collections/LoginLinks'
 import { Books, Essays, Gallery, Press, Testimonials, Ventures } from './collections/content'
+import { Documents } from './collections/Documents'
 import { Media } from './collections/Media'
+import { PreAssessments } from './collections/PreAssessments'
 import { Users } from './collections/Users'
 import { withStrictSsl } from './db/connectionString'
 import { EngageForms, FieldsPage, Headings, Home, KnowPage, LinksPage, MediaPage, Navigation, Profile, SiteSettings, WorkPage, WritingPage } from './globals'
@@ -44,8 +49,13 @@ export default buildConfig({
   },
   i18n: { supportedLanguages: { id }, fallbackLanguage: 'id' },
   // publishing any of these refreshes the website
-  collections: [...[Testimonials, Books, Ventures, Gallery, Press, Essays, Media].map(withRevalidate), Users, LoginLinks],
-  globals: [Home, Profile, FieldsPage, MediaPage, WritingPage, WorkPage, KnowPage, Headings, EngageForms, Navigation, LinksPage, SiteSettings].map(withRevalidateGlobal),
+  // billing and pre-assessments are private, so saving them does not refresh the website
+  collections: [...[Testimonials, Books, Ventures, Gallery, Press, Essays, Media].map(withRevalidate), Documents, BillingClients, PreAssessments, Users, LoginLinks],
+  globals: [
+    ...[Home, Profile, FieldsPage, MediaPage, WritingPage, WorkPage, KnowPage, Headings, EngageForms, Navigation, LinksPage, SiteSettings].map(withRevalidateGlobal),
+    BillingProfile,
+    PreAssessmentTemplates,
+  ],
   endpoints: [...loginLinkEndpoints, seedEndpoint],
   email: resendKey
     ? resendAdapter({ apiKey: resendKey, defaultFromAddress: 'studio@suniltolani.com', defaultFromName: 'Sunil Tolani Studio' })

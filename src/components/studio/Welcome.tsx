@@ -17,9 +17,12 @@ const shortcuts = [
 ]
 
 export async function Welcome({ payload, user }: Props) {
+  // The client pages (invoices, pre-assessments) are for admins only.
+  const isAdmin = Boolean((user as { roles?: string[] } | null | undefined)?.roles?.includes('admin'))
+  const modules = MODULES.filter((m) => isAdmin || m.group !== 'Klien')
   const counts = new Map<string, number>()
   await Promise.all(
-    MODULES.flatMap((m) => m.cards)
+    modules.flatMap((m) => m.cards)
       .filter((card) => card.path.startsWith('collections/'))
       .map(async (card) => {
         const slug = card.path.split('/')[1]
@@ -27,6 +30,25 @@ export async function Welcome({ payload, user }: Props) {
         counts.set(card.path, totalDocs)
       }),
   )
+  // Pre-assessments to read: finished or flagged, and not yet marked as read. Admins only, like the list itself.
+  const toRead = isAdmin
+    ? await payload
+        .find({
+          collection: 'pre-assessments',
+          where: {
+            and: [
+              { reviewed: { not_equals: true } },
+              { or: [{ status: { equals: 'completed' } }, { riskFlag: { equals: true } }, { screeningFlag: { equals: true } }] },
+            ],
+          },
+          sort: '-updatedAt',
+          limit: 6,
+          depth: 0,
+          overrideAccess: true,
+        })
+        .then((r) => r.docs as unknown as { id: number; client?: { name?: string }; status?: string; riskFlag?: boolean; screeningFlag?: boolean }[])
+        .catch(() => [])
+    : []
   const name = (user as { name?: string } | null | undefined)?.name
   const empty = counts.get('collections/testimonials') === 0
 
@@ -70,7 +92,30 @@ export async function Welcome({ payload, user }: Props) {
         </section>
       )}
 
-      {MODULES.map((m) => (
+      {toRead.length > 0 && (
+        <section className="welcome__group welcome__notice" aria-label="Pre-assessment untuk dibaca">
+          <h2>
+            Pre-assessment untuk dibaca <small>Centang Sudah dibaca setelah lo baca</small>
+          </h2>
+          <ul className="welcome__cards">
+            {toRead.map((d) => (
+              <li key={d.id}>
+                <Link href={`/studio/collections/pre-assessments/${d.id}`}>
+                  <span className="welcome__icon">
+                    <Icon paths={ICONS['collections/pre-assessments']} />
+                  </span>
+                  <strong>{d.client?.name || 'Klien'}</strong>
+                  <span className="welcome__text">
+                    {d.riskFlag ? 'Tanda risiko: hubungi hari ini' : d.screeningFlag ? 'Bicara dulu sebelum sesi' : 'Selesai diisi'}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {modules.map((m) => (
         <section key={m.group} className="welcome__group">
           <h2>
             {m.group} <small>{m.hint}</small>

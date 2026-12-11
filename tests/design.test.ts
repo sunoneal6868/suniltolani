@@ -37,7 +37,8 @@ describe('row names', () => {
 
   it('is used by every list an editor opens, closed at first and with an Indonesian add button', async () => {
     const c = await config
-    const owned = [...c.collections.filter((x) => content.includes(x.slug)), ...c.globals]
+    // the website's own pages; the client pages (invoices, pre-assessments) are tools, not website text
+    const owned = [...c.collections.filter((x) => content.includes(x.slug)), ...c.globals.filter((g) => g.admin?.group !== 'Klien')]
     const arrays = owned.flatMap((item) => walk(item.fields).filter((f) => f.field.type === 'array').map((f) => ({ at: `${item.slug}.${f.path}`, field: f.field as Extract<Field, { type: 'array' }> })))
     expect(arrays.length).toBeGreaterThan(8)
     const words = ['Baris', 'Tombol', 'Peran', 'Kalimat', 'Paragraf', 'Nilai', 'Bidang', 'Panel', 'Link', 'Menu']

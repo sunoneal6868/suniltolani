@@ -6,6 +6,7 @@ import * as migration_20261130_162543_regroup_pages from './20261130_162543_regr
 import * as migration_20261202_070000_hero_word from './20261202_070000_hero_word';
 import * as migration_20261202_090000_portrait_size from './20261202_090000_portrait_size';
 import * as migration_20261202_100000_clarity_architect from './20261202_100000_clarity_architect';
+import * as migration_20261211_155149_pre_assessment from './20261211_155149_pre_assessment';
 
 export const migrations = [
   {
@@ -31,21 +32,26 @@ export const migrations = [
   {
     up: migration_20261130_162543_regroup_pages.up,
     down: migration_20261130_162543_regroup_pages.down,
-    name: '20261130_162543_regroup_pages'
+    name: '20261130_162543_regroup_pages',
   },
   {
     up: migration_20261202_070000_hero_word.up,
     down: migration_20261202_070000_hero_word.down,
-    name: '20261202_070000_hero_word'
+    name: '20261202_070000_hero_word',
   },
   {
     up: migration_20261202_090000_portrait_size.up,
     down: migration_20261202_090000_portrait_size.down,
-    name: '20261202_090000_portrait_size'
+    name: '20261202_090000_portrait_size',
   },
   {
     up: migration_20261202_100000_clarity_architect.up,
     down: migration_20261202_100000_clarity_architect.down,
-    name: '20261202_100000_clarity_architect'
+    name: '20261202_100000_clarity_architect',
+  },
+  {
+    up: migration_20261211_155149_pre_assessment.up,
+    down: migration_20261211_155149_pre_assessment.down,
+    name: '20261211_155149_pre_assessment'
   },
 ];
