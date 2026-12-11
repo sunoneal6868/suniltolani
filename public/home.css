@@ -23,7 +23,7 @@
 .v2-index b { font-weight: 600; padding: .2rem .45rem; border: 1px solid currentColor; letter-spacing: .1em; }
 .v2-index::after { content: ""; flex: 0 1 4rem; height: 1px; background: linear-gradient(90deg, currentColor, transparent); }
 .v2-proof .v2-index, .v2-kinetic .v2-index { color: var(--sand); }
-.v2-head .v2-index { grid-column: 1 / -1; margin-bottom: -.5rem; }
+.v2-head > .v2-index { grid-column: 1 / -1; margin-bottom: -.5rem; max-width: none; font-size: .74rem; color: var(--wine); }
 .v2-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 1.5rem 4rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 .v2-head > p { max-width: 34rem; font-size: 1.12rem; color: var(--mute); }
 .v2-text-link { white-space: nowrap; font-weight: 500; text-decoration: none; color: var(--ink); background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: .15rem; transition: color .15s, background-size .15s; }
@@ -70,10 +70,10 @@
 .v2-ribbon p { display: flex; width: max-content; align-items: center; white-space: nowrap; }
 .v2-ribbon span { padding: 0 1.5rem; }
 .v2-ribbon i { font-style: normal; font-size: .45em; }
-.v2-ribbon-a { z-index: 2; background: var(--wine); color: var(--paper); padding: 1.1rem 0; rotate: -2.5deg; margin: 0 -2rem; box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, .35); }
+.v2-ribbon-a { z-index: 2; background: var(--wine); color: var(--paper); padding: 1.1rem 0; rotate: -2deg; margin: 0 -2rem; box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, .35); }
 .v2-ribbon-a p { font: italic 400 clamp(2.6rem, 6.5vw, 6rem)/1 var(--display); letter-spacing: -.02em; animation: v2-run 48s linear infinite; }
 .v2-ribbon-a i { color: var(--sand); }
-.v2-ribbon-b { z-index: 1; background: var(--paper); color: var(--ink); padding: .9rem 0; rotate: 1.8deg; margin: -.6rem -2rem 0; }
+.v2-ribbon-b { z-index: 1; background: var(--paper); color: var(--ink); padding: .9rem 0; rotate: 1.2deg; margin: .7rem -2rem 0; }
 .v2-ribbon-b p { font: 500 clamp(1.4rem, 3vw, 2.4rem)/1 var(--display); text-transform: uppercase; letter-spacing: .04em; animation: v2-run 38s linear infinite reverse; }
 .v2-ribbon-b i { color: var(--wine); }
 .v2-hollow { color: transparent; -webkit-text-stroke: 1px currentColor; }
@@ -174,6 +174,7 @@
 .v2-media-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 0 15%; }
 .v2-stage-text > p { max-width: 34rem; margin-top: 1.25rem; font-size: 1.12rem; color: var(--mute); }
 .v2-stage-text > p:has(.btn) { margin-top: 2rem; }
+.v2-stage-text > .v2-index { margin-top: 0; font-size: .74rem; color: var(--wine); }
 .v2-stage-links { display: grid; gap: .9rem; margin-top: 1.75rem; }
 
 /* 6. Books, writing and media: one book as the door, the rest on the shelf */
