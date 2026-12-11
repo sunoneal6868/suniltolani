@@ -5,7 +5,7 @@ import { MODULES } from '../src/studio/modules'
 
 describe('Studio modules', () => {
   it('groups the menu the way the owner asked', () => {
-    expect(MODULES.map((m) => m.group)).toEqual(['Halaman', 'Koleksi', 'Gambar', 'Link', 'Pengaturan'])
+    expect(MODULES.map((m) => m.group)).toEqual(['Halaman', 'Koleksi', 'Gambar', 'Link', 'Klien', 'Pengaturan'])
   })
 
   it('has one card for every page and collection an editor can open', async () => {

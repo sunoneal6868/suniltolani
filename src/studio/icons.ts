@@ -19,6 +19,11 @@ export const ICONS: Record<string, string> = {
   'globals/navigation': '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/>',
   'globals/links': '<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
   'globals/site': '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/>',
+  'collections/documents': '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h4"/><path d="M12.5 8.5h-2a1 1 0 000 2h1a1 1 0 010 2h-2"/>',
+  'collections/pre-assessments': '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10.5l1.5 1.5 3-3"/><path d="M8.5 16h7"/>',
+  'collections/billing-clients': '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/>',
+  'globals/billing-profile': '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/>',
+  'globals/pre-assessment-templates': '<path d="M4 6h10"/><path d="M4 12h10"/><path d="M4 18h6"/><path d="M17 15l2 2 3-4"/><circle cx="18" cy="7" r="2"/>',
   'collections/users': '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c1-3.5 3.5-5 6-5s5 1.5 6 5"/><path d="M16 5a3.5 3.5 0 010 7"/><path d="M18 15c1.7.8 2.7 2.4 3 5"/>',
 }
 

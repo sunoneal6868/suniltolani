@@ -16,7 +16,8 @@ const CONTENT = ['testimonials', 'books', 'ventures', 'gallery', 'press', 'essay
 describe('Live Preview in the Studio', () => {
   it('is on for every page and list, at phone, tablet and desktop width', async () => {
     const c = await config
-    const items = [...c.globals, ...c.collections.filter((x) => CONTENT.includes(x.slug))]
+    // invoices and pre-assessments are not shown on the website, so they have no preview
+    const items = [...c.globals.filter((g) => g.admin?.group !== 'Klien'), ...c.collections.filter((x) => CONTENT.includes(x.slug))]
     expect(items).toHaveLength(12 + CONTENT.length)
     for (const item of items) {
       const live = item.admin?.livePreview
