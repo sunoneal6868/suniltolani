@@ -6,7 +6,7 @@ import { SITE_URL } from '../urls'
 /** A page other than the home page: its own title, summary, address, data for search engines and styles. */
 export type PageMeta = { title: string; description: string; path: string; data: object; styles?: string[] }
 
-export function head(c: SiteContent, page?: PageMeta): Raw {
+export function head(c: SiteContent, page?: PageMeta, styles: string[] = []): Raw {
   const { site, home } = c
   const [first, ...rest] = home.name.split(' ')
   const share = site.shareImage
@@ -53,9 +53,9 @@ ${raw(data)}
 </script>
 <link rel="preconnect" href="https://api.fontshare.com" />
 <link href="https://api.fontshare.com/v2/css?f[]=boska@300,400,401,500&f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="${at}style.css?v=33" />
+<link rel="stylesheet" href="${at}style.css?v=34" />
 <link rel="stylesheet" href="${at}motion.css?v=33" />
-${(page?.styles ?? []).map((href) => html`<link rel="stylesheet" href="${href}" />
+${[...(page?.styles ?? []), ...styles].map((href) => html`<link rel="stylesheet" href="${href}" />
 `)}
 </head>`
 }

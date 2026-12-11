@@ -30,13 +30,15 @@ describe('How Can I Help page', () => {
     const order = ['Individual Area', 'Life Coaching', 'Counseling', 'Hypnotherapy Session', 'Business Area', 'Business Coaching', 'Business Consulting', 'Advisory (Fractional CEO)', 'Corporate Training', 'Invite as a Speaker', 'Invite as a Podcast Guest', 'How can you', 'Who can you refer me to?', 'Not sure which']
     // from the two lenses on, after the hero and the moving band of service names
     const body = page.slice(page.indexOf('id="help"'))
-    const at = order.map((word) => body.indexOf(word))
+    // a service is found by its card title, since the guide above the cards names them too
+    const services = ['Life Coaching', 'Counseling', 'Hypnotherapy Session', 'Business Coaching', 'Business Consulting', 'Advisory (Fractional CEO)', 'Corporate Training']
+    const at = order.map((word) => body.indexOf(services.includes(word) ? `>${word}</h3>` : word))
     expect(at.every((i) => i >= 0)).toBe(true)
     expect([...at].sort((a, b) => a - b)).toEqual(at)
   })
 
   it('asks only for permission to introduce someone, not about their problems', () => {
-    const link = decodeURIComponent(page.match(/https:\/\/wa\.me\/\d+\?text=([^"]+)"[^>]*>Introduce Someone/)![1])
+    const link = decodeURIComponent(page.match(/https:\/\/wa\.me\/\d+\?text=([^"]+)"[^>]*>Make a warm introduction/)![1])
     expect(link).toContain('they’ve said it’s okay to introduce you')
     expect(link).not.toMatch(/dealing with|problem|struggl/i)
   })
@@ -70,35 +72,32 @@ describe('How Can I Help page', () => {
     expect(css).not.toMatch(/\.(hh|refer|refer-how|ticker|area-individual|area-business|svc article|finale) \{[^}]*background: var\(--(ink|ink-2|wine)\)/)
   })
 
-  it('invites Sunil to speak or to be a podcast guest, here and on the home page', () => {
-    const home = renderHome(seedContent)
-    for (const html of [page, home]) {
-      expect(html).toContain('<section class="collab" id="collaboration"')
-      expect(html).toContain('data-open="speak" data-format="Keynote">Invite me to speak</a>')
-      expect(html).toContain('data-open="speak" data-format="Podcast or media" data-dialog-title="Invite me as a podcast guest"')
-      expect(html).toContain('data-message-header="PODCAST GUEST INVITATION"')
-      expect(html).toMatch(/data-message-opening="[^"]+">Invite me as a guest<\/a>/)
-      const section = html.slice(html.indexOf('id="collaboration"'), html.indexOf('</section>', html.indexOf('id="collaboration"')))
-      expect(section).not.toMatch(/host/i)
-    }
-    expect(home.indexOf('id="collaboration"')).toBeLessThan(home.indexOf('id="work"'))
-    for (const format of ['Keynote', 'Podcast or media']) expect(home).toContain(`<option>${format}</option>`)
+  it('invites Sunil to speak or to be a podcast guest', () => {
+    expect(page).toContain('<section class="collab" id="collaboration"')
+    expect(page).toContain('data-open="speak" data-format="Keynote">Invite me to speak</a>')
+    expect(page).toContain('data-open="speak" data-format="Podcast or media" data-dialog-title="Invite me as a podcast guest"')
+    expect(page).toContain('data-message-header="PODCAST GUEST INVITATION"')
+    expect(page).toMatch(/data-message-opening="[^"]+">Invite me as a guest<\/a>/)
+    const section = page.slice(page.indexOf('id="collaboration"'), page.indexOf('</section>', page.indexOf('id="collaboration"')))
+    expect(section).not.toMatch(/host/i)
+    for (const format of ['Keynote', 'Podcast or media']) expect(page).toContain(`<option>${format}</option>`)
     const script = readFileSync('public/script.js', 'utf8')
     expect(script).toContain('if (dialogTitle) $("#engage-title").textContent = dialogTitle;')
     expect(script).toContain('defaults.forEach((d, form) => Object.assign(form.dataset, d));')
   })
 
-  it('gives the home page a short How can I help you section that leads to this page', () => {
-    const home = renderHome(seedContent)
-    const at = home.indexOf('<section class="hteaser" id="how-i-help"')
-    expect(at).toBeGreaterThan(0)
-    expect(at).toBeLessThan(home.indexOf('id="collaboration"'))
-    const section = home.slice(at, home.indexOf('</section>', at))
-    for (const title of ['Individual Area', 'Business Area', 'Life Coaching', 'Counseling', 'Hypnotherapy Session', 'Business Coaching', 'Business Consulting', 'Advisory (Fractional CEO)', 'Corporate Training'])
-      expect(section).toContain(title)
-    expect(section).toContain('<a href="/how-can-i-help#life-coaching">')
-    expect(section).toContain('<a class="btn btn-wine" href="/how-can-i-help">More on how I can help</a>')
-    for (const id of [...section.matchAll(/how-can-i-help#([a-z-]+)/g)].map((m) => m[1])) expect(page).toContain(`id="${id}"`)
+  it('explains when each personal service fits, keeps them non-clinical and promises no therapy result', () => {
+    expect(page).toContain('Some decisions are personal. Others affect an entire team.')
+    const individual = page.slice(page.indexOf('id="individual"'), page.indexOf('id="business"'))
+    expect(individual).toContain('Wondering which one fits?')
+    expect(individual).toContain('All three are non-clinical.')
+    expect(individual).not.toMatch(/walk away \*\*lighter|cure|guarantee/i)
+  })
+
+  it('tells working with Sunil directly apart from an organisation engagement with Satori Triveka', () => {
+    const business = page.slice(page.indexOf('id="business"'), page.indexOf('id="collaboration"'))
+    expect(business).toContain('<strong>with me directly</strong>')
+    expect(business).toContain('<strong>Satori Triveka</strong>')
   })
 
   it('uses the WhatsApp number from the Studio and links back to the home page', () => {

@@ -19,14 +19,15 @@ export const engageDialog = ({ engage }: SiteContent): Raw => html`<dialog class
     <p class="engage-sub" id="engage-sub"></p>
 
     <form id="form-consult" role="tabpanel" aria-labelledby="tab-consult" ${words(engage.consult)}>
+      <label class="full">What’s happening right now?<textarea name="Situation" rows="4" maxlength="900" required></textarea></label>
       <label>Your name<input name="Name" autocomplete="name" required /></label>
       <label>WhatsApp number<input name="WhatsApp" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+ \\(\\)\\-]{8,20}" title="Enter a phone number, 8 to 20 digits, for example 0812 3456 7890" required /></label>
       <label>Email <small>optional</small><input name="Email" type="email" autocomplete="email" /></label>
       <label>Company and role <small>optional</small><input name="Company and role" autocomplete="organization" /></label>
       <label>I need help with<select name="Area" required><option value="">Choose one</option><option>Life coaching</option><option>Counseling</option><option>Hypnotherapy</option><option>Business coaching</option><option>Business consulting</option><option>Advisory (Fractional CEO)</option><option>Leadership &amp; mindset coaching</option><option>Executive consulting</option><option>Tech consulting &amp; AI enablement</option><option>Personal &amp; product branding</option><option>Not sure yet</option></select></label>
       <label>Preferred format<select name="Format"><option>Online</option><option>In person</option><option>Either</option></select></label>
-      <label class="full">What is going on right now?<textarea name="Situation" rows="4" maxlength="900" required></textarea></label>
       <button type="submit" class="btn btn-wine full">Continue to WhatsApp</button>
+      <p class="engage-note full">This opens WhatsApp with your message as a draft. You can read and edit it there before you send it.</p>
     </form>
 
     <form id="form-speak" role="tabpanel" aria-labelledby="tab-speak" ${words(engage.speak)} hidden>
@@ -41,6 +42,7 @@ export const engageDialog = ({ engage }: SiteContent): Raw => html`<dialog class
       <label class="full">Format<select name="Format" required><option value="">Choose one</option><option>Keynote</option><option>Workshop</option><option>Corporate training</option><option>Panel</option><option>Podcast or media</option></select></label>
       <label class="full">Topic and what the audience should leave with<textarea name="Brief" rows="4" maxlength="900" required></textarea></label>
       <button type="submit" class="btn btn-wine full">Continue to WhatsApp</button>
+      <p class="engage-note full">This opens WhatsApp with your message as a draft. You can read and edit it there before you send it.</p>
     </form>
 
     <form id="form-collaborate" role="tabpanel" aria-labelledby="tab-collaborate" ${words(engage.collaborate)} hidden>
@@ -53,6 +55,7 @@ export const engageDialog = ({ engage }: SiteContent): Raw => html`<dialog class
       <label class="full">Your idea<textarea name="Idea" rows="4" maxlength="900" required></textarea></label>
       <label class="full">Timeline or budget <small>optional</small><input name="Timeline or budget" /></label>
       <button type="submit" class="btn btn-wine full">Continue to WhatsApp</button>
+      <p class="engage-note full">This opens WhatsApp with your message as a draft. You can read and edit it there before you send it.</p>
     </form>
 
     <div class="ready" id="ready" hidden tabindex="-1">

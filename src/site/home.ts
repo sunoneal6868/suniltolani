@@ -1,0 +1,310 @@
+import { emphasis, html, lines, link, raw, type Raw } from './html'
+import { picture, source } from './picture'
+import { COLLABORATION } from './sections/collaboration'
+import { inAction } from './sections/about'
+import type { Book, Image, SiteContent, Testimonial } from './types'
+import { HELP } from './help'
+import { HELP_PATH, playlistUrl, showUrl } from './urls'
+
+/**
+ * The home page copy, in the order a new visitor reads it: why talk to Sunil, which situation sounds
+ * like theirs, how he looks at it, who vouches for him, the stage, his books and media, then one way to start.
+ * The words live here, as on the How Can I Help page. Photos, testimonials, books, essays, press,
+ * ventures, links and the WhatsApp number still come from the Studio.
+ */
+export const HOME = {
+  hero: {
+    eyebrow: 'Sunil Tolani · The Clarity Architect',
+    title: 'See what’s keeping you stuck. *Decide what to do next.*',
+    body: 'I work with people facing a crossroads and founders facing tough calls. Together, we look at what’s shaping the decision and what you can change next.',
+    proof: ['25+ years of experience', 'Author of four books', 'Co-founder and host of BigThinkersID'],
+    primary: 'Find the right support',
+    secondary: 'Invite me to speak',
+  },
+  situations: {
+    heading: 'Which one *sounds like you?*',
+    intro: 'Start with what’s happening. We can figure out what kind of help fits from there.',
+    items: [
+      { text: 'Things are going well on paper, but I feel stuck.', go: 'Explore personal support' },
+      { text: 'My team is talented, but we keep revisiting the same decisions.', go: 'Explore business support' },
+      { text: 'I’m good at what I do, but I struggle to explain why it matters.', go: 'Talk about positioning' },
+      { text: 'We’ve tried AI tools, but they haven’t changed how we work.', go: 'Talk about AI at work' },
+    ],
+  },
+  lenses: {
+    heading: 'The person *and the system*',
+    intro: 'A team keeps revisiting a decision. Is the founder reluctant to let go, or has no one been given the authority to decide? The answer changes what you do next.',
+    person: { title: 'The person', text: 'We look at the habits, assumptions and pressures shaping your choices.' },
+    system: { title: 'The system', text: 'We look at who decides, how work moves and where the same problem keeps coming back.' },
+    question: 'What can you change next?',
+    paths: ['For yourself', 'For your business'],
+    fieldsLabel: 'Fields',
+    cta: 'See how I can help',
+  },
+  proof: {
+    heading: 'What clients and *collaborators say*',
+    featured: 'Johny Gunawan',
+    label: 'Consulting client',
+    more: 'Read more recommendations on LinkedIn',
+  },
+  stage: {
+    heading: 'Bring a better question *into the room.*',
+    body: 'Keynotes, workshops and conversations on self-leadership, better decisions, and putting AI to work in real teams.',
+    speak: 'Invite Sunil to speak',
+    podcast: 'Invite Sunil as a podcast guest',
+    partner: 'Partner with BigThinkersID',
+    photoAlt: 'Sunil Tolani in conversation in the BigThinkersID studio',
+  },
+  shelf: {
+    heading: 'Get to know *how I think.*',
+    body: 'Start with a book, an essay, or a conversation. Pick a subject you’ve already been thinking about.',
+    books: 'Explore the books',
+    essays: 'Read the essays',
+    watch: 'Watch BigThinkersID',
+    listen: 'Listen to Mindset Merdeka',
+    moreBooks: 'More books',
+    essaysHeading: 'Recent essays',
+    mediaHeading: 'Conversations',
+    mediaWatch: { title: 'BigThinkersID', text: 'Co-founded and hosted by Sunil. Real conversations about the decisions behind the success story.' },
+    mediaListen: { title: 'Mindset Merdeka', text: 'Sunil’s podcast on Spotify.' },
+    mediaInterviews: { title: 'Interviews', text: 'Sunil as a guest on other shows.' },
+    venturesHeading: 'Ventures and products',
+  },
+  close: {
+    heading: 'What are you trying *to figure out?*',
+    body: 'A few lines are enough. Tell me what’s changing, what keeps coming back, or what you’re trying to decide.',
+    primary: 'Tell me what’s going on',
+    speak: 'Invite me to speak',
+    collaborate: 'Propose a collaboration',
+  },
+}
+
+/** The real photo from a BigThinkersID recording, used where the speaking invitation sits. */
+const STUDIO_PHOTO: Image = { originalAsset: 'bigthinkers-solo.jpg', width: 708, height: 941, alt: HOME.stage.photoAlt }
+
+const photo = (image: Image, { alt = image.alt, priority = false } = {}): Raw =>
+  html`<img src="${source(image)}" alt="${alt}"${image.width && image.height ? raw(` width="${Number(image.width)}" height="${Number(image.height)}"`) : ''}${
+    priority ? raw(' fetchpriority="high"') : raw(' loading="lazy"')
+  } />`
+
+const podcast = COLLABORATION.invitations.find((v) => v.dialog)
+
+export function homeHero({ home }: SiteContent): Raw {
+  const h = HOME.hero
+  return html`<section class="v2-hero" id="top">
+<div class="shell v2-hero-grid">
+<div class="v2-hero-text">
+<p class="v2-eyebrow">${h.eyebrow}</p>
+<h1>${emphasis(h.title)}</h1>
+<p class="v2-hero-body">${h.body}</p>
+<p class="v2-hero-proof">${lines(h.proof.map((item) => html`<span>${item}</span>`))}</p>
+<p class="v2-hero-actions">
+<a class="btn btn-wine" href="#situations">${h.primary}</a>
+<a class="v2-text-link" href="#speak" data-open="speak">${h.secondary}</a>
+</p>
+</div>
+${home.portrait && html`<figure class="v2-hero-photo">${photo(home.portrait, { priority: true })}</figure>`}
+</div>
+</section>`
+}
+
+export function situations(): Raw {
+  const s = HOME.situations
+  return html`<section class="v2-situations" id="situations" aria-labelledby="situations-h">
+<div class="shell">
+<header class="v2-head">
+<h2 id="situations-h">${emphasis(s.heading)}</h2>
+<p>${s.intro}</p>
+</header>
+<ul class="v2-sit-grid">
+${lines(s.items.map((item) => html`<li><a class="v2-sit" href="#consult" data-open="consult" data-situation="${item.text}"><q>${item.text}</q><span class="v2-go">${item.go}</span></a></li>`))}
+</ul>
+</div>
+</section>`
+}
+
+export function lenses({ fieldsPage }: SiteContent): Raw {
+  const l = HOME.lenses
+  return html`<section class="v2-lenses" id="experience" aria-labelledby="lenses-h">
+<div class="shell">
+<header class="v2-head">
+<h2 id="lenses-h">${emphasis(l.heading)}</h2>
+<p>${l.intro}</p>
+</header>
+<div class="v2-diagram" data-reveal>
+<div class="v2-lens v2-lens-person"><h3>${l.person.title}</h3><p>${l.person.text}</p></div>
+<div class="v2-lens v2-lens-system"><h3>${l.system.title}</h3><p>${l.system.text}</p></div>
+<svg class="v2-lines" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<path d="M25 0 C25 22 50 18 50 40" pathLength="1" />
+<path d="M75 0 C75 22 50 18 50 40" pathLength="1" />
+</svg>
+<p class="v2-question">${l.question}</p>
+</div>
+<div class="v2-services">
+${lines(HELP.areas.map((a, i) => html`<div>
+<h3>${l.paths[i]}</h3>
+<ul>
+${lines(a.services.map((svc) => html`<li><a href="${HELP_PATH}#${svc.id}">${svc.title}</a></li>`))}
+</ul>
+</div>`))}
+</div>
+${fieldsPage.items.length > 0 && html`<p class="v2-fields"><b>${l.fieldsLabel}:</b> ${fieldsPage.items.map((item, i) => html`${i ? ' · ' : ''}<span title="${item.text}">${item.title}</span>`)}</p>`}
+<p class="v2-center"><a class="btn btn-line v2-btn-arrow" href="${HELP_PATH}">${l.cta}</a></p>
+</div>
+</section>`
+}
+
+const quote = (t: Testimonial, big = false): Raw =>
+  html`<figure class="${big ? 'v2-quote v2-quote-big' : 'v2-quote'}">
+${big && html`<p class="v2-tag">${HOME.proof.label}</p>`}
+<blockquote><p>&ldquo;${t.quote}&rdquo;</p></blockquote>
+<figcaption><strong>${t.name}</strong><span>${t.role}</span></figcaption>
+</figure>`
+
+export function proof({ testimonials, links }: SiteContent): Raw | null {
+  if (!testimonials.length) return null
+  const featured = testimonials.find((t) => t.name.includes(HOME.proof.featured)) ?? testimonials[0]
+  const support = testimonials.filter((t) => t !== featured).slice(0, 2)
+  return html`<section class="v2-proof" id="voices" aria-labelledby="proof-h">
+<div class="shell">
+<h2 id="proof-h">${emphasis(HOME.proof.heading)}</h2>
+<div class="v2-proof-grid">
+${quote(featured, true)}
+${support.length > 0 && html`<div class="v2-proof-side">
+${lines(support.map((t) => quote(t)))}
+</div>`}
+</div>
+<p class="v2-more"><a class="v2-text-link" ${link(links.voices.url)}>${HOME.proof.more}</a></p>
+</div>
+</section>`
+}
+
+export function stage(): Raw {
+  const s = HOME.stage
+  const d = podcast?.dialog
+  return html`<section class="v2-stage" id="speaking" aria-labelledby="stage-h">
+<div class="shell v2-stage-grid">
+<figure class="v2-stage-photo">${photo(STUDIO_PHOTO)}</figure>
+<div class="v2-stage-text">
+<h2 id="stage-h">${emphasis(s.heading)}</h2>
+<p>${s.body}</p>
+<p><a class="btn btn-wine" href="#speak" data-open="speak">${s.speak}</a></p>
+<ul class="v2-stage-links">
+<li><a class="v2-text-link" href="#speak" data-open="speak" data-format="Podcast or media"${d ? html` data-dialog-title="${d.title}" data-dialog-subtitle="${d.subtitle}" data-message-header="${d.header}" data-message-opening="${d.opening}"` : ''}>${s.podcast}</a></li>
+<li><a class="v2-text-link" href="#collaborate" data-open="collaborate" data-type="BigThinkersID brand partnership">${s.partner}</a></li>
+</ul>
+</div>
+</div>
+</section>`
+}
+
+const language = (book: Book) => book.lang === 'id' && raw(' lang="id"')
+
+function smallBook(book: Book): Raw {
+  const first = book.links[0]
+  const inner = html`${book.cover && html`<span class="v2-cover">${picture(book.cover, { lazy: true })}</span>`}
+<b>${book.title}</b>
+<span${language(book)}>${book.description}</span>`
+  return html`<li>${first ? html`<a ${link(first.url)}>${inner}</a>` : html`<div>${inner}</div>`}</li>`
+}
+
+const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const written = (date: string) => (Number.isNaN(Date.parse(date)) ? '' : day.format(new Date(date)))
+
+export function shelf(content: SiteContent): Raw {
+  const s = HOME.shelf
+  const { books, essays, links, profile: p, press, ventures, mediaPage } = content
+  const featured = books.find((b) => b.featured) ?? books[0]
+  const rest = books.filter((b) => b !== featured)
+  const youtube = links.socials.find((l) => /youtube/i.test(l.url))?.url ?? links.media[0]?.url
+  const essaysUrl = links.writing[0]?.url
+  // without books the menu drops its Books link, so the section takes another name
+  return html`<section class="v2-shelf" id="${books.length ? 'books' : 'shelf'}" aria-labelledby="shelf-h">
+<div class="shell">
+<header class="v2-head">
+<h2 id="shelf-h">${emphasis(s.heading)}</h2>
+<p>${s.body}</p>
+<p class="v2-shelf-nav">
+${featured && html`<a class="v2-text-link" href="#book-shelf">${s.books}</a>`}
+${essaysUrl && html`<a class="v2-text-link" ${link(essaysUrl)}>${s.essays}</a>`}
+${youtube && html`<a class="v2-text-link" ${link(youtube)}>${s.watch}</a>`}
+<a class="v2-text-link" ${link(showUrl(links.spotifyShowId))}>${s.listen}</a>
+</p>
+</header>
+${featured && html`<article class="v2-feature" id="book-shelf">
+${featured.cover && html`<figure>${picture(featured.cover, { lazy: true })}</figure>`}
+<div>
+<h3>${featured.title}</h3>
+<p${language(featured)}>${featured.description}</p>
+${featured.links.length > 0 && html`<p class="v2-links">${featured.links.map((l) => html`<a class="v2-text-link" ${link(l.url)}>${l.label}</a>`)}</p>`}
+</div>
+</article>`}
+<div class="v2-secondary">
+${rest.length > 0 && html`<div class="v2-books">
+<h3>${s.moreBooks}</h3>
+<ul>
+${lines(rest.map(smallBook))}
+</ul>
+<p class="v2-links"><a class="v2-text-link" ${link(links.booksFoot.url)}>${links.booksFoot.label}</a></p>
+</div>`}
+<div class="v2-essays" id="writing">
+<h3>${s.essaysHeading}</h3>
+${essays.length > 0 && html`<ul>
+${lines(essays.slice(0, 4).map((e) => html`<li><a ${link(e.url)}><b>${e.title}</b><span>${[e.category, written(e.date)].filter(Boolean).join(', ')}</span></a></li>`))}
+</ul>`}
+<p class="v2-links">${links.writing.map((l) => html`<a class="v2-text-link" ${link(l.url)}>${l.label}</a>`)}</p>
+</div>
+<div class="v2-media" id="media">
+<h3>${s.mediaHeading}</h3>
+<ul>
+${youtube && html`<li><a ${link(youtube)}><b>${s.mediaWatch.title}</b><span>${s.mediaWatch.text}</span></a></li>`}
+<li><a ${link(showUrl(links.spotifyShowId))}><b>${s.mediaListen.title}</b><span>${s.mediaListen.text}</span></a></li>
+<li><a ${link(playlistUrl(links.playlistId))}><b>${s.mediaInterviews.title}</b><span>${s.mediaInterviews.text}</span></a></li>
+</ul>
+</div>
+</div>
+<div class="v2-about" id="profile">
+${p.photo && html`<figure class="v2-about-photo">${photo(p.photo)}</figure>`}
+<div class="v2-about-text">
+<h3>${emphasis(p.heading)}</h3>
+<p class="v2-about-lede">${p.lede}</p>
+${lines(p.paragraphs.map((line) => html`<p>${emphasis(line.text)}</p>`))}
+<p class="v2-certs">${p.certifications}</p>
+</div>
+</div>
+<div class="v2-foot">
+${press.length > 0 && html`<div class="v2-press">
+<h3>${mediaPage.pressHeading}</h3>
+<ul>
+${lines(press.map((item) => html`<li><a ${link(item.url)}>${item.title}</a></li>`))}
+</ul>
+</div>`}
+<div class="v2-ventures" id="ventures"${ventures.length ? '' : ' hidden'}>
+<h3>${HOME.shelf.venturesHeading}</h3>
+<ul>
+${lines(ventures.map((v) => html`<li><a ${link(v.url)}><b>${v.name}</b><span>${v.role}</span></a></li>`))}
+</ul>
+</div>
+</div>
+</div>
+</section>`
+}
+
+export function closing(): Raw {
+  const c = HOME.close
+  return html`<section class="v2-close" id="work" aria-labelledby="close-h">
+<div class="shell">
+<div class="v2-close-panel">
+<h2 id="close-h">${emphasis(c.heading)}</h2>
+<p>${c.body}</p>
+<p><a class="btn btn-paper" href="#consult" data-open="consult">${c.primary}</a></p>
+<p class="v2-close-links"><a href="#speak" data-open="speak">${c.speak}</a><span aria-hidden="true">·</span><a href="#collaborate" data-open="collaborate">${c.collaborate}</a></p>
+</div>
+</div>
+</section>`
+}
+
+/** The photo gallery stays where it was in the Studio's control: hidden until the owner switches it on. */
+export const gallery = (content: SiteContent): Raw => inAction(content)
+
+export const HOME_SECTIONS = [homeHero, situations, lenses, proof, stage, gallery, shelf, closing] as const
