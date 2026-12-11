@@ -328,7 +328,7 @@ ${collaboration()}
 </main>
 ${footer(content)}
 ${engageDialog(content)}
-<script src="/script.js?v=18"></script>
+<script src="/script.js?v=19"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
 <script src="/smooth.js?v=3"></script>
 <script src="/help.js?v=2"></script>

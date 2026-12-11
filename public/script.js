@@ -51,12 +51,15 @@ const copyBtn = $("#copyBtn");
 // Dialog titles come from the page, so the owner can edit them in the Studio.
 const intents = Object.fromEntries($$("#engage form").map((form) => [form.id.replace("form-", ""), [form.dataset.title, form.dataset.subtitle]]));
 let current = "consult";
+// A button can retitle the form it opens, and the message it sends, such as the podcast guest invite.
+const defaults = new Map($$("#engage form").map((form) => [form, { header: form.dataset.header, opening: form.dataset.opening }]));
 
 const show = (name) => {
   current = name;
   $("#engage-title").textContent = intents[name][0];
   $("#engage-sub").textContent = intents[name][1];
   ready.hidden = true;
+  defaults.forEach((d, form) => Object.assign(form.dataset, d));
   Object.keys(intents).forEach((key) => {
     $(`#form-${key}`).hidden = key !== name;
     $(`#tab-${key}`).setAttribute("aria-selected", String(key === name));
@@ -74,9 +77,13 @@ if (typeof dialog.showModal === "function") {
   $$("[data-open]").forEach((trigger) => {
     trigger.addEventListener("click", (e) => {
       e.preventDefault();
-      const { open, situation, area, type, format } = trigger.dataset;
+      const { open, situation, area, type, format, dialogTitle, dialogSubtitle, messageHeader, messageOpening } = trigger.dataset;
       openDialog(open);
       const form = $(`#form-${open}`);
+      if (dialogTitle) $("#engage-title").textContent = dialogTitle;
+      if (dialogSubtitle) $("#engage-sub").textContent = dialogSubtitle;
+      if (messageHeader) form.dataset.header = messageHeader;
+      if (messageOpening) form.dataset.opening = messageOpening;
       if (situation) form.elements.Situation.value = situation;
       if (area) form.elements.Area.value = area;
       if (type) form.elements.Type.value = type;
