@@ -23,19 +23,29 @@
 .hh-title { font-weight: 700; font-size: clamp(3.4rem, 11vw, 10.5rem); line-height: .9; letter-spacing: -.04em; margin: 1.4rem 0 1.6rem; max-width: 9em; }
 .hh-title em { color: var(--wine); font-weight: 700; }
 .hh-line { max-width: 34rem; font: 300 clamp(1.3rem, 2vw, 1.7rem)/1.4 var(--display); color: var(--mute); animation: rise .8s .3s var(--ease) both; }
-.hh-jump { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(3rem, 7vh, 5rem); border-top: 1px solid var(--line-dark); animation: rise .8s .45s var(--ease) both; }
-.hh-jump a { position: relative; display: flex; flex-direction: column; gap: .35rem; padding: 1.4rem 3rem 1.4rem 0; text-decoration: none; isolation: isolate; transition: color .4s, padding .5s var(--ease); }
-.hh-jump a + a { padding-left: 1.5rem; border-left: 1px solid var(--line-dark); }
-.hh-jump a::after { content: "\2193"; position: absolute; right: 1.25rem; top: 1.4rem; font-size: 1.3rem; color: var(--wine); transition: translate .5s var(--ease); }
-.hh-jump a:hover::after { translate: 0 6px; }
-.hh-jump b { font: 500 clamp(1.25rem, 1.7vw, 1.7rem)/1.1 var(--display); letter-spacing: -.01em; }
-.hh-jump span { font-size: .92rem; color: var(--quiet); }
-.hh-jump a:hover b { color: var(--wine); }
+.hh-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: clamp(2.5rem, 6vh, 4rem); animation: rise .8s .45s var(--ease) both; }
+.hh-path { --x: 50%; --y: 0%; position: relative; display: flex; flex-direction: column; gap: .5rem; padding: clamp(1.5rem, 2.6vw, 2.25rem); background: var(--card); border: 1px solid var(--line-dark); text-decoration: none; overflow: hidden; isolation: isolate; transition: border-color .4s, transform .6s var(--ease), box-shadow .6s var(--ease); }
+.hh-path::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(24rem circle at var(--x) var(--y), rgba(189, 167, 132, .3), transparent 60%); opacity: 0; transition: opacity .4s; }
+.hh-path::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--wine); transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease); }
+.hh-path:hover { border-color: rgba(129, 37, 45, .4); transform: translateY(-4px); box-shadow: 0 1.5rem 3rem -1.5rem rgba(16, 15, 14, .25); }
+.hh-path:hover::before { opacity: 1; }
+.hh-path:hover::after { transform: scaleX(1); }
+.hh-path-n { position: absolute; right: clamp(1.25rem, 2.2vw, 2rem); top: clamp(1rem, 2vw, 1.75rem); font: 300 clamp(2.5rem, 4vw, 3.5rem)/1 var(--display); color: transparent; -webkit-text-stroke: 1px var(--wine); }
+.hh-path-kicker { font-weight: 600; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--wine); }
+.hh-path b { font: 500 clamp(1.6rem, 2.6vw, 2.35rem)/1.08 var(--display); letter-spacing: -.015em; max-width: 15em; padding-right: 3.5rem; }
+.hh-path-text { color: var(--mute); }
+.hh-path-go { margin-top: .5rem; font-weight: 500; color: var(--wine); }
+.hh-path-go::after { content: "\2193"; display: inline-block; margin-left: .45em; transition: translate .45s var(--ease); }
+.hh-path:hover .hh-path-go::after { translate: 0 4px; }
+.hh-more { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .75rem; color: var(--quiet); animation: rise .8s .6s var(--ease) both; }
+.hh-more a { color: var(--ink); font-weight: 500; text-underline-offset: .3em; }
+.hh-more a:hover { color: var(--wine); }
+.hh-more span { color: var(--line-dark); margin: 0 .5rem; }
 .hh-scroll { position: absolute; left: 50%; bottom: 1.5rem; width: 1px; height: 3.25rem; background: var(--line-dark); overflow: hidden; }
 .hh-scroll span { position: absolute; inset: 0; background: var(--wine); animation: drip 2.2s var(--ease) infinite; }
 
 /* How can you help me? */
-.refer { background: var(--cream); color: var(--ink); padding: var(--section) 0; }
+.refer { background: var(--paper); border-top: 1px solid var(--line-dark); color: var(--ink); padding: var(--section) 0; }
 .refer-head { display: grid; grid-template-columns: 6fr 6fr; gap: 2rem 4rem; align-items: end; margin-bottom: clamp(3rem, 6vw, 5rem); }
 .refer-head h2 { font-weight: 300; }
 .refer-head h2 em { color: var(--wine); }
@@ -134,7 +144,7 @@
 .help-page .collab { background: var(--cream); }
 
 /* Closing */
-.finale { padding: var(--section) 0; text-align: center; position: relative; overflow: hidden; isolation: isolate; background: var(--paper); }
+.finale { padding: var(--section) 0; text-align: center; position: relative; overflow: hidden; isolation: isolate; background: var(--cream); }
 .finale::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(90vw, 60rem); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(189, 167, 132, .5), rgba(189, 167, 132, 0) 62%); animation: breathe 9s ease-in-out infinite; }
 .finale h2 { font-size: clamp(3.2rem, 9vw, 8.5rem); font-weight: 300; margin: 0 auto 1.5rem; max-width: 10em; }
 .finale h2 em { color: var(--wine); }
@@ -155,17 +165,15 @@
 @media (max-width: 1040px) {
   .refer-head, .lens { grid-template-columns: 1fr; }
   .refer-groups, .svc-3, .svc-4 { grid-template-columns: 1fr; }
-  .hh-jump { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hh-jump a:nth-child(3) { padding-left: 0; border-left: 0; }
-  .hh-jump a:nth-child(n+3) { border-top: 1px solid var(--line-dark); }
   .hh-art i:nth-child(1) { width: 92vw; right: -40vw; }
   .hh-art i:nth-child(2) { width: 70vw; right: -24vw; }
   .hh-art i:nth-child(3) { width: 50vw; right: -14vw; }
 }
 @media (max-width: 700px) {
   .hh { padding-top: 6.5rem; }
-  .hh-jump { grid-template-columns: 1fr; }
-  .hh-jump a, .hh-jump a + a { padding: 1.1rem 3rem 1.1rem 0; border-left: 0; border-top: 0; border-bottom: 1px solid var(--line-dark); }
+  .hh-paths { grid-template-columns: 1fr; }
+  .hh-more span { display: none; }
+  .hh-more { flex-direction: column; gap: .25rem; }
   .hh-scroll { display: none; }
   .refer-how .btn { width: 100%; }
   .area-head { grid-template-columns: 1fr; }
@@ -174,5 +182,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .hh-art i, .lens-pulse, .lens-orbit, .ticker p, .hh-scroll span, .finale::before { animation: none !important; }
-  .svc article, .svc article:hover { transform: none; }
+  .svc article, .svc article:hover, .hh-path, .hh-path:hover { transform: none; }
 }

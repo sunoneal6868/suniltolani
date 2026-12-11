@@ -62,7 +62,7 @@
   if (!fine) return;
 
   /* 3. Pointer: a soft light follows the cursor across each service card */
-  $$(".svc article").forEach((card) => {
+  $$(".svc article, .hh-path").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
       card.style.setProperty("--x", `${e.clientX - r.left}px`);
