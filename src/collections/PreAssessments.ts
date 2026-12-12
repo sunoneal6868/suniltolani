@@ -11,6 +11,7 @@ import type { Snapshot } from '../assessment/templates'
 import { KIND_LABEL, type TemplateKind } from '../billing/services'
 
 const INACTIVE = 'Tautan ini tidak aktif. Silakan hubungi Sunil Tolani.'
+const NOT_FOUND = 'Tautan ini tidak ditemukan. Periksa lagi tautannya, atau hubungi Sunil Tolani.'
 
 const json = (body: unknown, status = 200) => Response.json(body, { status })
 
@@ -224,7 +225,7 @@ const publicGet: Endpoint = {
   method: 'get',
   handler: async (req) => {
     const doc = await findByCode(req, paramOf(req, 'code'))
-    if (!doc) return json({ message: 'Not found' }, 404)
+    if (!doc) return json({ message: NOT_FOUND }, 404)
     const invoice = await invoiceOf(req, doc)
     if (invoice.status !== 'paid') return json({ inactive: true, message: INACTIVE }, 403)
     return json({ view: publicView(doc, await profileOf(req), invoice.total) })
@@ -237,7 +238,7 @@ const saveStep: Endpoint = {
   handler: async (req) => {
     const body = ((await req.json?.().catch(() => ({}))) ?? {}) as { step?: string; data?: Rec }
     const doc = await findByCode(req, paramOf(req, 'code'))
-    if (!doc) return json({ message: 'Not found' }, 404)
+    if (!doc) return json({ message: NOT_FOUND }, 404)
     const invoice = await invoiceOf(req, doc)
     if (invoice.status !== 'paid') return json({ inactive: true, message: INACTIVE }, 403)
     if (body.step === 'testimonial' && !doc.programEndedAt) return json({ message: 'Testimoni dibuka setelah program selesai.' }, 400)
@@ -265,7 +266,7 @@ const summaryPdf: Endpoint = {
   handler: async (req) => {
     const code = paramOf(req, 'code')
     const doc = await findByCode(req, code)
-    if (!doc) return json({ message: 'Not found' }, 404)
+    if (!doc) return json({ message: NOT_FOUND }, 404)
     const invoice = await invoiceOf(req, doc)
     if (invoice.status !== 'paid') return json({ inactive: true, message: INACTIVE }, 403)
     if (doc.status !== 'completed') return json({ message: 'Ringkasan tersedia setelah pre-assessment selesai.' }, 403)
