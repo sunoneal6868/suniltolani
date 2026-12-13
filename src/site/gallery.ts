@@ -88,6 +88,17 @@ const SIZES: Record<string, [number, number, number, number]> = {
   'warteg-boyz-sukses-bisnis': [1080, 1078, 560, 559],
   'with-a-mentor': [1080, 1079, 560, 559],
   'yellow-hoodie-mic': [1080, 1079, 560, 559],
+  'duo-wooden-restaurant': [1080, 810, 560, 420],
+  'office-birthday-cake': [1080, 1864, 560, 967],
+  'office-team-whiteboard': [1080, 607, 560, 315],
+  'helicopter-selfie': [1080, 817, 560, 424],
+  'duo-idaff-selfie': [1080, 1808, 560, 937],
+  'techinasia-jakarta': [1080, 1080, 560, 560],
+  'bigthinkers-guest-5': [1200, 675, 560, 315],
+  'bigthinkers-guest-6': [1200, 675, 560, 315],
+  'ai-boss-camp-class': [1200, 800, 560, 373],
+  'ai-boss-camp-laptop': [1200, 800, 560, 373],
+  'ai-boss-camp-extra-employee': [1200, 800, 560, 373],
 }
 
 const w = (en: string, id: string): Words => ({ en, id })
@@ -172,6 +183,17 @@ const ALL: Shot[] = [
   { file: 'opportunities-vs-possibilities-collage', kind: 'photo', title: 'Opportunities vs Possibilities' },
   { file: 'group-profit-backdrop', kind: 'photo', title: ALONG },
   { file: 'selfie-group-event', kind: 'photo', title: ALONG },
+  { file: 'duo-wooden-restaurant', kind: 'photo', title: ALONG },
+  { file: 'office-birthday-cake', kind: 'photo', title: ALONG, detail: w('A birthday', 'Ulang tahun') },
+  { file: 'office-team-whiteboard', kind: 'photo', title: ALONG, detail: w('With the team', 'Bersama tim') },
+  { file: 'helicopter-selfie', kind: 'photo', title: ALONG },
+  { file: 'duo-idaff-selfie', kind: 'photo', title: ALONG },
+  { file: 'techinasia-jakarta', kind: 'photo', title: 'Tech in Asia Jakarta' },
+  { file: 'bigthinkers-guest-5', kind: 'photo', title: BT },
+  { file: 'bigthinkers-guest-6', kind: 'photo', title: BT },
+  { file: 'ai-boss-camp-laptop', kind: 'photo', title: 'AI Boss Camp' },
+  { file: 'ai-boss-camp-class', kind: 'photo', title: 'AI Boss Camp' },
+  { file: 'ai-boss-camp-extra-employee', kind: 'photo', title: 'AI Boss Camp' },
 ]
 
 /**
@@ -184,6 +206,8 @@ const FRONT = [
   'bigthinkers-guest-2',
   'bigthinkers-guest-3',
   'bigthinkers-guest-4',
+  'bigthinkers-guest-5',
+  'bigthinkers-guest-6',
   '2026-idmc-selfie',
   '2026-kopdar-with-guest',
   'three-friends-mall',
@@ -198,6 +222,9 @@ const FRONT = [
   'trio-event-front-row',
   'trio-green-screen',
   'duo-talk-chairs',
+  'duo-wooden-restaurant',
+  'duo-idaff-selfie',
+  'ai-boss-camp-laptop',
   '2026-kopdar-books',
   '2026-kopdar-panel-2',
   '2026-kopdar-panel-1',
@@ -209,6 +236,9 @@ const FRONT = [
   'on-stage',
   'with-gue-ogah-ribet-books',
   'speaking-at-flipchart',
+  'techinasia-jakarta',
+  'helicopter-selfie',
+  'office-birthday-cake',
 ]
 
 const byFile = (file: string): Shot => {
