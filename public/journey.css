@@ -93,3 +93,56 @@
   .j-n, .j-node, .j-card, .j-card::after, .j-photo img, .j-cert { transition: none; }
   .j-card:hover { transform: none; }
 }
+
+/* Gallery: one row of photos per year, set edge to edge at one height (each photo keeps its own shape,
+   nothing is cut), with the year beside it. A viewer opens each photo whole, with its caption. */
+.j-gallery { padding: var(--gap) 0; background: var(--paper); }
+.j-year { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.5rem; padding: clamp(1.5rem, 3vw, 2.25rem) 0; border-top: 1px solid var(--line-dark); }
+.j-year-label { position: sticky; top: 6.5rem; align-self: start; font: 300 clamp(2.2rem, 3.6vw, 3.2rem)/1 var(--display); letter-spacing: -.02em; color: var(--wine); }
+.j-grid { --h: 12.5rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.j-grid::after { content: ""; flex: 999999 1 0; }
+.j-grid > li { flex: calc(var(--r) * 1000) 1 calc(var(--r) * var(--h)); min-width: 0; }
+.j-shot { position: relative; display: block; aspect-ratio: var(--r); overflow: hidden; background: var(--card); box-shadow: 0 0 0 1px var(--line-dark); }
+.j-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.j-shot:hover img, .j-shot:focus-visible img { transform: scale(1.04); }
+.j-shot:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+.j-shot-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem .75rem .6rem; overflow: hidden; background: linear-gradient(transparent, rgba(16, 15, 14, .85)); color: var(--paper); font-size: .68rem; font-weight: 600; letter-spacing: .08em; line-height: 1.3; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; opacity: 0; translate: 0 .4rem; transition: opacity .3s, translate .4s var(--ease); }
+.j-shot:hover .j-shot-cap, .j-shot:focus-visible .j-shot-cap { opacity: 1; translate: 0 0; }
+
+.j-viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(16, 15, 14, .96); color: var(--paper); overscroll-behavior: contain; }
+.j-viewer[open] { display: grid; place-items: center; animation: j-fade .35s var(--ease); }
+.j-viewer::backdrop { background: rgba(16, 15, 14, .6); }
+.j-viewer-frame { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin: 0; padding: 4rem 5rem 1.5rem; }
+.j-viewer-frame img { width: auto; height: auto; max-width: min(100%, 72rem); max-height: calc(100dvh - 11rem); object-fit: contain; box-shadow: 0 2rem 4rem rgba(0, 0, 0, .45); }
+.j-viewer-frame figcaption { max-width: 40rem; text-align: center; }
+.j-viewer-frame b { display: block; font: 400 clamp(1.15rem, 2vw, 1.45rem)/1.25 var(--display); }
+.j-viewer-frame span { display: block; margin-top: .3rem; font-size: .92rem; color: rgba(243, 239, 229, .75); }
+.j-viewer-frame small { display: block; margin-top: .55rem; font-size: .68rem; font-weight: 600; letter-spacing: .2em; color: var(--sand); }
+.j-viewer-btn, .j-viewer-close { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid rgba(189, 167, 132, .55); border-radius: 50%; background: rgba(16, 15, 14, .5); color: var(--paper); font-size: 1.9rem; line-height: 1; cursor: pointer; transition: background-color .25s, border-color .25s; }
+.j-viewer-btn:hover, .j-viewer-close:hover { background: var(--wine); border-color: var(--wine); }
+.j-viewer-prev { left: 1.25rem; top: 50%; translate: 0 -50%; }
+.j-viewer-next { right: 1.25rem; top: 50%; translate: 0 -50%; }
+.j-viewer-close { top: 1rem; right: 1.25rem; font-size: 1.6rem; }
+@keyframes j-fade { from { opacity: 0; } }
+
+@media (max-width: 1040px) {
+  .j-grid { --h: 10rem; }
+}
+@media (max-width: 700px) {
+  .j-year { grid-template-columns: 1fr; gap: .9rem; }
+  .j-year-label { position: static; font-size: 2rem; }
+  .j-grid { --h: 7.5rem; gap: .4rem; }
+  .j-viewer-frame { padding: 3.75rem 1rem 5rem; }
+  .j-viewer-frame img { max-height: calc(100dvh - 13rem); }
+  .j-viewer-prev, .j-viewer-next { top: auto; bottom: 1rem; translate: none; }
+  .j-viewer-prev { left: calc(50% - 3.75rem); }
+  .j-viewer-next { right: calc(50% - 3.75rem); }
+}
+@media (hover: none) {
+  .j-shot-cap { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .j-shot img, .j-shot-cap { transition: none; }
+  .j-shot:hover img, .j-shot:focus-visible img { transform: none; }
+  .j-viewer[open] { animation: none; }
+}
