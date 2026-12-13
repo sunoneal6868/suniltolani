@@ -11,8 +11,8 @@
 
 .g-body { padding: clamp(1rem, 2vw, 2rem) 0 var(--gap); background: var(--paper); }
 .g-year { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.5rem; padding: clamp(1.5rem, 3vw, 2.25rem) 0; border-top: 1px solid var(--line-dark); scroll-margin-top: 5.5rem; }
-.g-year-label { position: sticky; top: 6.5rem; align-self: start; font: 300 clamp(2rem, 3.2vw, 2.9rem)/1 var(--display); letter-spacing: -.02em; color: var(--wine); }
-.g-year-label-words { font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.1; }
+.g-year .g-year-label { position: sticky; top: 6.5rem; align-self: start; font: 300 clamp(2rem, 3.2vw, 2.9rem)/1 var(--display); letter-spacing: -.02em; color: var(--wine); }
+.g-year .g-year-label-words { font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.1; }
 .g-grid { --h: 12.5rem; display: flex; flex-wrap: wrap; gap: .6rem; }
 .g-grid::after { content: ""; flex: 999999 1 0; }
 .g-grid > li { flex: calc(var(--r) * 1000) 1 calc(var(--r) * var(--h)); min-width: 0; }
@@ -44,7 +44,8 @@
 }
 @media (max-width: 700px) {
   .g-year { grid-template-columns: 1fr; gap: .9rem; }
-  .g-year-label { position: static; font-size: 2rem; }
+  .g-year .g-year-label { position: static; font-size: 2rem; }
+  .g-year .g-year-label-words { font-size: 1.6rem; }
   .g-grid { --h: 7.5rem; gap: .4rem; }
   .g-viewer-frame { padding: 3.75rem 1rem 5rem; }
   .g-viewer-frame img { max-height: calc(100dvh - 13rem); }

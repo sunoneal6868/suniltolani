@@ -212,7 +212,7 @@ export function renderGallery(content: SiteContent): string {
   let first = true
   return `<!DOCTYPE html>
 ${toString(html`<html lang="${lang()}" data-whatsapp="${content.site.whatsapp}" class="home-v2 gallery-page">
-${head(content, { title: g.title, description: g.description, path: GALLERY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/gallery.css?v=2'] })}
+${head(content, { title: g.title, description: g.description, path: GALLERY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/gallery.css?v=3'] })}
 <body>
 ${header(content, GALLERY_PATH)}
 <main id="main">
