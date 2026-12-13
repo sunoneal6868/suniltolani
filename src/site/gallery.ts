@@ -99,6 +99,11 @@ const SIZES: Record<string, [number, number, number, number]> = {
   'ai-boss-camp-class': [1200, 800, 560, 373],
   'ai-boss-camp-laptop': [1200, 800, 560, 373],
   'ai-boss-camp-extra-employee': [1200, 800, 560, 373],
+  'ai-boss-camp-table': [1200, 800, 560, 373],
+  'ai-boss-camp-map-the-work': [1200, 800, 560, 373],
+  'ai-boss-camp-room': [1200, 800, 560, 373],
+  'ai-boss-camp-mic': [1200, 800, 560, 373],
+  'ai-boss-camp-coaching': [1200, 800, 560, 373],
 }
 
 const w = (en: string, id: string): Words => ({ en, id })
@@ -194,6 +199,11 @@ const ALL: Shot[] = [
   { file: 'ai-boss-camp-laptop', kind: 'photo', title: 'AI Boss Camp' },
   { file: 'ai-boss-camp-class', kind: 'photo', title: 'AI Boss Camp' },
   { file: 'ai-boss-camp-extra-employee', kind: 'photo', title: 'AI Boss Camp' },
+  { file: 'ai-boss-camp-table', kind: 'photo', title: 'AI Boss Camp' },
+  { file: 'ai-boss-camp-map-the-work', kind: 'photo', title: 'AI Boss Camp' },
+  { file: 'ai-boss-camp-room', kind: 'photo', title: 'AI Boss Camp' },
+  { file: 'ai-boss-camp-mic', kind: 'photo', title: 'AI Boss Camp' },
+  { file: 'ai-boss-camp-coaching', kind: 'photo', title: 'AI Boss Camp' },
 ]
 
 /**
@@ -225,6 +235,7 @@ const FRONT = [
   'duo-wooden-restaurant',
   'duo-idaff-selfie',
   'ai-boss-camp-laptop',
+  'ai-boss-camp-table',
   '2026-kopdar-books',
   '2026-kopdar-panel-2',
   '2026-kopdar-panel-1',
@@ -239,6 +250,8 @@ const FRONT = [
   'techinasia-jakarta',
   'helicopter-selfie',
   'office-birthday-cake',
+  'ai-boss-camp-map-the-work',
+  'ai-boss-camp-mic',
 ]
 
 const byFile = (file: string): Shot => {
