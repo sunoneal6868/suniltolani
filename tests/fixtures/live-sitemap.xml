@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://suniltolani.com/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://suniltolani.com/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://suniltolani.com/id"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suniltolani.com/"/>
@@ -16,51 +16,65 @@
   </url>
   <url>
     <loc>https://suniltolani.com/id</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://suniltolani.com/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://suniltolani.com/id"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suniltolani.com/"/>
   </url>
   <url>
     <loc>https://suniltolani.com/how-can-i-help</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://suniltolani.com/how-can-i-help"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://suniltolani.com/id/how-can-i-help"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suniltolani.com/how-can-i-help"/>
   </url>
   <url>
     <loc>https://suniltolani.com/id/how-can-i-help</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://suniltolani.com/how-can-i-help"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://suniltolani.com/id/how-can-i-help"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suniltolani.com/how-can-i-help"/>
   </url>
   <url>
     <loc>https://suniltolani.com/my-journey</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://suniltolani.com/my-journey"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://suniltolani.com/id/my-journey"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suniltolani.com/my-journey"/>
   </url>
   <url>
     <loc>https://suniltolani.com/id/my-journey</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://suniltolani.com/my-journey"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://suniltolani.com/id/my-journey"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suniltolani.com/my-journey"/>
   </url>
   <url>
     <loc>https://suniltolani.com/gallery</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://suniltolani.com/gallery"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://suniltolani.com/id/gallery"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suniltolani.com/gallery"/>
   </url>
   <url>
     <loc>https://suniltolani.com/id/gallery</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://suniltolani.com/gallery"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://suniltolani.com/id/gallery"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suniltolani.com/gallery"/>
+  </url>
+  <url>
+    <loc>https://suniltolani.com/privacy-policy</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suniltolani.com/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://suniltolani.com/id/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suniltolani.com/privacy-policy"/>
+  </url>
+  <url>
+    <loc>https://suniltolani.com/id/privacy-policy</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suniltolani.com/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://suniltolani.com/id/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suniltolani.com/privacy-policy"/>
   </url>
 </urlset>

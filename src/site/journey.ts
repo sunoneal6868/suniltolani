@@ -225,7 +225,7 @@ ${lines(j.certs.items.map((c, i) => html`<li class="j-cert" data-reveal style="-
 </main>
 ${footer(content)}
 ${engageDialog(content)}
-<script src="/script.js?v=20"></script>
+<script src="/script.js?v=21"></script>
 </body>
 </html>`)}
 `

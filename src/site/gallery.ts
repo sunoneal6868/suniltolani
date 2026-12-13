@@ -328,7 +328,7 @@ ${engageDialog(content)}
 <button type="button" class="g-viewer-btn g-viewer-next" aria-label="${g.next}">${raw('&#8250;')}</button>
 <button type="button" class="g-viewer-close" aria-label="${g.close}">${raw('&times;')}</button>
 </dialog>
-<script src="/script.js?v=20"></script>
+<script src="/script.js?v=21"></script>
 <script src="/gallery.js?v=1"></script>
 </body>
 </html>`)}

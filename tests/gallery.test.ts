@@ -14,7 +14,7 @@ const shots = SHOTS
 
 describe('Gallery page', () => {
   it('has every local file it asks for, and every photo it lists', () => {
-    const routes = ['llms.txt', 'how-can-i-help', 'my-journey', 'gallery', 'id', 'id/how-can-i-help', 'id/my-journey', 'id/gallery']
+    const routes = ['llms.txt', 'how-can-i-help', 'my-journey', 'gallery', 'id', 'id/how-can-i-help', 'id/my-journey', 'id/gallery', 'privacy-policy', 'id/privacy-policy']
     const wanted = [...page.matchAll(/(?:src|href)="([^"]+)"/g)]
       .map((m) => m[1])
       .filter((u) => u.startsWith('/') && !u.startsWith('//'))

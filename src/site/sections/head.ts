@@ -18,6 +18,8 @@ export function head(c: SiteContent, page?: PageMeta, styles: string[] = []): Ra
   const [locale, other] = lang() === 'id' ? ['id_ID', 'en_US'] : ['en_US', 'id_ID']
   // pages below the home page ask for files from the root
   const at = page ? '/' : ''
+  // set GOOGLE_SITE_VERIFICATION in Vercel to the code Google Search Console gives, to prove the site is Sunil's
+  const verification = process.env.GOOGLE_SITE_VERIFICATION?.trim()
   // "<" is written as an escape so no title can end the script early
   const data = JSON.stringify(page?.data ?? structuredData(c), null, 1).replace(/</g, '\\u003c')
   return html`<head>
@@ -27,7 +29,8 @@ export function head(c: SiteContent, page?: PageMeta, styles: string[] = []): Ra
 <meta name="description" content="${description}" />
 <meta name="author" content="${home.name}" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-<link rel="canonical" href="${url}" />
+${verification && html`<meta name="google-site-verification" content="${verification}" />
+`}<link rel="canonical" href="${url}" />
 <link rel="alternate" hreflang="en" href="${SITE_URL}${local(path, 'en')}" />
 <link rel="alternate" hreflang="id" href="${SITE_URL}${local(path, 'id')}" />
 <link rel="alternate" hreflang="x-default" href="${SITE_URL}${local(path, 'en')}" />
@@ -59,7 +62,7 @@ ${raw(data)}
 </script>
 <link rel="preconnect" href="https://api.fontshare.com" />
 <link href="https://api.fontshare.com/v2/css?f[]=boska@300,400,401,500&f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="${at}style.css?v=35" />
+<link rel="stylesheet" href="${at}style.css?v=36" />
 <link rel="stylesheet" href="${at}motion.css?v=33" />
 ${[...(page?.styles ?? []), ...styles].map((href) => html`<link rel="stylesheet" href="${href}" />
 `)}

@@ -193,3 +193,30 @@ $$(".poster").forEach((poster) => poster.addEventListener("click", () => {
 }));
 
 $("#year").textContent = new Date().getFullYear();
+
+/* Cookies: the choice is asked once and remembered. The site itself runs nothing optional today; anything added
+   later reads <html data-consent> or waits for the "consentchange" event, and runs only when it says "all". */
+const CONSENT_KEY = "suniltolani-consent";
+const consentBanner = $("#consent");
+const savedConsent = () => { try { return localStorage.getItem(CONSENT_KEY); } catch { return null; } };
+const setConsent = (choice) => {
+  if (choice) document.documentElement.dataset.consent = choice;
+  document.dispatchEvent(new CustomEvent("consentchange", { detail: choice }));
+};
+if (consentBanner) {
+  $$("[data-consent]", consentBanner).forEach((button) => button.addEventListener("click", () => {
+    const before = savedConsent();
+    try { localStorage.setItem(CONSENT_KEY, button.dataset.consent); } catch { /* private mode: asked again next visit */ }
+    consentBanner.hidden = true;
+    // taking back an earlier yes: start clean, so nothing optional keeps running
+    if (before === "all" && button.dataset.consent !== "all") { location.reload(); return; }
+    setConsent(button.dataset.consent);
+  }));
+  $$("[data-consent-open]").forEach((button) => button.addEventListener("click", () => {
+    consentBanner.hidden = false;
+    $("[data-consent]", consentBanner).focus();
+  }));
+  const choice = savedConsent();
+  if (choice) setConsent(choice);
+  else consentBanner.hidden = false;
+}

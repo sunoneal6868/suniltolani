@@ -45,6 +45,8 @@ const nextConfig: NextConfig = {
       { source: '/id/how-can-i-help', headers: [{ key: 'Content-Security-Policy', value: csp }] },
       { source: '/id/my-journey', headers: [{ key: 'Content-Security-Policy', value: csp }] },
       { source: '/id/gallery', headers: [{ key: 'Content-Security-Policy', value: csp }] },
+      { source: '/privacy-policy', headers: [{ key: 'Content-Security-Policy', value: csp }] },
+      { source: '/id/privacy-policy', headers: [{ key: 'Content-Security-Policy', value: csp }] },
       { source: '/pre-assessment/:code', headers: [{ key: 'Content-Security-Policy', value: csp }, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/studio/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/studio', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
