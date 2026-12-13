@@ -144,8 +144,11 @@ const ALL: Shot[] = [
   { file: 'with-a-mentor', kind: 'photo', title: ALONG },
 ]
 
-/** Photos of Sunil with one or two others, shown first in this order (Sunil's ask on 13 December 2026). */
-const DUO_TRIO = [
+/**
+ * Photos of Sunil alone or with one or two others, shown first in this order (Sunil's ask on 13 December 2026).
+ * Bigger group photos follow, then every event flyer.
+ */
+const FRONT = [
   'gue-ogah-ribet-with-raffi',
   'bigthinkers-guest-1',
   'bigthinkers-guest-2',
@@ -156,6 +159,15 @@ const DUO_TRIO = [
   'three-friends-mall',
   'with-a-mentor',
   'night-out',
+  '2026-kopdar-books',
+  '2026-kopdar-panel-2',
+  '2026-kopdar-panel-1',
+  '2026-kopdar-speaking',
+  '2026-tossideas-stage',
+  '2026-idmc-speaking',
+  'udah-gini-aja-podcast',
+  'yellow-hoodie-mic',
+  'on-stage',
 ]
 
 const byFile = (file: string): Shot => {
@@ -164,10 +176,10 @@ const byFile = (file: string): Shot => {
   return shot
 }
 
-/** Page order: photos with one or two others, then the other photos, then every event flyer at the bottom. */
+/** Page order: Sunil alone or with one or two others, then group photos, then every event flyer at the bottom. */
 export const SHOTS: Shot[] = [
-  ...DUO_TRIO.map(byFile),
-  ...ALL.filter((s) => s.kind === 'photo' && !DUO_TRIO.includes(s.file)),
+  ...FRONT.map(byFile),
+  ...ALL.filter((s) => s.kind === 'photo' && !FRONT.includes(s.file)),
   ...ALL.filter((s) => s.kind === 'flyer'),
 ]
 
