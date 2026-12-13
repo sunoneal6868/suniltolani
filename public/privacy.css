@@ -1,0 +1,16 @@
+/* Privacy Policy: a short hero, then plain reading text */
+.p-hero { padding: clamp(8rem, 14vw, 11rem) 0 clamp(2rem, 4vw, 3rem); }
+.p-hero h1 { max-width: 14ch; font-size: clamp(2.9rem, 6vw, 6rem); line-height: .98; letter-spacing: -.03em; margin-top: 1.25rem; }
+.p-updated { margin-top: 1.5rem; color: var(--quiet); font-size: .95rem; }
+.p-body { padding-bottom: var(--gap); }
+.p-prose { max-width: 44rem; }
+.p-intro { font-size: clamp(1.15rem, 1.6vw, 1.3rem); line-height: 1.6; color: var(--mute); }
+.p-prose section { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: clamp(1.75rem, 3vw, 2.25rem); border-top: 1px solid var(--line-dark); }
+.p-prose h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.1; letter-spacing: -.015em; margin-bottom: 1rem; }
+.p-prose p + p, .p-prose ul + p, .p-prose p + ul { margin-top: 1rem; }
+.p-prose ul { padding-left: 1.25rem; list-style: disc; }
+.p-prose li + li { margin-top: .5rem; }
+.p-prose li::marker { color: var(--wine); }
+.p-prose strong { font-weight: 600; }
+.p-prose a { color: var(--wine); text-underline-offset: .2em; }
+.p-prose .p-contact { list-style: none; padding-left: 0; margin-top: 1.25rem; font-weight: 500; }

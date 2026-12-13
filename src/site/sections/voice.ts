@@ -3,6 +3,7 @@ import { picture } from '../picture'
 import { playlistUrl, showUrl } from '../urls'
 import type { SiteContent } from '../types'
 import { INTENTS } from './hero'
+import { consentBanner, legal } from './legal'
 
 export function media({ mediaPage: page, links, press }: SiteContent): Raw {
   return html`<section class="media" id="media">
@@ -99,6 +100,7 @@ export function footer({ headings, links, home, modified }: SiteContent): Raw {
 <ul class="social">
 ${lines(links.socials.map((l) => html`<li><a ${link(l.url)}>${l.label}</a></li>`))}
 </ul>
-<p class="copy">&copy; <span id="year">${modified.slice(0, 4)}</span> ${home.name}</p>
-</footer>`
+${legal(home.name, modified)}
+</footer>
+${consentBanner()}`
 }

@@ -274,7 +274,29 @@ blockquote { font: italic 300 clamp(2.9rem, 7.6vw, 7.5rem)/1.03 var(--display); 
 .social { display: flex; flex-wrap: wrap; gap: .75rem 2.25rem; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .social a { text-decoration: none; font-size: .98rem; }
 .social a:hover { color: var(--sand); }
+.legal { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem 2rem; margin-top: 2.5rem; }
+.legal .copy { margin-top: 0; }
 .copy { margin-top: 2.5rem; color: var(--soft); font-size: .9rem; }
+.legal-links { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; font-size: .9rem; }
+.legal-links a, .legal-links button { color: inherit; font-size: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; padding: .35rem 0; }
+.legal-links a:hover, .legal-links button:hover { color: var(--wine); }
+
+/* Cookie choice: fixed to the bottom, so the page under it never moves */
+.consent { position: fixed; z-index: 55; left: 1rem; right: 1rem; bottom: 1rem; max-width: 46rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: 1.15rem 1.35rem; background: var(--ink); color: var(--paper); border: 1px solid rgba(243, 239, 229, .18); box-shadow: 0 18px 50px rgba(16, 15, 14, .28); font-size: .92rem; line-height: 1.5; }
+.consent[hidden] { display: none; }
+.consent p { flex: 1 1 22rem; }
+.consent a { color: var(--sand); text-underline-offset: .2em; }
+.consent-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.consent-btn { min-height: 2.75rem; padding: .55rem 1.1rem; border: 1px solid rgba(243, 239, 229, .35); color: var(--paper); font-weight: 500; font-size: .9rem; transition: background-color .25s, color .25s, border-color .25s; }
+.consent-btn:hover { border-color: var(--paper); }
+.consent-accept { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.consent-accept:hover { background: var(--sand); border-color: var(--sand); }
+.consent :focus-visible { outline-color: var(--sand); }
+@media (max-width: 560px) {
+  .consent { left: .6rem; right: .6rem; bottom: .6rem; padding: 1rem; }
+  .consent-actions { width: 100%; }
+  .consent-btn { flex: 1 1 0; }
+}
 
 /* Engagement dialog */
 .engage { margin: 0 0 0 auto; width: min(44rem, 100%); max-width: 100%; height: 100%; height: 100dvh; max-height: 100dvh; border: 0; padding: 0 clamp(1.25rem, 4vw, 3.25rem) 2.5rem; background: var(--paper); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }

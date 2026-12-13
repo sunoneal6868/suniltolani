@@ -383,7 +383,7 @@ ${lines(refer.phrases.map((p, i) => html`<li style="--i:${i}"><svg class="refer-
 </main>
 ${footer(content)}
 ${engageDialog(content)}
-<script src="/script.js?v=20"></script>
+<script src="/script.js?v=21"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
 <script src="/smooth.js?v=4"></script>
 <script src="/help.js?v=3"></script>

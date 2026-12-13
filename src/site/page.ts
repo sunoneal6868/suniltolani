@@ -23,7 +23,7 @@ ${lines(main)}
 </main>
 ${footer(content)}
 ${engageDialog(content)}
-<script src="script.js?v=20"></script>
+<script src="script.js?v=21"></script>
 <script src="home.js?v=1" defer></script>
 </body>
 </html>`)}

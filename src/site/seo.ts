@@ -2,7 +2,7 @@ import { plain, safeHref } from './html'
 import { source } from './picture'
 import type { Book, Image, SiteContent } from './types'
 import { lang, local } from './lang'
-import { GALLERY_PATH, HELP_PATH, JOURNEY_PATH, SITE_URL, playlistUrl, showUrl } from './urls'
+import { GALLERY_PATH, HELP_PATH, JOURNEY_PATH, PRIVACY_PATH, SITE_URL, playlistUrl, showUrl } from './urls'
 
 export const absolute = (image: Image) => {
   const path = source(image)
@@ -90,6 +90,22 @@ export function structuredData(c: SiteContent): object {
   }
 }
 
+/**
+ * The day each page's own code last changed. A page's lastmod is this or the latest Studio publish, whichever is later,
+ * so search engines come back after either. Move the date when you change a page.
+ */
+export const PAGE_UPDATED: Record<string, string> = {
+  '/': '2026-12-13',
+  [HELP_PATH]: '2026-12-13',
+  [JOURNEY_PATH]: '2026-12-13',
+  [GALLERY_PATH]: '2026-12-13',
+  [PRIVACY_PATH]: '2026-12-13',
+}
+const lastmod = (path: string, modified: string) => {
+  const code = PAGE_UPDATED[path] ?? ''
+  return code > modified ? code : modified
+}
+
 /** Every page in both languages, each pointing to its other version. */
 export function sitemap(c: SiteContent): string {
   const images = [c.site.shareImage, c.home.portrait, c.profile.photo, ...c.books.map((b) => b.cover)]
@@ -99,14 +115,14 @@ export function sitemap(c: SiteContent): string {
     [
       '  <url>',
       `    <loc>${SITE_URL}${local(path, language)}</loc>`,
-      `    <lastmod>${c.modified}</lastmod>`,
+      `    <lastmod>${lastmod(path, c.modified)}</lastmod>`,
       `    <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}${local(path, 'en')}"/>`,
       `    <xhtml:link rel="alternate" hreflang="id" href="${SITE_URL}${local(path, 'id')}"/>`,
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${local(path, 'en')}"/>`,
       ...extra,
       '  </url>',
     ].join('\n')
-  const pages = ['/', HELP_PATH, JOURNEY_PATH, GALLERY_PATH].flatMap((path) => [entry(path, 'en', path === '/' ? pictures : []), entry(path, 'id')])
+  const pages = ['/', HELP_PATH, JOURNEY_PATH, GALLERY_PATH, PRIVACY_PATH].flatMap((path) => [entry(path, 'en', path === '/' ? pictures : []), entry(path, 'id')])
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${pages.join('\n')}
@@ -140,6 +156,8 @@ export function llms(c: SiteContent): string {
     `[My Journey](${SITE_URL}${JOURNEY_PATH}): 25+ years, from systems architecture and technology leadership to coaching. Builder, technology leader, a turning point in 2013, then coach, author and speaker, podcast host, founder of Satori Triveka. Certified Hypnotherapist (CHt), NLP Associate Coach, Certified Life Coach, Certified Business Coach.`,
     '',
     `[Gallery](${SITE_URL}${GALLERY_PATH}): event flyers and photos from the stages and panels along the way, from LocalStartupFest, Festival Entrepreneur Indonesia and the Payoneer Forum Jakarta to IDMC, TOSSIDEAS and the IDX and KEIND Go Public Seminar.`,
+    '',
+    `[Privacy Policy](${SITE_URL}${PRIVACY_PATH}): no tracking and no ads; contact forms open WhatsApp and store nothing; client pre-assessments are kept privately.`,
     '',
     `Indonesian versions: ${SITE_URL}/id, ${SITE_URL}/id${HELP_PATH}, ${SITE_URL}/id${JOURNEY_PATH} and ${SITE_URL}/id${GALLERY_PATH}.`,
     '',

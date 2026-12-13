@@ -93,7 +93,7 @@ describe('EN | ID', () => {
 
   it('lists every page in both languages in the sitemap', () => {
     const map = sitemap(seedContent)
-    for (const path of ['/', '/id', '/how-can-i-help', '/id/how-can-i-help', '/my-journey', '/id/my-journey', '/gallery', '/id/gallery'])
+    for (const path of ['/', '/id', '/how-can-i-help', '/id/how-can-i-help', '/my-journey', '/id/my-journey', '/gallery', '/id/gallery', '/privacy-policy', '/id/privacy-policy'])
       expect(map).toContain(`<loc>https://suniltolani.com${path}</loc>`)
   })
 })
