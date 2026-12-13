@@ -36,7 +36,7 @@
   .g-grid { --h: 11rem; }
 }
 @media (max-width: 700px) {
-        .g-grid { --h: 9rem; gap: .4rem; }
+  .g-grid { --h: 9rem; gap: .4rem; }
   .g-viewer-frame { padding: 3.75rem 1rem 5rem; }
   .g-viewer-frame img { max-height: calc(100dvh - 13rem); }
   .g-viewer-prev, .g-viewer-next { top: auto; bottom: 1rem; translate: none; }
@@ -47,6 +47,7 @@
   .g-shot-cap { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .g-shot img, .g-shot-cap,   .g-shot:hover img, .g-shot:focus-visible img { transform: none; }
+  .g-shot img, .g-shot-cap { transition: none; }
+  .g-shot:hover img, .g-shot:focus-visible img { transform: none; }
   .g-viewer[open] { animation: none; }
 }
