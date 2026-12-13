@@ -56,6 +56,22 @@ const SIZES: Record<string, [number, number, number, number]> = {
   'idmc-mindsetmerdeka-group': [1080, 1182, 560, 613],
   'idmc-mindsetmerdeka-screen': [853, 621, 560, 408],
   'udah-gini-aja-podcast': [1080, 800, 560, 415],
+  'biznis-id-webinar': [1080, 1082, 560, 561],
+  'duo-cafe-selfie': [1079, 858, 560, 445],
+  'duo-ecmall-backdrop': [1079, 955, 560, 496],
+  'duo-seated-event': [922, 914, 560, 555],
+  'duo-talk-chairs': [1079, 782, 560, 406],
+  'festival-kopi-media-indonesia': [1080, 1070, 560, 555],
+  'golden-moment-adi-sasono': [1049, 915, 560, 488],
+  'group-profit-backdrop': [1050, 790, 560, 421],
+  'opportunities-vs-possibilities-collage': [955, 1062, 560, 623],
+  'rans-entertainment-table': [1079, 540, 560, 280],
+  'selfie-group-event': [1080, 856, 560, 444],
+  'selfie-trio-event': [945, 869, 560, 515],
+  'speaking-at-flipchart': [1079, 826, 560, 429],
+  'trio-event-front-row': [1079, 853, 560, 443],
+  'trio-green-screen': [1079, 1078, 560, 559],
+  'with-gue-ogah-ribet-books': [1080, 950, 560, 493],
   'bigthinkers-guest-1': [1080, 1079, 560, 559],
   'bigthinkers-guest-2': [1080, 1079, 560, 559],
   'bigthinkers-guest-3': [1080, 1079, 560, 559],
@@ -115,6 +131,7 @@ const ALL: Shot[] = [
   { file: '2022-webinar-kolaborasi-komunitas', kind: 'flyer', title: 'Webinar Nasional: Pentingnya Kolaborasi melalui Komunitas untuk Indonesia Maju', detail: w('Panelist, Founder Mindset Merdeka', 'Panelis, Founder Mindset Merdeka') },
   { file: 'gue-ogah-ribet-with-raffi', kind: 'photo', title: 'Gue Ogah Ribet', detail: w('With Raffi Ahmad', 'Bersama Raffi Ahmad') },
   { file: 'warteg-boyz-sukses-bisnis', kind: 'flyer', title: 'Warteg Boyz Kumpul: Sukses Bisnis', detail: w('BroNeal, The Hacker, on Zoom and YouTube', 'BroNeal, The Hacker, di Zoom dan YouTube') },
+  { file: 'biznis-id-webinar', kind: 'flyer', title: 'biznis.id' },
   { file: '2020-millennials-mentoring', kind: 'flyer', title: 'Millennials Mentoring Program (MMP): Social Entrepreneur', detail: w('Mentor, Rumah Millennials and Kewirausahaan Sosial UGM', 'Mentor, Rumah Millennials dan Kewirausahaan Sosial UGM') },
   { file: '2019-talkshow-upnvj', kind: 'photo', title: 'Talkshow, Manfest UPNVJ' },
   { file: 'talkshow-sumpah-pemuda', kind: 'flyer', title: 'Talkshow Inspiratif Sumpah Pemuda, Spesial Ulang Tahun ke-5 Secangkir Kopi', detail: w('Speaker, Founder Calibreworks, at Yogyatorium Dagadu', 'Pembicara, Founder Calibreworks, di Yogyatorium Dagadu') },
@@ -140,6 +157,21 @@ const ALL: Shot[] = [
   { file: 'group-dinner', kind: 'photo', title: ALONG },
   { file: 'three-friends-mall', kind: 'photo', title: ALONG },
   { file: 'with-a-mentor', kind: 'photo', title: ALONG },
+  { file: 'golden-moment-adi-sasono', kind: 'photo', title: 'Golden Moment', detail: w('Mentoring with the late Adi Sasono', 'Mentoring dengan sang guru, alm. Adi Sasono') },
+  { file: 'festival-kopi-media-indonesia', kind: 'photo', title: 'Festival Kopi' },
+  { file: 'duo-cafe-selfie', kind: 'photo', title: ALONG },
+  { file: 'duo-ecmall-backdrop', kind: 'photo', title: ALONG },
+  { file: 'duo-seated-event', kind: 'photo', title: ALONG },
+  { file: 'selfie-trio-event', kind: 'photo', title: ALONG },
+  { file: 'trio-event-front-row', kind: 'photo', title: ALONG },
+  { file: 'trio-green-screen', kind: 'photo', title: ALONG },
+  { file: 'duo-talk-chairs', kind: 'photo', title: ALONG, detail: w('In conversation', 'Berbincang') },
+  { file: 'with-gue-ogah-ribet-books', kind: 'photo', title: 'Gue Ogah Ribet', detail: w('With my books', 'Bersama buku saya') },
+  { file: 'speaking-at-flipchart', kind: 'photo', title: ALONG, detail: w('At the flipchart', 'Di depan flipchart') },
+  { file: 'rans-entertainment-table', kind: 'photo', title: 'RANS Entertainment' },
+  { file: 'opportunities-vs-possibilities-collage', kind: 'photo', title: 'Opportunities vs Possibilities' },
+  { file: 'group-profit-backdrop', kind: 'photo', title: ALONG },
+  { file: 'selfie-group-event', kind: 'photo', title: ALONG },
 ]
 
 /**
@@ -157,6 +189,15 @@ const FRONT = [
   'three-friends-mall',
   'with-a-mentor',
   'night-out',
+  'golden-moment-adi-sasono',
+  'festival-kopi-media-indonesia',
+  'duo-cafe-selfie',
+  'duo-ecmall-backdrop',
+  'duo-seated-event',
+  'selfie-trio-event',
+  'trio-event-front-row',
+  'trio-green-screen',
+  'duo-talk-chairs',
   '2026-kopdar-books',
   '2026-kopdar-panel-2',
   '2026-kopdar-panel-1',
@@ -166,6 +207,8 @@ const FRONT = [
   'udah-gini-aja-podcast',
   'yellow-hoodie-mic',
   'on-stage',
+  'with-gue-ogah-ribet-books',
+  'speaking-at-flipchart',
 ]
 
 const byFile = (file: string): Shot => {
@@ -242,7 +285,7 @@ export function renderGallery(content: SiteContent): string {
   const g = galleryWords()
   return `<!DOCTYPE html>
 ${toString(html`<html lang="${lang()}" data-whatsapp="${content.site.whatsapp}" class="home-v2 gallery-page">
-${head(content, { title: g.title, description: g.description, path: GALLERY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/gallery.css?v=5'] })}
+${head(content, { title: g.title, description: g.description, path: GALLERY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/gallery.css?v=6'] })}
 <body>
 ${header(content, GALLERY_PATH)}
 <main id="main">

@@ -80,6 +80,6 @@ describe('gallery order', () => {
     const firstFlyer = SHOTS.findIndex((s) => s.kind === 'flyer')
     expect(firstFlyer).toBeGreaterThan(0)
     expect(SHOTS.slice(firstFlyer).every((s) => s.kind === 'flyer')).toBe(true)
-    expect(SHOTS.slice(0, 19).every((s) => s.kind === 'photo')).toBe(true)
+    expect(SHOTS.slice(0, 30).every((s) => s.kind === 'photo')).toBe(true)
   })
 })
