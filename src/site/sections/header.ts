@@ -2,21 +2,23 @@ import { html, type Raw } from '../html'
 import { tr } from '../id/studio'
 import { LANGS, lang, local, localized } from '../lang'
 import type { SiteContent } from '../types'
-import { HELP_PATH, JOURNEY_PATH } from '../urls'
+import { GALLERY_PATH, HELP_PATH, JOURNEY_PATH } from '../urls'
 import { shown } from './visibility'
 
 const WORDS = localized({
-  en: { help: 'How Can I Help', journey: 'My Journey', skip: 'Skip to content', menu: 'Menu', main: 'Main', language: 'Language' },
-  id: { help: 'Cara Saya Membantu', journey: 'Perjalanan Saya', skip: 'Langsung ke isi', menu: 'Menu', main: 'Utama', language: 'Bahasa' },
+  en: { help: 'How Can I Help', journey: 'My Journey', gallery: 'Gallery', skip: 'Skip to content', menu: 'Menu', main: 'Main', language: 'Language' },
+  id: { help: 'Cara Saya Membantu', journey: 'Perjalanan Saya', gallery: 'Galeri', skip: 'Langsung ke isi', menu: 'Menu', main: 'Utama', language: 'Bahasa' },
 })
 
 /** The menu link to the How Can I Help page, added after the Studio's links unless the Studio has it already. */
 export const HELP_LINK = { label: 'How Can I Help', href: HELP_PATH }
 /** The menu link to the My Journey page, added the same way, before How Can I Help. */
 export const JOURNEY_LINK = { label: 'My Journey', href: JOURNEY_PATH }
-const PAGES = [JOURNEY_LINK, HELP_LINK]
+/** The menu link to the Gallery page, added the same way, after My Journey. */
+export const GALLERY_LINK = { label: 'Gallery', href: GALLERY_PATH }
+const PAGES = [JOURNEY_LINK, GALLERY_LINK, HELP_LINK]
 const pageLabel = (href: string, label: string) =>
-  lang() === 'en' ? label : href === HELP_PATH ? WORDS.help : href === JOURNEY_PATH ? WORDS.journey : tr(label)
+  lang() === 'en' ? label : href === HELP_PATH ? WORDS.help : href === JOURNEY_PATH ? WORDS.journey : href === GALLERY_PATH ? WORDS.gallery : tr(label)
 
 /**
  * EN | ID: the same page in the other language. The script remembers the choice for the next visit.

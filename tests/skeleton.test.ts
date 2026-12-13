@@ -5,7 +5,7 @@ import { seedContent } from '../src/seed/content'
 import { renderHome } from '../src/site/page'
 
 /** Built by the app itself rather than kept as files. */
-const routes = ['llms.txt', 'sitemap.xml', 'how-can-i-help', 'my-journey', 'id', 'id/how-can-i-help', 'id/my-journey']
+const routes = ['llms.txt', 'sitemap.xml', 'how-can-i-help', 'my-journey', 'id', 'id/how-can-i-help', 'id/my-journey', 'gallery', 'id/gallery']
 
 describe('home page', () => {
   it('has every local file the page asks for', () => {

@@ -3,3 +3,4 @@ export const showUrl = (id: string) => `https://open.spotify.com/show/${encodeUR
 export const playlistUrl = (id: string) => `https://www.youtube.com/playlist?list=${encodeURIComponent(id)}`
 export const HELP_PATH = '/how-can-i-help'
 export const JOURNEY_PATH = '/my-journey'
+export const GALLERY_PATH = '/gallery'

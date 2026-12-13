@@ -49,4 +49,18 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://suniltolani.com/id/my-journey"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://suniltolani.com/my-journey"/>
   </url>
+  <url>
+    <loc>https://suniltolani.com/gallery</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suniltolani.com/gallery"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://suniltolani.com/id/gallery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suniltolani.com/gallery"/>
+  </url>
+  <url>
+    <loc>https://suniltolani.com/id/gallery</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://suniltolani.com/gallery"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://suniltolani.com/id/gallery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://suniltolani.com/gallery"/>
+  </url>
 </urlset>
