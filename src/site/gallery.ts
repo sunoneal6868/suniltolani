@@ -54,16 +54,33 @@ const SIZES: Record<string, [number, number, number, number]> = {
   'night-out': [1080, 1232, 560, 639],
   'on-stage': [1080, 607, 560, 315],
   'trisakti-creativepreneur': [1080, 1296, 560, 672],
-  'gue-ogah-ribet-raffi': [1080, 821, 560, 426],
   'idmc-mindsetmerdeka-group': [1080, 1182, 560, 613],
   'idmc-mindsetmerdeka-screen': [853, 621, 560, 408],
   'udah-gini-aja-podcast': [1080, 800, 560, 415],
+  'bigthinkers-guest-1': [1080, 1079, 560, 559],
+  'bigthinkers-guest-2': [1080, 1079, 560, 559],
+  'bigthinkers-guest-3': [1080, 1079, 560, 559],
+  'bigthinkers-guest-4': [1080, 1079, 560, 559],
+  'group-dinner': [1080, 1079, 560, 559],
+  'group-night-1': [1080, 760, 560, 394],
+  'group-stage-screen': [1080, 809, 560, 419],
+  'gue-ogah-ribet-with-raffi': [1080, 1919, 560, 995],
+  'kopi-united-table': [1080, 844, 560, 438],
+  'scale-up-aksoro': [1080, 1079, 560, 559],
+  'selfie-crowd': [1080, 809, 560, 419],
+  'talkshow-sumpah-pemuda': [1008, 1788, 560, 993],
+  'three-friends-mall': [1080, 1079, 560, 559],
+  'warteg-boyz-sukses-bisnis': [1080, 1078, 560, 559],
+  'with-a-mentor': [1080, 1079, 560, 559],
+  'yellow-hoodie-mic': [1080, 1079, 560, 559],
 }
 
 const w = (en: string, id: string): Words => ({ en, id })
 const KOPDAR = 'KopDar Udah, Gini Aja!'
 const IDMC = 'IDMC, Clipping Economy: Rise or Hype?'
 const SPEAKER = w('Speaker', 'Pembicara')
+const BT = 'BigThinkersID podcast'
+const ALONG = 'Along the way'
 const MM = 'IDMC x MindsetMerdeka: Udah, Gini Aja! Meet & Greet'
 
 /**
@@ -90,10 +107,18 @@ export const SHOTS: Shot[] = [
   { file: 'idmc-mindsetmerdeka-screen', kind: 'photo', title: MM, detail: w('Speaker, author of Udah, Gini Aja! and founder of MindsetMerdeka', 'Pembicara, penulis Udah, Gini Aja! dan founder MindsetMerdeka') },
   { file: 'idmc-mindsetmerdeka-group', kind: 'photo', title: MM, detail: w('Meet & Greet, Book Signing, Creative Business Gathering', 'Meet & Greet, Book Signing, Creative Business Gathering') },
   { file: 'udah-gini-aja-podcast', kind: 'photo', title: 'Udah, Gini Aja!', detail: w('At the mic', 'Di depan mic') },
+  { file: 'bigthinkers-guest-1', kind: 'photo', title: BT },
+  { file: 'bigthinkers-guest-2', kind: 'photo', title: BT, detail: w('With Udah, Gini Aja!', 'Bersama Udah, Gini Aja!') },
+  { file: 'bigthinkers-guest-3', kind: 'photo', title: BT, detail: w('With Udah, Gini Aja!', 'Bersama Udah, Gini Aja!') },
+  { file: 'bigthinkers-guest-4', kind: 'photo', title: BT, detail: w('With Udah, Gini Aja!', 'Bersama Udah, Gini Aja!') },
+  { file: 'scale-up-aksoro', kind: 'photo', title: 'Scale Up 2.0' },
+  { file: 'yellow-hoodie-mic', kind: 'photo', title: ALONG, detail: w('At the mic', 'Di depan mic') },
   { file: '2022-webinar-kolaborasi-komunitas', kind: 'flyer', title: 'Webinar Nasional: Pentingnya Kolaborasi melalui Komunitas untuk Indonesia Maju', detail: w('Panelist, Founder Mindset Merdeka', 'Panelis, Founder Mindset Merdeka') },
-  { file: 'gue-ogah-ribet-raffi', kind: 'photo', title: 'Gue Ogah Ribet', detail: w('With Raffi Ahmad', 'Bersama Raffi Ahmad') },
+  { file: 'gue-ogah-ribet-with-raffi', kind: 'photo', title: 'Gue Ogah Ribet', detail: w('With Raffi Ahmad', 'Bersama Raffi Ahmad') },
+  { file: 'warteg-boyz-sukses-bisnis', kind: 'flyer', title: 'Warteg Boyz Kumpul: Sukses Bisnis', detail: w('BroNeal, The Hacker, on Zoom and YouTube', 'BroNeal, The Hacker, di Zoom dan YouTube') },
   { file: '2020-millennials-mentoring', kind: 'flyer', title: 'Millennials Mentoring Program (MMP): Social Entrepreneur', detail: w('Mentor, Rumah Millennials and Kewirausahaan Sosial UGM', 'Mentor, Rumah Millennials dan Kewirausahaan Sosial UGM') },
   { file: '2019-talkshow-upnvj', kind: 'photo', title: 'Talkshow, Manfest UPNVJ' },
+  { file: 'talkshow-sumpah-pemuda', kind: 'flyer', title: 'Talkshow Inspiratif Sumpah Pemuda, Spesial Ulang Tahun ke-5 Secangkir Kopi', detail: w('Speaker, Founder Calibreworks, at Yogyatorium Dagadu', 'Pembicara, Founder Calibreworks, di Yogyatorium Dagadu') },
   { file: '2018-up-your-game-conference', kind: 'flyer', title: 'Up Your Game Conference, South East Asia Tour', detail: w('Speaker in Jakarta, MindfulPreneur and Chief Happiness Coach', 'Pembicara di Jakarta, MindfulPreneur dan Chief Happiness Coach') },
   { file: '2018-payoneer-forum-jakarta', kind: 'flyer', title: 'The Payoneer Forum Jakarta: Digital Revolution Summit', detail: w('Moderator, CEO and Co-Founder iDAFF', 'Moderator, CEO dan Co-Founder iDAFF') },
   { file: '2017-festival-entrepreneur-indonesia', kind: 'flyer', title: 'Festival Entrepreneur Indonesia #2, Kuta, Bali', detail: w('Speaker, Opportunities vs Possibilities', 'Pembicara, Opportunities vs Possibilities') },
@@ -105,11 +130,18 @@ export const SHOTS: Shot[] = [
   { file: '2015-8-cara-mudah-sikapi-pajak', kind: 'flyer', title: 'Seminar & Talkshow: 8 Cara Mudah Sikapi Pajak', detail: w('Moderator, Founder UKMPintar.com', 'Moderator, Founder UKMPintar.com') },
   { file: 'trisakti-creativepreneur', kind: 'flyer', title: 'Universitas Trisakti: The Spirit of Creativepreneur', detail: w('Speaker, CEO and Founder Calibreworks.com', 'Pembicara, CEO dan Founder Calibreworks.com') },
   { file: 'kopi-united', kind: 'photo', title: 'Kopi United, Koperasi Komunitas Kopi Indonesia', detail: w('Blok M Square', 'Blok M Square') },
+  { file: 'kopi-united-table', kind: 'photo', title: 'Kopi United' },
   { file: '2013-paradisus-bali', kind: 'photo', title: 'Paradisus by Meliá, Bali' },
   { file: 'on-stage', kind: 'photo', title: 'On stage' },
   { file: 'group-photo-1', kind: 'photo', title: 'Along the way' },
   { file: 'group-photo-2', kind: 'photo', title: 'Along the way' },
   { file: 'night-out', kind: 'photo', title: 'Along the way' },
+  { file: 'group-night-1', kind: 'photo', title: ALONG },
+  { file: 'selfie-crowd', kind: 'photo', title: ALONG },
+  { file: 'group-stage-screen', kind: 'photo', title: ALONG },
+  { file: 'group-dinner', kind: 'photo', title: ALONG },
+  { file: 'three-friends-mall', kind: 'photo', title: ALONG },
+  { file: 'with-a-mentor', kind: 'photo', title: ALONG },
 ]
 
 const WORDS = {
@@ -173,7 +205,7 @@ export function renderGallery(content: SiteContent): string {
   const g = galleryWords()
   return `<!DOCTYPE html>
 ${toString(html`<html lang="${lang()}" data-whatsapp="${content.site.whatsapp}" class="home-v2 gallery-page">
-${head(content, { title: g.title, description: g.description, path: GALLERY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/gallery.css?v=4'] })}
+${head(content, { title: g.title, description: g.description, path: GALLERY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/gallery.css?v=5'] })}
 <body>
 ${header(content, GALLERY_PATH)}
 <main id="main">

@@ -30,7 +30,7 @@ describe('Gallery page', () => {
     expect(new Set(shots.map((s) => s.file)).size).toBe(shots.length)
     expect(page.match(/class="g-grid"/g)).toHaveLength(1)
     const grid = page.slice(page.indexOf('class="g-body"'), page.indexOf('id="work"'))
-    const shown = grid.replace(/(href|src)="[^"]*"/g, '')
+    const shown = grid.replace(/(href|src)="[^"]*"/g, '').replace(/(data-w|data-h|width|height)="\d+"/g, '').replace(/style="[^"]*"/g, '')
     expect(shown.match(/\b(19|20)\d\d\b/g)).toBeNull()
     expect(page).not.toContain('year-')
   })
