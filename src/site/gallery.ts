@@ -285,7 +285,7 @@ export function renderGallery(content: SiteContent): string {
   const g = galleryWords()
   return `<!DOCTYPE html>
 ${toString(html`<html lang="${lang()}" data-whatsapp="${content.site.whatsapp}" class="home-v2 gallery-page">
-${head(content, { title: g.title, description: g.description, path: GALLERY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/gallery.css?v=6'] })}
+${head(content, { title: g.title, description: g.description, path: GALLERY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/gallery.css?v=7'] })}
 <body>
 ${header(content, GALLERY_PATH)}
 <main id="main">
@@ -329,7 +329,7 @@ ${engageDialog(content)}
 <button type="button" class="g-viewer-close" aria-label="${g.close}">${raw('&times;')}</button>
 </dialog>
 <script src="/script.js?v=21"></script>
-<script src="/gallery.js?v=1"></script>
+<script src="/gallery.js?v=2"></script>
 </body>
 </html>`)}
 `

@@ -2,6 +2,10 @@
    without this script the photos are plain links to the large files. */
 (() => {
   const viewer = document.getElementById("viewer");
+  // Sunil asked that the photos not be saved with a right click or a long press. This only stops casual saving:
+  // the menu and dragging are blocked on the photos, nothing else on the page changes.
+  const guarded = (t) => t instanceof Element && t.closest("[data-shot], .g-viewer-frame img");
+  ["contextmenu", "dragstart"].forEach((type) => document.addEventListener(type, (e) => { if (guarded(e.target)) e.preventDefault(); }));
   const shots = [...document.querySelectorAll("[data-shot]")];
   if (!viewer || typeof viewer.showModal !== "function" || !shots.length) return;
   const img = viewer.querySelector("img");
