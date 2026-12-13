@@ -51,3 +51,6 @@
   .g-shot:hover img, .g-shot:focus-visible img { transform: none; }
   .g-viewer[open] { animation: none; }
 }
+
+/* No right-click or long-press saving of the photos (Sunil's ask); the links and the viewer still work. */
+.g-shot, .g-shot img, .g-viewer-frame img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }

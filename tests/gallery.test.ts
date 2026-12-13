@@ -72,6 +72,14 @@ describe('Gallery page', () => {
     const css = readFileSync('public/gallery.css', 'utf8')
     expect(css.slice(css.indexOf('prefers-reduced-motion'))).toContain('.g-viewer[open]')
   })
+
+  it('blocks right-click, drag and long-press saving on the photos only', () => {
+    const script = readFileSync('public/gallery.js', 'utf8')
+    for (const type of ['contextmenu', 'dragstart']) expect(script).toContain(type)
+    expect(script).toContain('[data-shot], .g-viewer-frame img')
+    const css = readFileSync('public/gallery.css', 'utf8')
+    expect(css).toMatch(/\.g-shot, \.g-shot img, \.g-viewer-frame img \{[^}]*-webkit-touch-callout: none/)
+  })
 })
 
 describe('gallery order', () => {
