@@ -2,7 +2,7 @@ import { plain, safeHref } from './html'
 import { source } from './picture'
 import type { Book, Image, SiteContent } from './types'
 import { lang, local } from './lang'
-import { HELP_PATH, JOURNEY_PATH, SITE_URL, playlistUrl, showUrl } from './urls'
+import { GALLERY_PATH, HELP_PATH, JOURNEY_PATH, SITE_URL, playlistUrl, showUrl } from './urls'
 
 export const absolute = (image: Image) => {
   const path = source(image)
@@ -106,7 +106,7 @@ export function sitemap(c: SiteContent): string {
       ...extra,
       '  </url>',
     ].join('\n')
-  const pages = ['/', HELP_PATH, JOURNEY_PATH].flatMap((path) => [entry(path, 'en', path === '/' ? pictures : []), entry(path, 'id')])
+  const pages = ['/', HELP_PATH, JOURNEY_PATH, GALLERY_PATH].flatMap((path) => [entry(path, 'en', path === '/' ? pictures : []), entry(path, 'id')])
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${pages.join('\n')}
@@ -139,7 +139,9 @@ export function llms(c: SiteContent): string {
     '',
     `[My Journey](${SITE_URL}${JOURNEY_PATH}): 25+ years, from systems architecture and technology leadership to coaching. Builder, technology leader, a turning point in 2013, then coach, author and speaker, podcast host, founder of Satori Triveka. Certified Hypnotherapist (CHt), NLP Associate Coach, Certified Life Coach, Certified Business Coach.`,
     '',
-    `Indonesian versions: ${SITE_URL}/id, ${SITE_URL}/id${HELP_PATH} and ${SITE_URL}/id${JOURNEY_PATH}.`,
+    `[Gallery](${SITE_URL}${GALLERY_PATH}): event flyers and photos from 2013 to today, year by year, from LocalStartupFest, Festival Entrepreneur Indonesia and the Payoneer Forum Jakarta to IDMC, TOSSIDEAS and the IDX and KEIND Go Public Seminar.`,
+    '',
+    `Indonesian versions: ${SITE_URL}/id, ${SITE_URL}/id${HELP_PATH}, ${SITE_URL}/id${JOURNEY_PATH} and ${SITE_URL}/id${GALLERY_PATH}.`,
     '',
     ...block('Profile', [
       `- ${oneLine(c.profile.lede)}`,

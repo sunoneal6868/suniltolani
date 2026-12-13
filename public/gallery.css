@@ -1,0 +1,61 @@
+/* Gallery: the home page's language (home.css). A short hero with the years to jump to, then one row of
+   photos per year, set edge to edge at one height (each photo keeps its own shape, nothing is cut), with
+   the year beside it. A viewer opens each photo whole, with its caption. Motion stops for prefers-reduced-motion. */
+
+.g-hero { padding: clamp(8rem, 14vw, 11rem) 0 clamp(2.5rem, 5vw, 4rem); }
+.g-hero h1 { max-width: 14ch; font-size: clamp(2.9rem, 6vw, 6rem); line-height: .98; }
+.g-intro { max-width: 36rem; margin-top: 1.25rem; font-size: clamp(1.08rem, 1.4vw, 1.25rem); line-height: 1.6; color: var(--mute); }
+.g-jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+.g-jump a { padding: .45rem .95rem; border: 1px solid var(--line-dark); border-radius: 999px; background: var(--paper); color: var(--mute); font-size: .9rem; text-decoration: none; transition: border-color .25s, color .25s, background-color .25s; }
+.g-jump a:hover, .g-jump a:focus-visible { border-color: var(--wine); color: var(--wine); }
+
+.g-body { padding: clamp(1rem, 2vw, 2rem) 0 var(--gap); background: var(--paper); }
+.g-year { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.5rem; padding: clamp(1.5rem, 3vw, 2.25rem) 0; border-top: 1px solid var(--line-dark); scroll-margin-top: 5.5rem; }
+.g-year-label { position: sticky; top: 6.5rem; align-self: start; font: 300 clamp(2.2rem, 3.6vw, 3.2rem)/1 var(--display); letter-spacing: -.02em; color: var(--wine); }
+.g-grid { --h: 12.5rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.g-grid::after { content: ""; flex: 999999 1 0; }
+.g-grid > li { flex: calc(var(--r) * 1000) 1 calc(var(--r) * var(--h)); min-width: 0; }
+.g-shot { position: relative; display: block; aspect-ratio: var(--r); overflow: hidden; background: var(--card); box-shadow: 0 0 0 1px var(--line-dark); }
+.g-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.g-shot:hover img, .g-shot:focus-visible img { transform: scale(1.04); }
+.g-shot:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+.g-shot-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem .75rem .6rem; overflow: hidden; background: linear-gradient(transparent, rgba(16, 15, 14, .85)); color: var(--paper); font-size: .68rem; font-weight: 600; letter-spacing: .08em; line-height: 1.3; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; opacity: 0; translate: 0 .4rem; transition: opacity .3s, translate .4s var(--ease); }
+.g-shot:hover .g-shot-cap, .g-shot:focus-visible .g-shot-cap { opacity: 1; translate: 0 0; }
+
+.g-viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(16, 15, 14, .96); color: var(--paper); overscroll-behavior: contain; }
+.g-viewer[open] { display: grid; place-items: center; animation: g-fade .35s var(--ease); }
+.g-viewer::backdrop { background: rgba(16, 15, 14, .6); }
+.g-viewer-frame { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin: 0; padding: 4rem 5rem 1.5rem; }
+.g-viewer-frame img { width: auto; height: auto; max-width: min(100%, 72rem); max-height: calc(100dvh - 11rem); object-fit: contain; box-shadow: 0 2rem 4rem rgba(0, 0, 0, .45); }
+.g-viewer-frame figcaption { max-width: 40rem; text-align: center; }
+.g-viewer-frame b { display: block; font: 400 clamp(1.15rem, 2vw, 1.45rem)/1.25 var(--display); }
+.g-viewer-frame span { display: block; margin-top: .3rem; font-size: .92rem; color: rgba(243, 239, 229, .75); }
+.g-viewer-frame small { display: block; margin-top: .55rem; font-size: .68rem; font-weight: 600; letter-spacing: .2em; color: var(--sand); }
+.g-viewer-btn, .g-viewer-close { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid rgba(189, 167, 132, .55); border-radius: 50%; background: rgba(16, 15, 14, .5); color: var(--paper); font-size: 1.9rem; line-height: 1; cursor: pointer; transition: background-color .25s, border-color .25s; }
+.g-viewer-btn:hover, .g-viewer-close:hover { background: var(--wine); border-color: var(--wine); }
+.g-viewer-prev { left: 1.25rem; top: 50%; translate: 0 -50%; }
+.g-viewer-next { right: 1.25rem; top: 50%; translate: 0 -50%; }
+.g-viewer-close { top: 1rem; right: 1.25rem; font-size: 1.6rem; }
+@keyframes g-fade { from { opacity: 0; } }
+
+@media (max-width: 1040px) {
+  .g-grid { --h: 10rem; }
+}
+@media (max-width: 700px) {
+  .g-year { grid-template-columns: 1fr; gap: .9rem; }
+  .g-year-label { position: static; font-size: 2rem; }
+  .g-grid { --h: 7.5rem; gap: .4rem; }
+  .g-viewer-frame { padding: 3.75rem 1rem 5rem; }
+  .g-viewer-frame img { max-height: calc(100dvh - 13rem); }
+  .g-viewer-prev, .g-viewer-next { top: auto; bottom: 1rem; translate: none; }
+  .g-viewer-prev { left: calc(50% - 3.75rem); }
+  .g-viewer-next { right: calc(50% - 3.75rem); }
+}
+@media (hover: none) {
+  .g-shot-cap { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-shot img, .g-shot-cap, .g-jump a { transition: none; }
+  .g-shot:hover img, .g-shot:focus-visible img { transform: none; }
+  .g-viewer[open] { animation: none; }
+}

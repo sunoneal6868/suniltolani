@@ -7,13 +7,11 @@ import { header } from './sections/header'
 import { footer } from './sections/voice'
 import type { Image, SiteContent } from './types'
 import { JOURNEY_ID } from './id/journey'
-import { gallery } from './gallery'
 import { lang, local, localized } from './lang'
 import { HELP_PATH, JOURNEY_PATH, SITE_URL } from './urls'
 
 /**
- * The My Journey page: twenty-five years in one road, without dates but the one turning point,
- * then a gallery of events and photos by year (gallery.ts).
+ * The My Journey page: twenty-five years in one road, without dates but the one turning point.
  * Its words live here, in code, as reviewed by Sunil on 11 December 2026. *words* are italic.
  */
 type Step = { title: string; text: string; photo?: Image; caption?: string }
@@ -142,7 +140,7 @@ export function renderJourney(content: SiteContent): string {
   const before = j.before.length
   return `<!DOCTYPE html>
 ${toString(html`<html lang="${lang()}" data-whatsapp="${content.site.whatsapp}" class="home-v2 journey-page">
-${head(content, { title: j.title, description: j.description, path: JOURNEY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/journey.css?v=2'] })}
+${head(content, { title: j.title, description: j.description, path: JOURNEY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/journey.css?v=1'] })}
 <body>
 ${header(content, JOURNEY_PATH)}
 <main id="main">
@@ -187,12 +185,10 @@ ${lines(j.after.map((s, i) => step(s, before + i + 1)))}
 </div>
 </section>
 
-${gallery(2)}
-
 <section class="j-bring v2-grid-bg" id="bring" aria-labelledby="bring-h">
 <div class="shell">
 <header class="v2-head">
-${index(3, j.bring.label)}
+${index(2, j.bring.label)}
 <h2 id="bring-h">${emphasis(j.bring.heading)}</h2>
 </header>
 <ul class="j-bring-grid">
@@ -207,7 +203,7 @@ ${lines(j.bring.items.map((b, i) => html`<li class="j-card" data-reveal style="-
 
 <section class="j-certs" id="certifications" aria-labelledby="certs-h">
 <div class="shell">
-${index(4, j.certs.label)}
+${index(3, j.certs.label)}
 <h2 id="certs-h">${emphasis(j.certs.heading)}</h2>
 <ul class="j-cert-grid">
 ${lines(j.certs.items.map((c, i) => html`<li class="j-cert" data-reveal style="--i:${i}"><span class="j-seal" aria-hidden="true">✦</span>${c}</li>`))}
@@ -230,7 +226,6 @@ ${lines(j.certs.items.map((c, i) => html`<li class="j-cert" data-reveal style="-
 ${footer(content)}
 ${engageDialog(content)}
 <script src="/script.js?v=20"></script>
-<script src="/journey.js?v=1"></script>
 </body>
 </html>`)}
 `

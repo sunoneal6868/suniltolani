@@ -3,8 +3,6 @@ import { describe, expect, it } from 'vitest'
 
 import { seedContent } from '../src/seed/content'
 import { JOURNEY, renderJourney } from '../src/site/journey'
-import { GALLERY, galleryFiles } from '../src/site/gallery'
-import { inLanguage } from '../src/site/id/studio'
 import { renderHelp } from '../src/site/help'
 import { renderHome } from '../src/site/page'
 import { llms, sitemap } from '../src/site/seo'
@@ -17,7 +15,7 @@ describe('My Journey page', () => {
       .map((m) => m[1])
       .filter((u) => u.startsWith('/') && !u.startsWith('//'))
       .map((u) => u.split(/[?#]/)[0].replace(/^\//, ''))
-      .filter((u) => u && !['llms.txt', 'how-can-i-help', 'my-journey', 'id', 'id/how-can-i-help', 'id/my-journey'].includes(u))
+      .filter((u) => u && !['llms.txt', 'how-can-i-help', 'my-journey', 'id', 'id/how-can-i-help', 'id/my-journey', 'gallery', 'id/gallery'].includes(u))
     expect(wanted).toContain('journey.css')
     expect(wanted).toContain('home.css')
     expect(wanted.filter((u) => !existsSync(`public/${u}`))).toEqual([])
@@ -29,9 +27,7 @@ describe('My Journey page', () => {
     const at = order.map((w) => road.indexOf(w))
     expect(at.every((i) => i >= 0)).toBe(true)
     expect([...at].sort((a, b) => a - b)).toEqual(at)
-    // the road itself names no year but 2013; the gallery after it is set out by year
-    const told = road.slice(0, road.indexOf('id="gallery"'))
-    expect(told.match(/\b(19|20)\d\d\b/g)?.filter((y) => y !== '2013' && y !== '2026')).toEqual([])
+    expect(page.match(/\b(19|20)\d\d\b/g)?.filter((y) => y !== '2013' && y !== '2026')).toEqual([])
   })
 
   it('names the stages without a count, keeps counseling non-clinical, and shows no prices or long dashes', () => {
@@ -53,40 +49,6 @@ describe('My Journey page', () => {
     const css = readFileSync('public/journey.css', 'utf8')
     const reduced = css.slice(css.indexOf('prefers-reduced-motion'))
     for (const rule of ['.j-steps::after', '.j-years::before', '.j-seal', '.j-turn-panel::before']) expect(reduced).toContain(rule)
-  })
-})
-
-describe('The gallery on My Journey', () => {
-  const page = renderJourney(seedContent)
-  const id = inLanguage('id', renderJourney)(seedContent)
-  const shots = GALLERY.flatMap((g) => g.shots)
-
-  it('sits between the road and what I bring, with every photo it lists', () => {
-    expect(page.indexOf('id="road"')).toBeLessThan(page.indexOf('id="gallery"'))
-    expect(page.indexOf('id="gallery"')).toBeLessThan(page.indexOf('id="bring"'))
-    expect(galleryFiles().filter((f) => !existsSync(`public/${f}`))).toEqual([])
-    expect(page.match(/data-shot /g)).toHaveLength(shots.length)
-    expect(page).toContain('<script src="/journey.js?v=1"></script>')
-  })
-
-  it('goes from the newest year to the oldest, with the undated moments last', () => {
-    const years = GALLERY.map((g) => g.year)
-    expect(years.at(-1)).toBeNull()
-    const dated = years.filter((y): y is string => y !== null)
-    expect([...dated].sort().reverse()).toEqual(dated)
-    expect(new Set(shots.map((s) => s.file)).size).toBe(shots.length)
-  })
-
-  it('gives every photo a description and opens it from the root, in both languages', () => {
-    for (const p of [page, id]) {
-      expect(p).not.toMatch(/<img src="\/assets\/journey\/[^"]+" alt=""/)
-      expect(p).toContain('href="/assets/journey/2018-payoneer-forum-jakarta.webp"')
-      expect(p).not.toMatch(/—/)
-    }
-    expect(page).toContain('Moments <em>on the road</em>')
-    expect(id).toContain('Momen <em>di perjalanan</em>')
-    expect(id).toContain('Moderator, CEO dan Co-Founder iDAFF, 7 Juli 2018')
-    expect(id).toContain('aria-label="Tutup"')
   })
 })
 

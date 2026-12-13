@@ -1,4 +1,4 @@
-/* My Journey gallery: each photo opens whole in a viewer, with its caption. Arrows, swipe and Esc work;
+/* Gallery page: each photo opens whole in a viewer, with its caption. Arrows, swipe and Esc work;
    without this script the photos are plain links to the large files. */
 (() => {
   const viewer = document.getElementById("viewer");
@@ -36,15 +36,15 @@
     e.preventDefault();
     open(i);
   }));
-  viewer.querySelector(".j-viewer-prev").addEventListener("click", () => show(at - 1));
-  viewer.querySelector(".j-viewer-next").addEventListener("click", () => show(at + 1));
-  viewer.querySelector(".j-viewer-close").addEventListener("click", () => viewer.close());
+  viewer.querySelector(".g-viewer-prev").addEventListener("click", () => show(at - 1));
+  viewer.querySelector(".g-viewer-next").addEventListener("click", () => show(at + 1));
+  viewer.querySelector(".g-viewer-close").addEventListener("click", () => viewer.close());
   viewer.addEventListener("close", () => {
     document.documentElement.style.overflow = "";
     (shots[at] || opener)?.focus({ preventScroll: true });
   });
   // a click on the dark space around the photo closes the viewer
-  viewer.addEventListener("click", (e) => { if (e.target === viewer || e.target.classList.contains("j-viewer-frame")) viewer.close(); });
+  viewer.addEventListener("click", (e) => { if (e.target === viewer || e.target.classList.contains("g-viewer-frame")) viewer.close(); });
   viewer.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); }
     if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1); }

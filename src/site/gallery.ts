@@ -1,9 +1,15 @@
-import { emphasis, html, lines, raw, type Raw } from './html'
-import { index } from './home'
-import { lang } from './lang'
+import { emphasis, html, lines, raw, toString, type Raw } from './html'
+import { lang, local } from './lang'
+import { HOME_STYLES } from './page'
+import { engageDialog } from './sections/engage'
+import { head } from './sections/head'
+import { header } from './sections/header'
+import { footer } from './sections/voice'
+import type { SiteContent } from './types'
+import { GALLERY_PATH, JOURNEY_PATH, SITE_URL } from './urls'
 
 /**
- * The gallery on My Journey: event flyers and photos Sunil sent on 13 December 2026, cropped from his
+ * The Gallery page (/gallery and /id/gallery): event flyers and photos Sunil sent on 13 December 2026, cropped from his
  * Facebook and Instagram screenshots. Each caption says only what the flyer or the post itself shows.
  * Other people's phone numbers and emails on the flyers are covered. Years come from the flyers, or,
  * for Instagram stories without a year, from Instagram itself, which leaves the year out in the current year.
@@ -141,22 +147,30 @@ export const GALLERY: Group[] = [
 
 const WORDS = {
   en: {
-    label: 'Gallery',
+    title: 'Gallery | Sunil Tolani, The Clarity Architect',
+    description: 'Stages, panels and events with Sunil Tolani, from 2013 to today: event flyers and photos, year by year.',
+    eyebrow: 'Gallery',
     heading: 'Moments *on the road*',
     intro: 'Stages, panels and the people along the way, from the newest to the first. Tap a photo to see it whole.',
+    jump: 'Jump to a year',
     undated: 'Along the way',
     titles: { 'On stage': 'On stage', 'Along the way': 'Along the way' } as Record<string, string>,
     flyer: 'Event flyer', photo: 'Photo',
-    open: 'Open', prev: 'Previous photo', next: 'Next photo', close: 'Close', of: 'of',
+    prev: 'Previous photo', next: 'Next photo', close: 'Close', of: 'of', viewer: 'Photo viewer',
+    close_: { heading: 'Have a *stage* in mind?', body: 'Tell me about the event, the audience and the date.', primary: 'Invite me to speak', secondary: 'Read my journey' },
   },
   id: {
-    label: 'Galeri',
+    title: 'Galeri | Sunil Tolani, The Clarity Architect',
+    description: 'Panggung, panel, dan acara bersama Sunil Tolani, dari 2013 sampai hari ini: flyer acara dan foto, tahun demi tahun.',
+    eyebrow: 'Galeri',
     heading: 'Momen *di perjalanan*',
     intro: 'Panggung, panel, dan orang-orang di sepanjang jalan, dari yang terbaru sampai yang pertama. Ketuk foto untuk melihatnya utuh.',
+    jump: 'Lompat ke tahun',
     undated: 'Di sepanjang jalan',
     titles: { 'On stage': 'Di panggung', 'Along the way': 'Di sepanjang jalan' } as Record<string, string>,
     flyer: 'Flyer acara', photo: 'Foto',
-    open: 'Buka', prev: 'Foto sebelumnya', next: 'Foto berikutnya', close: 'Tutup', of: 'dari',
+    prev: 'Foto sebelumnya', next: 'Foto berikutnya', close: 'Tutup', of: 'dari', viewer: 'Penampil foto',
+    close_: { heading: 'Punya *panggung* yang ingin diisi?', body: 'Ceritakan acaranya, audiensnya, dan tanggalnya.', primary: 'Undang saya bicara', secondary: 'Baca perjalanan saya' },
   },
 }
 export const galleryWords = () => WORDS[lang()]
@@ -164,43 +178,92 @@ export const galleryWords = () => WORDS[lang()]
 const title = (s: Shot) => galleryWords().titles[s.title] ?? s.title
 const detail = (s: Shot) => (s.detail ? s.detail[lang()] : '')
 const alt = (s: Shot) => `${s.kind === 'flyer' ? galleryWords().flyer : galleryWords().photo}: ${[title(s), detail(s)].filter(Boolean).join(', ')}`
+const anchor = (g: Group) => (g.year ? `year-${g.year}` : 'along-the-way')
 
-const tile = (s: Shot): Raw => {
+const tile = (s: Shot, first: boolean): Raw => {
   const [fw, fh, sw, sh] = SIZES[s.file]
-  const ratio = (fw / fh).toFixed(3)
-  return html`<li style="--r:${ratio}"><a class="j-shot j-shot-${s.kind}" href="/assets/journey/${s.file}.webp" data-shot data-w="${fw}" data-h="${fh}" data-title="${title(s)}" data-detail="${detail(s)}">
-<img src="/assets/journey/${s.file}-sm.webp" alt="${alt(s)}" width="${sw}" height="${sh}" loading="lazy" decoding="async" />
-<span class="j-shot-cap" aria-hidden="true">${title(s)}</span>
+  return html`<li style="--r:${(fw / fh).toFixed(3)}"><a class="g-shot" href="/assets/journey/${s.file}.webp" data-shot data-w="${fw}" data-h="${fh}" data-title="${title(s)}" data-detail="${detail(s)}">
+<img src="/assets/journey/${s.file}-sm.webp" alt="${alt(s)}" width="${sw}" height="${sh}"${first ? raw(' fetchpriority="high"') : raw(' loading="lazy"')} decoding="async" />
+<span class="g-shot-cap" aria-hidden="true">${title(s)}</span>
 </a></li>`
 }
 
-/** The gallery section: one row of photos per year, set edge to edge, and a viewer that opens each photo whole. */
-export function gallery(n: number): Raw {
+function data(c: SiteContent): object {
   const g = galleryWords()
-  return html`<section class="j-gallery" id="gallery" aria-labelledby="gallery-h">
+  const url = `${SITE_URL}${local(GALLERY_PATH)}`
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage', '@id': `${url}#webpage`, url, name: g.title, description: g.description, inLanguage: lang(),
+        isPartOf: { '@id': `${SITE_URL}/#website` }, about: { '@id': `${SITE_URL}/#person` }, dateModified: c.modified,
+        breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: c.home.name, item: `${SITE_URL}${local('/')}` },
+          { '@type': 'ListItem', position: 2, name: g.eyebrow, item: url },
+        ] },
+      },
+    ],
+  }
+}
+
+/** The Gallery page: the years to jump to, one row of photos per year set edge to edge, and a viewer that opens each photo whole. */
+export function renderGallery(content: SiteContent): string {
+  const g = galleryWords()
+  let first = true
+  return `<!DOCTYPE html>
+${toString(html`<html lang="${lang()}" data-whatsapp="${content.site.whatsapp}" class="home-v2 gallery-page">
+${head(content, { title: g.title, description: g.description, path: GALLERY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/gallery.css?v=1'] })}
+<body>
+${header(content, GALLERY_PATH)}
+<main id="main">
+<section class="g-hero v2-grid-bg" id="top">
 <div class="shell">
-<header class="v2-head">
-${index(n, g.label)}
-<h2 id="gallery-h">${emphasis(g.heading)}</h2>
-<p class="j-gallery-intro">${g.intro}</p>
-</header>
-${lines(GALLERY.map((group) => html`<div class="j-year" data-reveal>
-<h3 class="j-year-label">${group.year ?? g.undated}</h3>
-<ul class="j-grid">
-${lines(group.shots.map(tile))}
+<p class="v2-eyebrow">${g.eyebrow}</p>
+<h1>${emphasis(g.heading)}</h1>
+<p class="g-intro">${g.intro}</p>
+<nav class="g-jump" aria-label="${g.jump}">${lines(GALLERY.map((group) => html`<a href="#${anchor(group)}">${group.year ?? g.undated}</a>`))}</nav>
+</div>
+</section>
+
+<section class="g-body" aria-labelledby="top">
+<div class="shell">
+${lines(GALLERY.map((group) => html`<div class="g-year" id="${anchor(group)}">
+<h2 class="g-year-label">${group.year ?? g.undated}</h2>
+<ul class="g-grid">
+${lines(group.shots.map((s) => { const t = tile(s, first); first = false; return t }))}
 </ul>
 </div>`))}
 </div>
-<dialog class="j-viewer" id="viewer" aria-label="${g.label}" data-prev="${g.prev}" data-next="${g.next}" data-of="${g.of}">
-<figure class="j-viewer-frame">
+</section>
+
+<section class="v2-close" id="work" aria-labelledby="close-h">
+<div class="shell">
+<div class="v2-close-panel" data-reveal>
+<div class="v2-orbits v2-orbits-close" aria-hidden="true"><i></i><i></i><i></i></div>
+<h2 id="close-h">${emphasis(g.close_.heading)}</h2>
+<p>${g.close_.body}</p>
+<p><a class="btn btn-paper" href="#speak" data-open="speak">${g.close_.primary}</a></p>
+<p class="v2-close-links"><a href="${local(JOURNEY_PATH)}">${g.close_.secondary}</a></p>
+</div>
+</div>
+</section>
+</main>
+${footer(content)}
+${engageDialog(content)}
+<dialog class="g-viewer" id="viewer" aria-label="${g.viewer}" data-of="${g.of}">
+<figure class="g-viewer-frame">
 <img alt="" />
 <figcaption><b></b><span></span><small></small></figcaption>
 </figure>
-<button type="button" class="j-viewer-btn j-viewer-prev" aria-label="${g.prev}">${raw('&#8249;')}</button>
-<button type="button" class="j-viewer-btn j-viewer-next" aria-label="${g.next}">${raw('&#8250;')}</button>
-<button type="button" class="j-viewer-close" aria-label="${g.close}">${raw('&times;')}</button>
+<button type="button" class="g-viewer-btn g-viewer-prev" aria-label="${g.prev}">${raw('&#8249;')}</button>
+<button type="button" class="g-viewer-btn g-viewer-next" aria-label="${g.next}">${raw('&#8250;')}</button>
+<button type="button" class="g-viewer-close" aria-label="${g.close}">${raw('&times;')}</button>
 </dialog>
-</section>`
+<script src="/script.js?v=20"></script>
+<script src="/gallery.js?v=1"></script>
+</body>
+</html>`)}
+`
 }
 
 /** every large and small file the gallery asks for, for the tests */
