@@ -38,7 +38,7 @@ describe('Gallery page', () => {
   it('describes every photo, in English and in Indonesian', () => {
     for (const p of [page, id]) {
       expect(p).not.toMatch(/<img src="\/assets\/journey\/[^"]+" alt=""/)
-      expect(p).toContain('href="/assets/journey/2018-payoneer-forum-jakarta.webp"')
+      expect(p).toContain('href="/assets/journey/2018-payoneer-forum-jakarta.webp?v=2"')
       expect(p).not.toMatch(/—/)
     }
     expect(page).toContain('<h1>Moments <em>on the road</em></h1>')

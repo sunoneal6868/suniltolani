@@ -256,8 +256,8 @@ const alt = (s: Shot) => `${s.kind === 'flyer' ? galleryWords().flyer : galleryW
 
 const tile = (s: Shot, first: boolean): Raw => {
   const [fw, fh, sw, sh] = SIZES[s.file]
-  return html`<li style="--r:${(fw / fh).toFixed(3)}"><a class="g-shot" href="/assets/journey/${s.file}.webp" data-shot data-w="${fw}" data-h="${fh}" data-title="${title(s)}" data-detail="${detail(s)}">
-<img src="/assets/journey/${s.file}-sm.webp" alt="${alt(s)}" width="${sw}" height="${sh}"${first ? raw(' fetchpriority="high"') : raw(' loading="lazy"')} decoding="async" />
+  return html`<li style="--r:${(fw / fh).toFixed(3)}"><a class="g-shot" href="/assets/journey/${s.file}.webp?v=2" data-shot data-w="${fw}" data-h="${fh}" data-title="${title(s)}" data-detail="${detail(s)}">
+<img src="/assets/journey/${s.file}-sm.webp?v=2" alt="${alt(s)}" width="${sw}" height="${sh}"${first ? raw(' fetchpriority="high"') : raw(' loading="lazy"')} decoding="async" />
 <span class="g-shot-cap" aria-hidden="true">${title(s)}</span>
 </a></li>`
 }
