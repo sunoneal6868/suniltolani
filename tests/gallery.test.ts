@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 import { seedContent } from '../src/seed/content'
-import { GALLERY, galleryFiles, renderGallery } from '../src/site/gallery'
+import { SHOTS, galleryFiles, renderGallery } from '../src/site/gallery'
 import { inLanguage } from '../src/site/id/studio'
 import { renderJourney } from '../src/site/journey'
 import { renderHome } from '../src/site/page'
@@ -10,7 +10,7 @@ import { llms, sitemap } from '../src/site/seo'
 
 const page = renderGallery(seedContent)
 const id = inLanguage('id', renderGallery)(seedContent)
-const shots = GALLERY.flatMap((g) => g.shots)
+const shots = SHOTS
 
 describe('Gallery page', () => {
   it('has every local file it asks for, and every photo it lists', () => {
@@ -26,13 +26,13 @@ describe('Gallery page', () => {
     expect(page.match(/data-shot /g)).toHaveLength(shots.length)
   })
 
-  it('goes from the newest year to the oldest, with the undated moments last', () => {
-    const years = GALLERY.map((g) => g.year)
-    expect(years.at(-1)).toBeNull()
-    const dated = years.filter((y): y is string => y !== null)
-    expect([...dated].sort().reverse()).toEqual(dated)
+  it('shows one grid with no years, as Sunil asked', () => {
     expect(new Set(shots.map((s) => s.file)).size).toBe(shots.length)
-    for (const y of dated) expect(page).toContain(`<a href="#year-${y}">${y}</a>`)
+    expect(page.match(/class="g-grid"/g)).toHaveLength(1)
+    const grid = page.slice(page.indexOf('class="g-body"'), page.indexOf('id="work"'))
+    const shown = grid.replace(/(href|src)="[^"]*"/g, '')
+    expect(shown.match(/\b(19|20)\d\d\b/g)).toBeNull()
+    expect(page).not.toContain('year-')
   })
 
   it('describes every photo, in English and in Indonesian', () => {
@@ -43,7 +43,7 @@ describe('Gallery page', () => {
     }
     expect(page).toContain('<h1>Moments <em>on the road</em></h1>')
     expect(id).toContain('<h1>Momen <em>di perjalanan</em></h1>')
-    expect(id).toContain('Moderator, CEO dan Co-Founder iDAFF, 7 Juli 2018')
+    expect(id).toContain('data-detail="Moderator, CEO dan Co-Founder iDAFF"')
     expect(id).toContain('<link rel="canonical" href="https://suniltolani.com/id/gallery" />')
   })
 

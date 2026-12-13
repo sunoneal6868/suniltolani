@@ -11,13 +11,11 @@ import { GALLERY_PATH, JOURNEY_PATH, SITE_URL } from './urls'
 /**
  * The Gallery page (/gallery and /id/gallery): event flyers and photos Sunil sent on 13 December 2026, cropped from his
  * Facebook and Instagram screenshots. Each caption says only what the flyer or the post itself shows.
- * Other people's phone numbers and emails on the flyers are covered. Years come from the flyers, or,
- * for Instagram stories without a year, from Instagram itself, which leaves the year out in the current year.
+ * Other people's phone numbers and emails on the flyers are covered.
  * Files: /assets/journey/<file>.webp (up to 1200 wide) and <file>-sm.webp (up to 560 wide).
  */
 type Words = { en: string; id: string }
 type Shot = { file: string; kind: 'flyer' | 'photo'; title: string; detail?: Words }
-type Group = { year: string | null; shots: Shot[] }
 
 /** [width, height] of the large file, then of the small one */
 const SIZES: Record<string, [number, number, number, number]> = {
@@ -56,104 +54,71 @@ const SIZES: Record<string, [number, number, number, number]> = {
   'night-out': [1080, 1232, 560, 639],
   'on-stage': [1080, 607, 560, 315],
   'trisakti-creativepreneur': [1080, 1296, 560, 672],
+  'gue-ogah-ribet-raffi': [1080, 821, 560, 426],
+  'idmc-mindsetmerdeka-group': [1080, 1182, 560, 613],
+  'idmc-mindsetmerdeka-screen': [853, 621, 560, 408],
+  'udah-gini-aja-podcast': [1080, 800, 560, 415],
 }
 
 const w = (en: string, id: string): Words => ({ en, id })
 const KOPDAR = 'KopDar Udah, Gini Aja!'
 const IDMC = 'IDMC, Clipping Economy: Rise or Hype?'
+const SPEAKER = w('Speaker', 'Pembicara')
+const MM = 'IDMC x MindsetMerdeka: Udah, Gini Aja! Meet & Greet'
 
-/** Newest first; the moments without a date come last. */
-export const GALLERY: Group[] = [
-  {
-    year: '2026',
-    shots: [
-      { file: '2026-bni-prestige', kind: 'photo', title: 'BNI Prestige', detail: w('November 2026', 'November 2026') },
-      { file: '2026-kopdar-speaking', kind: 'photo', title: KOPDAR, detail: w('Speaking, October 2026', 'Berbicara, Oktober 2026') },
-      { file: '2026-kopdar-books', kind: 'photo', title: KOPDAR, detail: w('On the panel, with my books, October 2026', 'Di panel, bersama buku saya, Oktober 2026') },
-      { file: '2026-kopdar-panel-2', kind: 'photo', title: KOPDAR, detail: w('In conversation, October 2026', 'Berbincang di panel, Oktober 2026') },
-      { file: '2026-kopdar-panel-1', kind: 'photo', title: KOPDAR, detail: w('October 2026', 'Oktober 2026') },
-      { file: '2026-kopdar-table', kind: 'photo', title: KOPDAR, detail: w('Around the table, October 2026', 'Satu meja, Oktober 2026') },
-      { file: '2026-kopdar-with-guest', kind: 'photo', title: KOPDAR, detail: w('October 2026', 'Oktober 2026') },
-      { file: '2026-tossideas-card', kind: 'flyer', title: 'TOSSIDEAS 2026', detail: w('Speaker, The Myth of Balance, 26 September 2026', 'Pembicara, The Myth of Balance, 26 September 2026') },
-      { file: '2026-tossideas-stage', kind: 'photo', title: 'On stage', detail: w('26 September 2026', '26 September 2026') },
-      { file: '2026-idx-keind-slide', kind: 'photo', title: 'IDX & KEIND Go Public Seminar', detail: w('Speaker, Build. Scale. IPO., 26 August 2026', 'Pembicara, Build. Scale. IPO., 26 Agustus 2026') },
-      { file: '2026-idx-keind-group', kind: 'photo', title: 'IDX & KEIND Go Public Seminar', detail: w('August 2026', 'Agustus 2026') },
-      { file: '2026-coaching-conference', kind: 'photo', title: 'Coaching Conference', detail: w('June 2026', 'Juni 2026') },
-      { file: '2026-idmc-stage', kind: 'photo', title: IDMC, detail: w('Panel, June 2026', 'Panel, Juni 2026') },
-      { file: '2026-idmc-speaking', kind: 'photo', title: IDMC, detail: w('June 2026', 'Juni 2026') },
-      { file: '2026-idmc-vip-pass', kind: 'photo', title: 'IDMC', detail: w('VIP pass, 4 and 5 June 2026', 'VIP pass, 4 dan 5 Juni 2026') },
-      { file: '2026-idmc-selfie', kind: 'photo', title: 'IDMC', detail: w('June 2026', 'Juni 2026') },
-    ],
-  },
-  {
-    year: '2022',
-    shots: [
-      { file: '2022-webinar-kolaborasi-komunitas', kind: 'flyer', title: 'Webinar Nasional: Pentingnya Kolaborasi melalui Komunitas untuk Indonesia Maju', detail: w('Panelist, Founder Mindset Merdeka, 22 February 2022', 'Panelis, Founder Mindset Merdeka, 22 Februari 2022') },
-    ],
-  },
-  {
-    year: '2020',
-    shots: [
-      { file: '2020-millennials-mentoring', kind: 'flyer', title: 'Millennials Mentoring Program (MMP): Social Entrepreneur', detail: w('Mentor, Rumah Millennials and Kewirausahaan Sosial UGM, 19 September to 28 November 2020', 'Mentor, Rumah Millennials dan Kewirausahaan Sosial UGM, 19 September sampai 28 November 2020') },
-    ],
-  },
-  {
-    year: '2019',
-    shots: [{ file: '2019-talkshow-upnvj', kind: 'photo', title: 'Talkshow, Manfest UPNVJ', detail: w('October 2019', 'Oktober 2019') }],
-  },
-  {
-    year: '2018',
-    shots: [
-      { file: '2018-up-your-game-conference', kind: 'flyer', title: 'Up Your Game Conference, South East Asia Tour 2018', detail: w('Speaker in Jakarta, MindfulPreneur and Chief Happiness Coach', 'Pembicara di Jakarta, MindfulPreneur dan Chief Happiness Coach') },
-      { file: '2018-payoneer-forum-jakarta', kind: 'flyer', title: 'The Payoneer Forum Jakarta: Digital Revolution Summit', detail: w('Moderator, CEO and Co-Founder iDAFF, 7 July 2018', 'Moderator, CEO dan Co-Founder iDAFF, 7 Juli 2018') },
-    ],
-  },
-  {
-    year: '2017',
-    shots: [
-      { file: '2017-festival-entrepreneur-indonesia', kind: 'flyer', title: 'Festival Entrepreneur Indonesia #2, Kuta, Bali', detail: w('Speaker, Opportunities vs Possibilities, 17 to 19 November 2017', 'Pembicara, Opportunities vs Possibilities, 17 sampai 19 November 2017') },
-      { file: '2017-localstartupfest-2', kind: 'flyer', title: 'LocalStartupFest 2.0, Kuningan City', detail: w('Speaker, Co-Founder and CEO at iDAFF, 18 and 19 October 2017', 'Pembicara, Co-Founder dan CEO iDAFF, 18 dan 19 Oktober 2017') },
-      { file: '2017-localstartupfest-speakers', kind: 'flyer', title: 'LocalStartupFest', detail: w('Speaker, Chairman of Agrotech ATSINDO, October 2017', 'Pembicara, Chairman of Agrotech ATSINDO, Oktober 2017') },
-      { file: '2017-atsindo-launching', kind: 'flyer', title: 'ATSINDO Launching, Association of Technology Startup Indonesia', detail: w('Moderator, Head of Agro Tech ATSINDO, 10 March 2017', 'Moderator, Kabid Agro Tech ATSINDO, 10 Maret 2017') },
-    ],
-  },
-  {
-    year: '2016',
-    shots: [{ file: '2016-i-speak', kind: 'flyer', title: 'I SPEAK: Passion Create Creation', detail: w('Speaker, CEO of CalibreWorks, 14 May 2016', 'Pembicara, CEO CalibreWorks, 14 Mei 2016') }],
-  },
-  {
-    year: '2015',
-    shots: [
-      { file: '2015-hipmi-jaya-entrepreneur-series', kind: 'flyer', title: 'HIPMI Jaya Entrepreneur Series: Business Growth Hacked', detail: w('Speaker, Paramadina Graduate School, 9 September 2015', 'Pembicara, Paramadina Graduate School, 9 September 2015') },
-      { file: '2015-8-cara-mudah-sikapi-pajak', kind: 'flyer', title: 'Seminar & Talkshow: 8 Cara Mudah Sikapi Pajak', detail: w('Moderator, Founder UKMPintar.com, 10 June 2015', 'Moderator, Founder UKMPintar.com, 10 Juni 2015') },
-    ],
-  },
-  {
-    year: '2013',
-    shots: [{ file: '2013-paradisus-bali', kind: 'photo', title: 'Paradisus by Meliá, Bali', detail: w('September 2013', 'September 2013') }],
-  },
-  {
-    year: null,
-    shots: [
-      { file: 'trisakti-creativepreneur', kind: 'flyer', title: 'Universitas Trisakti: The Spirit of Creativepreneur', detail: w('Speaker, CEO and Founder Calibreworks.com', 'Pembicara, CEO dan Founder Calibreworks.com') },
-      { file: 'kopi-united', kind: 'photo', title: 'Kopi United, Koperasi Komunitas Kopi Indonesia', detail: w('2 February, Blok M Square', '2 Februari, Blok M Square') },
-      { file: 'on-stage', kind: 'photo', title: 'On stage' },
-      { file: 'group-photo-1', kind: 'photo', title: 'Along the way' },
-      { file: 'group-photo-2', kind: 'photo', title: 'Along the way' },
-      { file: 'night-out', kind: 'photo', title: 'Along the way' },
-    ],
-  },
+/**
+ * One grid, newest first, with no years shown (Sunil's choice on 13 December 2026): captions give the event and
+ * his role only. The file names keep the year for whoever edits this list.
+ */
+export const SHOTS: Shot[] = [
+  { file: '2026-bni-prestige', kind: 'photo', title: 'BNI Prestige' },
+  { file: '2026-kopdar-speaking', kind: 'photo', title: KOPDAR, detail: SPEAKER },
+  { file: '2026-kopdar-books', kind: 'photo', title: KOPDAR, detail: w('On the panel, with my books', 'Di panel, bersama buku saya') },
+  { file: '2026-kopdar-panel-2', kind: 'photo', title: KOPDAR, detail: w('In conversation', 'Berbincang di panel') },
+  { file: '2026-kopdar-panel-1', kind: 'photo', title: KOPDAR },
+  { file: '2026-kopdar-table', kind: 'photo', title: KOPDAR, detail: w('Around the table', 'Satu meja') },
+  { file: '2026-kopdar-with-guest', kind: 'photo', title: KOPDAR },
+  { file: '2026-tossideas-card', kind: 'flyer', title: 'TOSSIDEAS', detail: w('Speaker, The Myth of Balance', 'Pembicara, The Myth of Balance') },
+  { file: '2026-tossideas-stage', kind: 'photo', title: 'On stage' },
+  { file: '2026-idx-keind-slide', kind: 'photo', title: 'IDX & KEIND Go Public Seminar', detail: w('Speaker, Build. Scale. IPO.', 'Pembicara, Build. Scale. IPO.') },
+  { file: '2026-idx-keind-group', kind: 'photo', title: 'IDX & KEIND Go Public Seminar' },
+  { file: '2026-coaching-conference', kind: 'photo', title: 'Coaching Conference' },
+  { file: '2026-idmc-stage', kind: 'photo', title: IDMC, detail: w('Panel', 'Panel') },
+  { file: '2026-idmc-speaking', kind: 'photo', title: IDMC },
+  { file: '2026-idmc-vip-pass', kind: 'photo', title: 'IDMC', detail: w('VIP pass', 'VIP pass') },
+  { file: '2026-idmc-selfie', kind: 'photo', title: 'IDMC' },
+  { file: 'idmc-mindsetmerdeka-screen', kind: 'photo', title: MM, detail: w('Speaker, author of Udah, Gini Aja! and founder of MindsetMerdeka', 'Pembicara, penulis Udah, Gini Aja! dan founder MindsetMerdeka') },
+  { file: 'idmc-mindsetmerdeka-group', kind: 'photo', title: MM, detail: w('Meet & Greet, Book Signing, Creative Business Gathering', 'Meet & Greet, Book Signing, Creative Business Gathering') },
+  { file: 'udah-gini-aja-podcast', kind: 'photo', title: 'Udah, Gini Aja!', detail: w('At the mic', 'Di depan mic') },
+  { file: '2022-webinar-kolaborasi-komunitas', kind: 'flyer', title: 'Webinar Nasional: Pentingnya Kolaborasi melalui Komunitas untuk Indonesia Maju', detail: w('Panelist, Founder Mindset Merdeka', 'Panelis, Founder Mindset Merdeka') },
+  { file: 'gue-ogah-ribet-raffi', kind: 'photo', title: 'Gue Ogah Ribet', detail: w('With Raffi Ahmad', 'Bersama Raffi Ahmad') },
+  { file: '2020-millennials-mentoring', kind: 'flyer', title: 'Millennials Mentoring Program (MMP): Social Entrepreneur', detail: w('Mentor, Rumah Millennials and Kewirausahaan Sosial UGM', 'Mentor, Rumah Millennials dan Kewirausahaan Sosial UGM') },
+  { file: '2019-talkshow-upnvj', kind: 'photo', title: 'Talkshow, Manfest UPNVJ' },
+  { file: '2018-up-your-game-conference', kind: 'flyer', title: 'Up Your Game Conference, South East Asia Tour', detail: w('Speaker in Jakarta, MindfulPreneur and Chief Happiness Coach', 'Pembicara di Jakarta, MindfulPreneur dan Chief Happiness Coach') },
+  { file: '2018-payoneer-forum-jakarta', kind: 'flyer', title: 'The Payoneer Forum Jakarta: Digital Revolution Summit', detail: w('Moderator, CEO and Co-Founder iDAFF', 'Moderator, CEO dan Co-Founder iDAFF') },
+  { file: '2017-festival-entrepreneur-indonesia', kind: 'flyer', title: 'Festival Entrepreneur Indonesia #2, Kuta, Bali', detail: w('Speaker, Opportunities vs Possibilities', 'Pembicara, Opportunities vs Possibilities') },
+  { file: '2017-localstartupfest-2', kind: 'flyer', title: 'LocalStartupFest 2.0, Kuningan City', detail: w('Speaker, Co-Founder and CEO at iDAFF', 'Pembicara, Co-Founder dan CEO iDAFF') },
+  { file: '2017-localstartupfest-speakers', kind: 'flyer', title: 'LocalStartupFest', detail: w('Speaker, Chairman of Agrotech ATSINDO', 'Pembicara, Chairman of Agrotech ATSINDO') },
+  { file: '2017-atsindo-launching', kind: 'flyer', title: 'ATSINDO Launching, Association of Technology Startup Indonesia', detail: w('Moderator, Head of Agro Tech ATSINDO', 'Moderator, Kabid Agro Tech ATSINDO') },
+  { file: '2016-i-speak', kind: 'flyer', title: 'I SPEAK: Passion Create Creation', detail: w('Speaker, CEO of CalibreWorks', 'Pembicara, CEO CalibreWorks') },
+  { file: '2015-hipmi-jaya-entrepreneur-series', kind: 'flyer', title: 'HIPMI Jaya Entrepreneur Series: Business Growth Hacked', detail: w('Speaker, Paramadina Graduate School', 'Pembicara, Paramadina Graduate School') },
+  { file: '2015-8-cara-mudah-sikapi-pajak', kind: 'flyer', title: 'Seminar & Talkshow: 8 Cara Mudah Sikapi Pajak', detail: w('Moderator, Founder UKMPintar.com', 'Moderator, Founder UKMPintar.com') },
+  { file: 'trisakti-creativepreneur', kind: 'flyer', title: 'Universitas Trisakti: The Spirit of Creativepreneur', detail: w('Speaker, CEO and Founder Calibreworks.com', 'Pembicara, CEO dan Founder Calibreworks.com') },
+  { file: 'kopi-united', kind: 'photo', title: 'Kopi United, Koperasi Komunitas Kopi Indonesia', detail: w('Blok M Square', 'Blok M Square') },
+  { file: '2013-paradisus-bali', kind: 'photo', title: 'Paradisus by Meliá, Bali' },
+  { file: 'on-stage', kind: 'photo', title: 'On stage' },
+  { file: 'group-photo-1', kind: 'photo', title: 'Along the way' },
+  { file: 'group-photo-2', kind: 'photo', title: 'Along the way' },
+  { file: 'night-out', kind: 'photo', title: 'Along the way' },
 ]
 
 const WORDS = {
   en: {
     title: 'Gallery | Sunil Tolani, The Clarity Architect',
-    description: 'Stages, panels and events with Sunil Tolani, from 2013 to today: event flyers and photos, year by year.',
+    description: 'Stages, panels and events with Sunil Tolani: event flyers and photos from the road so far.',
     eyebrow: 'Gallery',
     heading: 'Moments *on the road*',
-    intro: 'Stages, panels and the people along the way, from the newest to the first. Tap a photo to see it whole.',
-    jump: 'Jump to a year',
-    undated: 'Along the way',
+    intro: 'Stages, panels and the people along the way. Tap a photo to see it whole.',
     titles: { 'On stage': 'On stage', 'Along the way': 'Along the way' } as Record<string, string>,
     flyer: 'Event flyer', photo: 'Photo',
     prev: 'Previous photo', next: 'Next photo', close: 'Close', of: 'of', viewer: 'Photo viewer',
@@ -161,12 +126,10 @@ const WORDS = {
   },
   id: {
     title: 'Galeri | Sunil Tolani, The Clarity Architect',
-    description: 'Panggung, panel, dan acara bersama Sunil Tolani, dari 2013 sampai hari ini: flyer acara dan foto, tahun demi tahun.',
+    description: 'Panggung, panel, dan acara bersama Sunil Tolani: flyer acara dan foto dari perjalanan sejauh ini.',
     eyebrow: 'Galeri',
     heading: 'Momen *di perjalanan*',
-    intro: 'Panggung, panel, dan orang-orang di sepanjang jalan, dari yang terbaru sampai yang pertama. Ketuk foto untuk melihatnya utuh.',
-    jump: 'Lompat ke tahun',
-    undated: 'Di sepanjang jalan',
+    intro: 'Panggung, panel, dan orang-orang di sepanjang jalan. Ketuk foto untuk melihatnya utuh.',
     titles: { 'On stage': 'Di panggung', 'Along the way': 'Di sepanjang jalan' } as Record<string, string>,
     flyer: 'Flyer acara', photo: 'Foto',
     prev: 'Foto sebelumnya', next: 'Foto berikutnya', close: 'Tutup', of: 'dari', viewer: 'Penampil foto',
@@ -178,7 +141,6 @@ export const galleryWords = () => WORDS[lang()]
 const title = (s: Shot) => galleryWords().titles[s.title] ?? s.title
 const detail = (s: Shot) => (s.detail ? s.detail[lang()] : '')
 const alt = (s: Shot) => `${s.kind === 'flyer' ? galleryWords().flyer : galleryWords().photo}: ${[title(s), detail(s)].filter(Boolean).join(', ')}`
-const anchor = (g: Group) => (g.year ? `year-${g.year}` : 'along-the-way')
 
 const tile = (s: Shot, first: boolean): Raw => {
   const [fw, fh, sw, sh] = SIZES[s.file]
@@ -206,13 +168,12 @@ function data(c: SiteContent): object {
   }
 }
 
-/** The Gallery page: the years to jump to, one row of photos per year set edge to edge, and a viewer that opens each photo whole. */
+/** The Gallery page: one grid of photos set edge to edge in rows of one height, and a viewer that opens each photo whole. */
 export function renderGallery(content: SiteContent): string {
   const g = galleryWords()
-  let first = true
   return `<!DOCTYPE html>
 ${toString(html`<html lang="${lang()}" data-whatsapp="${content.site.whatsapp}" class="home-v2 gallery-page">
-${head(content, { title: g.title, description: g.description, path: GALLERY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/gallery.css?v=3'] })}
+${head(content, { title: g.title, description: g.description, path: GALLERY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/gallery.css?v=4'] })}
 <body>
 ${header(content, GALLERY_PATH)}
 <main id="main">
@@ -221,18 +182,14 @@ ${header(content, GALLERY_PATH)}
 <p class="v2-eyebrow">${g.eyebrow}</p>
 <h1>${emphasis(g.heading)}</h1>
 <p class="g-intro">${g.intro}</p>
-<nav class="g-jump" aria-label="${g.jump}">${lines(GALLERY.map((group) => html`<a href="#${anchor(group)}">${group.year ?? g.undated}</a>`))}</nav>
 </div>
 </section>
 
 <section class="g-body" aria-labelledby="top">
 <div class="shell">
-${lines(GALLERY.map((group) => html`<div class="g-year" id="${anchor(group)}">
-<h2 class="g-year-label${group.year ? '' : ' g-year-label-words'}">${group.year ?? g.undated}</h2>
 <ul class="g-grid">
-${lines(group.shots.map((s) => { const t = tile(s, first); first = false; return t }))}
+${lines(SHOTS.map((s, i) => tile(s, i === 0)))}
 </ul>
-</div>`))}
 </div>
 </section>
 
@@ -267,4 +224,4 @@ ${engageDialog(content)}
 }
 
 /** every large and small file the gallery asks for, for the tests */
-export const galleryFiles = (): string[] => GALLERY.flatMap((g) => g.shots.flatMap((s) => [`assets/journey/${s.file}.webp`, `assets/journey/${s.file}-sm.webp`]))
+export const galleryFiles = (): string[] => SHOTS.flatMap((s) => [`assets/journey/${s.file}.webp`, `assets/journey/${s.file}-sm.webp`])
