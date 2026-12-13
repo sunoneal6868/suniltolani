@@ -4,6 +4,7 @@ import { engageDialog } from './sections/engage'
 import { head } from './sections/head'
 import { header } from './sections/header'
 import { footer } from './sections/voice'
+import { lang } from './lang'
 import type { SiteContent } from './types'
 
 /** The home page's own styles, loaded after the shared ones. */
@@ -13,7 +14,7 @@ export const HOME_STYLES = 'home.css?v=9'
 export function renderHome(content: SiteContent): string {
   const main = HOME_SECTIONS.map((section) => section(content)).filter((s): s is Raw => Boolean(s))
   return `<!DOCTYPE html>
-${toString(html`<html lang="en" data-whatsapp="${content.site.whatsapp}" class="home-v2">
+${toString(html`<html lang="${lang()}" data-whatsapp="${content.site.whatsapp}" class="home-v2">
 ${head(content, undefined, [HOME_STYLES])}
 <body>
 ${header(content)}
@@ -22,7 +23,7 @@ ${lines(main)}
 </main>
 ${footer(content)}
 ${engageDialog(content)}
-<script src="script.js?v=19"></script>
+<script src="script.js?v=20"></script>
 <script src="home.js?v=1" defer></script>
 </body>
 </html>`)}

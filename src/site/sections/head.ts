@@ -2,6 +2,7 @@ import { html, raw, type Raw } from '../html'
 import { absolute, structuredData } from '../seo'
 import type { SiteContent } from '../types'
 import { SITE_URL } from '../urls'
+import { lang, local } from '../lang'
 
 /** A page other than the home page: its own title, summary, address, data for search engines and styles. */
 export type PageMeta = { title: string; description: string; path: string; data: object; styles?: string[] }
@@ -12,7 +13,9 @@ export function head(c: SiteContent, page?: PageMeta, styles: string[] = []): Ra
   const share = site.shareImage
   const title = page?.title ?? site.seoTitle
   const description = page?.description ?? site.seoDescription
-  const url = `${SITE_URL}${page?.path ?? '/'}`
+  const path = page?.path ?? '/'
+  const url = `${SITE_URL}${local(path)}`
+  const [locale, other] = lang() === 'id' ? ['id_ID', 'en_US'] : ['en_US', 'id_ID']
   // pages below the home page ask for files from the root
   const at = page ? '/' : ''
   // "<" is written as an escape so no title can end the script early
@@ -25,12 +28,15 @@ export function head(c: SiteContent, page?: PageMeta, styles: string[] = []): Ra
 <meta name="author" content="${home.name}" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <link rel="canonical" href="${url}" />
+<link rel="alternate" hreflang="en" href="${SITE_URL}${local(path, 'en')}" />
+<link rel="alternate" hreflang="id" href="${SITE_URL}${local(path, 'id')}" />
+<link rel="alternate" hreflang="x-default" href="${SITE_URL}${local(path, 'en')}" />
 <meta name="theme-color" content="#100f0e" />
 <meta property="og:type" content="${page ? 'website' : 'profile'}" />
 <meta property="og:site_name" content="${home.name}" />
 <meta property="og:url" content="${url}" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale" content="${locale}" />
+<meta property="og:locale:alternate" content="${other}" />
 <meta property="og:title" content="${page?.title ?? site.shareTitle}" />
 <meta property="og:description" content="${page?.description ?? site.shareDescription}" />
 ${share && html`<meta property="og:image" content="${absolute(share)}" />
@@ -53,7 +59,7 @@ ${raw(data)}
 </script>
 <link rel="preconnect" href="https://api.fontshare.com" />
 <link href="https://api.fontshare.com/v2/css?f[]=boska@300,400,401,500&f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="${at}style.css?v=34" />
+<link rel="stylesheet" href="${at}style.css?v=35" />
 <link rel="stylesheet" href="${at}motion.css?v=33" />
 ${[...(page?.styles ?? []), ...styles].map((href) => html`<link rel="stylesheet" href="${href}" />
 `)}

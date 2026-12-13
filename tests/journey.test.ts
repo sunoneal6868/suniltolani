@@ -15,7 +15,7 @@ describe('My Journey page', () => {
       .map((m) => m[1])
       .filter((u) => u.startsWith('/') && !u.startsWith('//'))
       .map((u) => u.split(/[?#]/)[0].replace(/^\//, ''))
-      .filter((u) => u && !['llms.txt', 'how-can-i-help', 'my-journey'].includes(u))
+      .filter((u) => u && !['llms.txt', 'how-can-i-help', 'my-journey', 'id', 'id/how-can-i-help', 'id/my-journey'].includes(u))
     expect(wanted).toContain('journey.css')
     expect(wanted).toContain('home.css')
     expect(wanted.filter((u) => !existsSync(`public/${u}`))).toEqual([])

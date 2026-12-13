@@ -1,6 +1,7 @@
 import { plain, safeHref } from './html'
 import { source } from './picture'
 import type { Book, Image, SiteContent } from './types'
+import { lang, local } from './lang'
 import { HELP_PATH, JOURNEY_PATH, SITE_URL, playlistUrl, showUrl } from './urls'
 
 export const absolute = (image: Image) => {
@@ -58,9 +59,9 @@ export function structuredData(c: SiteContent): object {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url, name: home.name, inLanguage: 'en', publisher: person },
+      { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url, name: home.name, inLanguage: ['en', 'id'], publisher: person },
       {
-        '@type': 'ProfilePage', '@id': `${SITE_URL}/#webpage`, url, name: site.seoTitle, description: site.seoDescription,
+        '@type': 'ProfilePage', '@id': `${SITE_URL}${local('/')}#webpage`, url: `${SITE_URL}${local('/')}`, name: site.seoTitle, description: site.seoDescription, inLanguage: lang(),
         isPartOf: { '@id': `${SITE_URL}/#website` }, mainEntity: person, about: person, dateModified: c.modified,
         ...(share && { primaryImageOfPage: share }),
       },
@@ -89,24 +90,26 @@ export function structuredData(c: SiteContent): object {
   }
 }
 
+/** Every page in both languages, each pointing to its other version. */
 export function sitemap(c: SiteContent): string {
   const images = [c.site.shareImage, c.home.portrait, c.profile.photo, ...c.books.map((b) => b.cover)]
   const xml = (s: string) => s.replace(/[<>&'"]/g, (ch) => `&#${ch.charCodeAt(0)};`)
+  const pictures = images.filter((i): i is Image => Boolean(i)).map((i) => `    <image:image><image:loc>${xml(absolute(i))}</image:loc></image:image>`)
+  const entry = (path: string, language: 'en' | 'id', extra: string[] = []) =>
+    [
+      '  <url>',
+      `    <loc>${SITE_URL}${local(path, language)}</loc>`,
+      `    <lastmod>${c.modified}</lastmod>`,
+      `    <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}${local(path, 'en')}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="id" href="${SITE_URL}${local(path, 'id')}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${local(path, 'en')}"/>`,
+      ...extra,
+      '  </url>',
+    ].join('\n')
+  const pages = ['/', HELP_PATH, JOURNEY_PATH].flatMap((path) => [entry(path, 'en', path === '/' ? pictures : []), entry(path, 'id')])
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>${SITE_URL}/</loc>
-    <lastmod>${c.modified}</lastmod>
-${images.filter((i): i is Image => Boolean(i)).map((i) => `    <image:image><image:loc>${xml(absolute(i))}</image:loc></image:image>`).join('\n')}
-  </url>
-  <url>
-    <loc>${SITE_URL}${HELP_PATH}</loc>
-    <lastmod>${c.modified}</lastmod>
-  </url>
-  <url>
-    <loc>${SITE_URL}${JOURNEY_PATH}</loc>
-    <lastmod>${c.modified}</lastmod>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${pages.join('\n')}
 </urlset>
 `
 }
@@ -135,6 +138,8 @@ export function llms(c: SiteContent): string {
     `[How Can I Help](${SITE_URL}${HELP_PATH}): life coaching, counseling (non-clinical) and hypnotherapy for individuals; business coaching, business consulting, advisory (Fractional CEO) and corporate training for companies; and who to refer to ${first}.`,
     '',
     `[My Journey](${SITE_URL}${JOURNEY_PATH}): 25+ years, from systems architecture and technology leadership to coaching. Builder, technology leader, a turning point in 2013, then coach, author and speaker, podcast host, founder of Satori Triveka. Certified Hypnotherapist (CHt), NLP Associate Coach, Certified Life Coach, Certified Business Coach.`,
+    '',
+    `Indonesian versions: ${SITE_URL}/id, ${SITE_URL}/id${HELP_PATH} and ${SITE_URL}/id${JOURNEY_PATH}.`,
     '',
     ...block('Profile', [
       `- ${oneLine(c.profile.lede)}`,

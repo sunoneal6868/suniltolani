@@ -2,6 +2,26 @@ const WHATSAPP = document.documentElement.dataset.whatsapp || "6281218182841";
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+// The page's language: English, or Indonesian on the pages under /id.
+const ID = document.documentElement.lang === "id";
+const WORDS = ID
+  ? { close: "Tutup", menu: "Menu", copy: "Salin pesan", copied: "Tersalin", select: "Pilih teks di atas untuk menyalin", playlist: "Playlist wawancara Sunil Tolani di YouTube" }
+  : { close: "Close", menu: "Menu", copy: "Copy message", copied: "Copied", select: "Select the text above to copy", playlist: "Sunil Tolani interview playlist on YouTube" };
+
+/* Language: EN | ID. The choice is remembered, and a later visit from elsewhere opens that version. */
+const LANG_KEY = "suniltolani-lang";
+const langLinks = $$("[data-lang]");
+langLinks.forEach((link) => link.addEventListener("click", (e) => {
+  try { localStorage.setItem(LANG_KEY, link.dataset.lang); } catch { /* private mode: nothing to remember */ }
+  // stay at the same part of the page
+  if (location.hash) { e.preventDefault(); location.href = link.getAttribute("href") + location.hash; }
+}));
+try {
+  const wanted = localStorage.getItem(LANG_KEY);
+  const fromThisSite = document.referrer && new URL(document.referrer).origin === location.origin;
+  const other = langLinks.find((link) => link.dataset.lang === wanted && !link.hasAttribute("aria-current"));
+  if (other && !fromThisSite) location.replace(other.getAttribute("href") + location.hash);
+} catch { /* nothing remembered */ }
 
 /* Navigation */
 const nav = $("#nav");
@@ -9,7 +29,7 @@ const menuBtn = $("#menuBtn");
 const setMenu = (open) => {
   nav.classList.toggle("open", open);
   menuBtn.setAttribute("aria-expanded", String(open));
-  menuBtn.textContent = open ? "Close" : "Menu";
+  menuBtn.textContent = open ? WORDS.close : WORDS.menu;
 };
 menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
 $$("#menu a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
@@ -108,9 +128,17 @@ dialog.addEventListener("close", () => {
   if (location.hash.slice(1) in intents) history.replaceState(null, "", location.pathname + location.search);
 });
 
-// Asterisks make text bold inside WhatsApp.
+// Asterisks make text bold inside WhatsApp. A field may carry its label in the page's language, and a
+// choice sends the words it shows.
+const answer = (form, name, value) => {
+  const field = form.elements[name];
+  const label = (field && field.dataset && field.dataset.label) || name;
+  const shown = field && field.tagName === "SELECT" && field.selectedOptions[0] ? field.selectedOptions[0].textContent : value;
+  return [label, shown];
+};
 const compose = (form) => {
   const answers = [...new FormData(form)]
+    .map(([name, value]) => answer(form, name, String(value)))
     .map(([label, value]) => [label, String(value).trim()])
     .filter(([, value]) => value)
     .map(([label, value]) => `*${label}:* ${value}`);
@@ -134,7 +162,7 @@ $$("#engage form").forEach((form) => {
     const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
     preview.textContent = message;
     waLink.href = url;
-    copyBtn.textContent = "Copy message";
+    copyBtn.textContent = WORDS.copy;
     form.hidden = true;
     ready.hidden = false;
     ready.focus();
@@ -146,9 +174,9 @@ $("#editBtn").addEventListener("click", () => show(current));
 copyBtn.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(preview.textContent);
-    copyBtn.textContent = "Copied";
+    copyBtn.textContent = WORDS.copied;
   } catch {
-    copyBtn.textContent = "Select the text above to copy";
+    copyBtn.textContent = WORDS.select;
   }
 });
 
@@ -156,7 +184,7 @@ copyBtn.addEventListener("click", async () => {
 $$(".poster").forEach((poster) => poster.addEventListener("click", () => {
   const frame = document.createElement("iframe");
   frame.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${poster.dataset.playlist}&autoplay=1`;
-  frame.title = "Sunil Tolani interview playlist on YouTube";
+  frame.title = WORDS.playlist;
   frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
   frame.referrerPolicy = "strict-origin-when-cross-origin";
   frame.allowFullscreen = true;

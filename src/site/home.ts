@@ -5,6 +5,9 @@ import { inAction } from './sections/about'
 import type { Book, Image, SiteContent, Testimonial } from './types'
 import { HELP, lenses as lensArt } from './help'
 import { HELP_PATH, JOURNEY_PATH, playlistUrl, showUrl } from './urls'
+import { HOME_ID } from './id/home'
+import { tr } from './id/studio'
+import { lang, local, localized } from './lang'
 
 /**
  * The home page copy, in the order a new visitor reads it: why talk to Sunil, which situation sounds
@@ -12,7 +15,7 @@ import { HELP_PATH, JOURNEY_PATH, playlistUrl, showUrl } from './urls'
  * The words live here, as on the How Can I Help page. Photos, testimonials, books, essays, press,
  * ventures, links and the WhatsApp number still come from the Studio.
  */
-export const HOME = {
+const HOME_EN = {
   hero: {
     eyebrow: 'Sunil Tolani · The Clarity Architect',
     title: 'See what’s keeping you stuck. *Decide what to do next.*',
@@ -96,6 +99,9 @@ export const HOME = {
     collaborate: 'Propose a collaboration',
   },
 }
+export type HomeCopy = typeof HOME_EN
+/** The home page copy in the language of the page being built. */
+export const HOME = localized<HomeCopy>({ en: HOME_EN, id: HOME_ID })
 
 /** Sunil on stage at AI Boss Camp, December 2026, where the speaking invitation sits. */
 export const STAGE_PHOTO: Image = { originalAsset: 'sunil-speaking.webp', width: 1200, height: 1390, alt: HOME.stage.photoAlt }
@@ -114,12 +120,12 @@ const BOOK_GROUP: Image = { originalAsset: 'boss-camp-book-group.webp', width: 6
 /** The BigThinkersID studio, beside the conversations he hosts. */
 export const STUDIO_PHOTO: Image = { originalAsset: 'bigthinkers-solo.jpg', width: 708, height: 941, alt: 'Sunil Tolani hosting a conversation in the BigThinkersID studio' }
 
-export const photo = (image: Image, { alt = image.alt, priority = false } = {}): Raw =>
+export const photo = (image: Image, { alt = tr(image.alt), priority = false } = {}): Raw =>
   html`<img src="${source(image)}" alt="${alt}"${image.width && image.height ? raw(` width="${Number(image.width)}" height="${Number(image.height)}"`) : ''}${
     priority ? raw(' fetchpriority="high"') : raw(' loading="lazy"')
   } />`
 
-const podcast = COLLABORATION.invitations.find((v) => v.dialog)
+const podcast = () => COLLABORATION.invitations.find((v) => v.dialog)
 
 export function homeHero({ home }: SiteContent): Raw {
   const h = HOME.hero
@@ -130,7 +136,7 @@ export function homeHero({ home }: SiteContent): Raw {
 <h1>${emphasis(h.title)}</h1>
 <p class="v2-hero-body">${h.body}</p>
 <p class="v2-hero-proof">${lines(h.proof.map((item) => html`<span>${item}</span>`))}</p>
-<p class="v2-hero-journey">${h.journey} <a class="v2-text-link" href="${JOURNEY_PATH}">${h.journeyLink}</a></p>
+<p class="v2-hero-journey">${h.journey} <a class="v2-text-link" href="${local(JOURNEY_PATH)}">${h.journeyLink}</a></p>
 <p class="v2-hero-actions">
 <a class="btn btn-wine" href="#situations">${h.primary}</a>
 <a class="v2-text-link" href="#speak" data-open="speak">${h.secondary}</a>
@@ -212,12 +218,12 @@ ${index(2, HOME.index.lenses)}
 ${lines(HELP.areas.map((a, i) => html`<div>
 <h3>${l.paths[i]}</h3>
 <ul>
-${lines(a.services.map((svc) => html`<li><a href="${HELP_PATH}#${svc.id}">${svc.title}</a></li>`))}
+${lines(a.services.map((svc) => html`<li><a href="${local(HELP_PATH)}#${svc.id}">${svc.title}</a></li>`))}
 </ul>
 </div>`))}
 </div>
 ${fieldsPage.items.length > 0 && html`<p class="v2-fields"><b>${l.fieldsLabel}:</b> ${fieldsPage.items.map((item, i) => html`${i ? ' · ' : ''}<span title="${item.text}">${item.title}</span>`)}</p>`}
-<p class="v2-center"><a class="btn btn-line v2-btn-arrow" href="${HELP_PATH}">${l.cta}</a></p>
+<p class="v2-center"><a class="btn btn-line v2-btn-arrow" href="${local(HELP_PATH)}">${l.cta}</a></p>
 </div>
 </section>`
 }
@@ -250,7 +256,7 @@ ${lines(support.map((t) => quote(t)))}
 
 export function stage(): Raw {
   const s = HOME.stage
-  const d = podcast?.dialog
+  const d = podcast()?.dialog
   return html`<section class="v2-stage" id="speaking" aria-labelledby="stage-h">
 <div class="shell v2-stage-grid">
 <figure class="v2-stage-photo" data-reveal>${photo(STAGE_PHOTO)}<figcaption>${s.caption}</figcaption></figure>
@@ -297,11 +303,15 @@ export type IconName = keyof typeof ICON_PATHS
 export const icon = (name: IconName, cls = 'v2-icon'): Raw =>
   raw(`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[name]}</svg>`)
 /** One row in a list of links: an icon, the words, and an arrow that says it opens elsewhere. */
+const OPENS_ELSEWHERE = { en: '(opens in a new tab)', id: '(terbuka di tab baru)' }
 const linkRow = (url: string, kind: IconName, title: Raw | string, note?: string): Raw =>
-  html`<li><a class="v2-row" ${link(url)}><span class="v2-chip">${icon(kind)}</span><span class="v2-row-text"><b>${title}</b>${note && html`<span>${note}</span>`}</span>${icon('out', 'v2-out')}<span class="sr-only"> (opens in a new tab)</span></a></li>`
+  html`<li><a class="v2-row" ${link(url)}><span class="v2-chip">${icon(kind)}</span><span class="v2-row-text"><b>${title}</b>${note && html`<span>${note}</span>`}</span>${icon('out', 'v2-out')}<span class="sr-only"> ${OPENS_ELSEWHERE[lang()]}</span></a></li>`
 
-const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-const written = (date: string) => (Number.isNaN(Date.parse(date)) ? '' : day.format(new Date(date)))
+const days = {
+  en: new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
+  id: new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
+}
+const written = (date: string) => (Number.isNaN(Date.parse(date)) ? '' : days[lang()].format(new Date(date)))
 
 export function shelf(content: SiteContent): Raw {
   const s = HOME.shelf

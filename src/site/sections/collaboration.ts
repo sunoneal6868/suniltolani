@@ -1,11 +1,12 @@
 import { emphasis, html, lines, type Raw } from '../html'
+import { localized } from '../lang'
 
 /**
  * Collaboration: invitations to speak, or to be a guest on someone's podcast.
  * Shown on the home page and on the How Can I Help page. Its words live here, in code,
  * as asked for by Sunil on 11 December 2026. *words* are italic and **words** are bold.
  */
-export const COLLABORATION = {
+const COLLABORATION_EN = {
   eyebrow: 'Collaboration',
   heading: 'Let’s make *something together.*',
   opener: 'Bring me to your stage, or to your microphone.',
@@ -37,10 +38,54 @@ export const COLLABORATION = {
         subtitle: 'Share your show, the date and what your listeners care about.',
         header: 'PODCAST GUEST INVITATION',
         opening: 'saya ingin mengundang Anda menjadi tamu di podcast kami. Berikut detailnya:',
+      } as Dialog | undefined,
+    },
+  ],
+  topicsLabel: 'Topics I often bring',
+}
+type Dialog = { title: string; subtitle: string; header: string; opening: string }
+export type CollaborationCopy = typeof COLLABORATION_EN
+
+const COLLABORATION_ID: CollaborationCopy = {
+  eyebrow: 'Kolaborasi',
+  heading: 'Mari ciptakan *sesuatu bersama.*',
+  opener: 'Bawa saya ke panggung Anda, atau ke depan mikrofon Anda.',
+  invitations: [
+    {
+      id: 'invite-speaker',
+      kind: 'Di panggung Anda',
+      title: 'Undang sebagai Pembicara',
+      text: 'Keynote, workshop, dan panel untuk perusahaan, sekolah, dan komunitas. Saya membicarakan apa yang saya praktikkan setiap minggu: cara orang berpikir, cara tim bertumbuh, dan cara memakai AI di tempat kerja tanpa kehilangan sisi manusianya.',
+      topics: ['Mindset dan self-leadership', 'Kepemimpinan dan pertumbuhan tim', 'Problem solving', 'AI di tempat kerja'],
+      formats: '**Keynote, workshop, panel, atau corporate training**, tatap muka atau online.',
+      button: 'Undang saya sebagai pembicara',
+      format: 'Keynote',
+      art: 'stage',
+      dialog: undefined,
+    },
+    {
+      id: 'invite-guest',
+      kind: 'Di acara Anda',
+      title: 'Undang sebagai Tamu Podcast',
+      text: 'Undang saya sebagai tamu di podcast, channel YouTube, atau wawancara live Anda. Saya membawa cerita nyata dari ruang coaching dan ruang rapat direksi, serta gagasan yang bisa langsung dipakai pendengar Anda di hari yang sama.',
+      topics: ['Mindset dan kejernihan', 'Kewirausahaan', 'Hidup dengan sadar', 'Kepemimpinan di era AI'],
+      formats: '**Podcast, YouTube, wawancara live atau radio**, direkam tatap muka atau online.',
+      button: 'Undang saya sebagai tamu',
+      format: 'Podcast or media',
+      art: 'mic',
+      dialog: {
+        title: 'Undang saya sebagai tamu podcast',
+        subtitle: 'Ceritakan acara Anda, tanggalnya, dan apa yang penting bagi pendengar Anda.',
+        header: 'UNDANGAN TAMU PODCAST',
+        opening: 'saya ingin mengundang Anda menjadi tamu di podcast kami. Berikut detailnya:',
       },
     },
   ],
-} as const
+  topicsLabel: 'Topik yang sering saya bawakan',
+}
+
+/** The collaboration copy in the language of the page being built. */
+export const COLLABORATION = localized<CollaborationCopy>({ en: COLLABORATION_EN, id: COLLABORATION_ID })
 
 /** A spotlight falling on a stage. */
 const stage = html`<svg class="collab-art" viewBox="0 0 120 120" aria-hidden="true">
@@ -77,7 +122,7 @@ ${v.art === 'stage' ? stage : mic}
 <p class="collab-kind">${v.kind}</p>
 <h3>${v.title}</h3>
 <p class="collab-text">${v.text}</p>
-<p class="collab-label">Topics I often bring</p>
+<p class="collab-label">${c.topicsLabel}</p>
 <ul class="collab-topics">
 ${lines(v.topics.map((t) => html`<li>${t}</li>`))}
 </ul>

@@ -6,6 +6,8 @@ import { head } from './sections/head'
 import { header } from './sections/header'
 import { footer } from './sections/voice'
 import type { Image, SiteContent } from './types'
+import { JOURNEY_ID } from './id/journey'
+import { lang, local, localized } from './lang'
 import { HELP_PATH, JOURNEY_PATH, SITE_URL } from './urls'
 
 /**
@@ -14,7 +16,7 @@ import { HELP_PATH, JOURNEY_PATH, SITE_URL } from './urls'
  */
 type Step = { title: string; text: string; photo?: Image; caption?: string }
 
-export const JOURNEY = {
+const JOURNEY_EN = {
   title: 'My Journey | Sunil Tolani, The Clarity Architect',
   description:
     'Twenty-five years of building systems, and the people inside them: Sunil Tolani’s road from systems architecture and technology leadership to coaching, books, the stage, podcasts and Satori Triveka.',
@@ -87,7 +89,12 @@ export const JOURNEY = {
     primary: 'Tell me what’s going on',
     secondary: 'See how I can help',
   },
+  /** the page's name in the breadcrumb, and the words in the heading that never break over two lines */
+  ui: { breadcrumb: 'My Journey', nowrap: 'Twenty-five' },
 }
+export type JourneyCopy = typeof JOURNEY_EN
+/** The My Journey copy in the language of the page being built. */
+export const JOURNEY = localized<JourneyCopy>({ en: JOURNEY_EN, id: JOURNEY_ID })
 
 /** Line icons for the four kinds of experience, drawn on a 24 by 24 grid. */
 const ICONS: Record<string, string> = {
@@ -110,16 +117,16 @@ ${s.photo && html`<figure class="j-photo">${photo(s.photo)}${s.caption && html`<
 </li>`
 
 function data(c: SiteContent): object {
-  const url = `${SITE_URL}${JOURNEY_PATH}`
+  const url = `${SITE_URL}${local(JOURNEY_PATH)}`
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'ProfilePage', '@id': `${url}#webpage`, url, name: JOURNEY.title, description: JOURNEY.description, inLanguage: 'en',
+        '@type': 'ProfilePage', '@id': `${url}#webpage`, url, name: JOURNEY.title, description: JOURNEY.description, inLanguage: lang(),
         isPartOf: { '@id': `${SITE_URL}/#website` }, mainEntity: { '@id': `${SITE_URL}/#person` }, dateModified: c.modified,
         breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
-          { '@type': 'ListItem', position: 1, name: c.home.name, item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'My Journey', item: url },
+          { '@type': 'ListItem', position: 1, name: c.home.name, item: `${SITE_URL}${local('/')}` },
+          { '@type': 'ListItem', position: 2, name: JOURNEY.ui.breadcrumb, item: url },
         ] },
       },
     ],
@@ -132,7 +139,7 @@ export function renderJourney(content: SiteContent): string {
   const titles = [...j.before, ...j.after].map((s) => s.title)
   const before = j.before.length
   return `<!DOCTYPE html>
-${toString(html`<html lang="en" data-whatsapp="${content.site.whatsapp}" class="home-v2 journey-page">
+${toString(html`<html lang="${lang()}" data-whatsapp="${content.site.whatsapp}" class="home-v2 journey-page">
 ${head(content, { title: j.title, description: j.description, path: JOURNEY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/journey.css?v=1'] })}
 <body>
 ${header(content, JOURNEY_PATH)}
@@ -141,7 +148,7 @@ ${header(content, JOURNEY_PATH)}
 <div class="shell v2-hero-grid">
 <div class="v2-hero-text">
 <p class="v2-eyebrow">${j.eyebrow}</p>
-<h1>${raw(emphasis(j.heading).__raw.replace('Twenty-five', '<span class="j-nowrap">Twenty-five</span>'))}</h1>
+<h1>${raw(emphasis(j.heading).__raw.replace(j.ui.nowrap, `<span class="j-nowrap">${esc(j.ui.nowrap)}</span>`))}</h1>
 <p class="v2-hero-body">${j.intro}</p>
 <p class="v2-hero-proof">${lines(j.roles.map((r) => html`<span>${r}</span>`))}</p>
 </div>
@@ -211,14 +218,14 @@ ${lines(j.certs.items.map((c, i) => html`<li class="j-cert" data-reveal style="-
 <h2 id="close-h">${emphasis(j.close.heading)}</h2>
 <p>${j.close.body}</p>
 <p><a class="btn btn-paper" href="#consult" data-open="consult">${j.close.primary}</a></p>
-<p class="v2-close-links"><a href="${HELP_PATH}">${j.close.secondary}</a></p>
+<p class="v2-close-links"><a href="${local(HELP_PATH)}">${j.close.secondary}</a></p>
 </div>
 </div>
 </section>
 </main>
 ${footer(content)}
 ${engageDialog(content)}
-<script src="/script.js?v=19"></script>
+<script src="/script.js?v=20"></script>
 </body>
 </html>`)}
 `
