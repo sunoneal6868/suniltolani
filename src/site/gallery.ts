@@ -114,7 +114,7 @@ export const GALLERY: Group[] = [
       { file: '2017-festival-entrepreneur-indonesia', kind: 'flyer', title: 'Festival Entrepreneur Indonesia #2, Kuta, Bali', detail: w('Speaker, Opportunities vs Possibilities, 17 to 19 November 2017', 'Pembicara, Opportunities vs Possibilities, 17 sampai 19 November 2017') },
       { file: '2017-localstartupfest-2', kind: 'flyer', title: 'LocalStartupFest 2.0, Kuningan City', detail: w('Speaker, Co-Founder and CEO at iDAFF, 18 and 19 October 2017', 'Pembicara, Co-Founder dan CEO iDAFF, 18 dan 19 Oktober 2017') },
       { file: '2017-localstartupfest-speakers', kind: 'flyer', title: 'LocalStartupFest', detail: w('Speaker, Chairman of Agrotech ATSINDO, October 2017', 'Pembicara, Chairman of Agrotech ATSINDO, Oktober 2017') },
-      { file: '2017-atsindo-launching', kind: 'flyer', title: 'Launch of ATSINDO, the Association of Technology Startup Indonesia', detail: w('Moderator, Head of Agro Tech ATSINDO, 10 March 2017', 'Moderator, Kabid Agro Tech ATSINDO, 10 Maret 2017') },
+      { file: '2017-atsindo-launching', kind: 'flyer', title: 'ATSINDO Launching, Association of Technology Startup Indonesia', detail: w('Moderator, Head of Agro Tech ATSINDO, 10 March 2017', 'Moderator, Kabid Agro Tech ATSINDO, 10 Maret 2017') },
     ],
   },
   {
@@ -125,7 +125,7 @@ export const GALLERY: Group[] = [
     year: '2015',
     shots: [
       { file: '2015-hipmi-jaya-entrepreneur-series', kind: 'flyer', title: 'HIPMI Jaya Entrepreneur Series: Business Growth Hacked', detail: w('Speaker, Paramadina Graduate School, 9 September 2015', 'Pembicara, Paramadina Graduate School, 9 September 2015') },
-      { file: '2015-8-cara-mudah-sikapi-pajak', kind: 'flyer', title: 'Seminar and Talkshow: 8 Cara Mudah Sikapi Pajak', detail: w('Moderator, Founder UKMPintar.com, 10 June 2015', 'Moderator, Founder UKMPintar.com, 10 Juni 2015') },
+      { file: '2015-8-cara-mudah-sikapi-pajak', kind: 'flyer', title: 'Seminar & Talkshow: 8 Cara Mudah Sikapi Pajak', detail: w('Moderator, Founder UKMPintar.com, 10 June 2015', 'Moderator, Founder UKMPintar.com, 10 Juni 2015') },
     ],
   },
   {
@@ -212,7 +212,7 @@ export function renderGallery(content: SiteContent): string {
   let first = true
   return `<!DOCTYPE html>
 ${toString(html`<html lang="${lang()}" data-whatsapp="${content.site.whatsapp}" class="home-v2 gallery-page">
-${head(content, { title: g.title, description: g.description, path: GALLERY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/gallery.css?v=1'] })}
+${head(content, { title: g.title, description: g.description, path: GALLERY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/gallery.css?v=2'] })}
 <body>
 ${header(content, GALLERY_PATH)}
 <main id="main">
@@ -228,7 +228,7 @@ ${header(content, GALLERY_PATH)}
 <section class="g-body" aria-labelledby="top">
 <div class="shell">
 ${lines(GALLERY.map((group) => html`<div class="g-year" id="${anchor(group)}">
-<h2 class="g-year-label">${group.year ?? g.undated}</h2>
+<h2 class="g-year-label${group.year ? '' : ' g-year-label-words'}">${group.year ?? g.undated}</h2>
 <ul class="g-grid">
 ${lines(group.shots.map((s) => { const t = tile(s, first); first = false; return t }))}
 </ul>

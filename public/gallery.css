@@ -10,8 +10,9 @@
 .g-jump a:hover, .g-jump a:focus-visible { border-color: var(--wine); color: var(--wine); }
 
 .g-body { padding: clamp(1rem, 2vw, 2rem) 0 var(--gap); background: var(--paper); }
-.g-year { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.5rem; padding: clamp(1.5rem, 3vw, 2.25rem) 0; border-top: 1px solid var(--line-dark); scroll-margin-top: 5.5rem; }
-.g-year-label { position: sticky; top: 6.5rem; align-self: start; font: 300 clamp(2.2rem, 3.6vw, 3.2rem)/1 var(--display); letter-spacing: -.02em; color: var(--wine); }
+.g-year { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.5rem; padding: clamp(1.5rem, 3vw, 2.25rem) 0; border-top: 1px solid var(--line-dark); scroll-margin-top: 5.5rem; }
+.g-year-label { position: sticky; top: 6.5rem; align-self: start; font: 300 clamp(2rem, 3.2vw, 2.9rem)/1 var(--display); letter-spacing: -.02em; color: var(--wine); }
+.g-year-label-words { font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.1; }
 .g-grid { --h: 12.5rem; display: flex; flex-wrap: wrap; gap: .6rem; }
 .g-grid::after { content: ""; flex: 999999 1 0; }
 .g-grid > li { flex: calc(var(--r) * 1000) 1 calc(var(--r) * var(--h)); min-width: 0; }
