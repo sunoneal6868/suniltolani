@@ -5,6 +5,8 @@ import { head } from './sections/head'
 import { header } from './sections/header'
 import { footer } from './sections/voice'
 import type { SiteContent } from './types'
+import { HELP_ID } from './id/help'
+import { lang, local, localized } from './lang'
 import { HELP_PATH, SITE_URL } from './urls'
 
 /**
@@ -30,7 +32,7 @@ const BOLD_FONT = 'https://api.fontshare.com/v2/css?f[]=boska@700,701&display=sw
 
 type Area = { id: string; number: string; title: string; opener: string; guide?: string; services: Service[] }
 
-export const HELP = {
+const HELP_EN = {
   title: 'How Can I Help? Sunil Tolani',
   description:
     'Life coaching, counseling and hypnotherapy for individuals. Business coaching, consulting, advisory (Fractional CEO) and corporate training for companies. Invitations to speak or to be a podcast guest. And who you can introduce to Sunil Tolani.',
@@ -98,6 +100,8 @@ export const HELP = {
     opener: 'I look at every challenge through two lenses: the person and the system.',
     text: 'Some challenges sit inside you. Some sit inside your business. Most sit in both. Pick the area that fits where you are right now.',
     lenses: ['The person', 'The system', 'Most challenges live here'],
+    /** the words in the middle of the drawing, one line each */
+    lensMid: ['Most challenges', 'live here'],
   },
   areas: [
     {
@@ -191,27 +195,39 @@ export const HELP = {
     whatsapp: 'Share your challenge on WhatsApp',
     message: 'Hi Sunil, I found you through the How Can I Help page. Here is what I’m stuck on:',
   },
+  /** small words around the page */
+  ui: {
+    eyebrow: 'Sunil Tolani',
+    pathsLabel: 'Where to start',
+    areasLabel: 'Areas I help with',
+    startWith: 'Start with',
+    breadcrumb: 'How Can I Help',
+    servicesBy: 'Services by',
+  },
 }
+export type HelpCopy = typeof HELP_EN
+/** The How Can I Help copy in the language of the page being built. */
+export const HELP = localized<HelpCopy>({ en: HELP_EN, id: HELP_ID })
 
 const wa = (number: string, text: string) => `https://wa.me/${encodeURIComponent(number)}?text=${encodeURIComponent(text)}`
 
 /** What search engines read: the page, and each service as an offer by Sunil. */
 function data(c: SiteContent): object {
-  const url = `${SITE_URL}${HELP_PATH}`
+  const url = `${SITE_URL}${local(HELP_PATH)}`
   const person = { '@id': `${SITE_URL}/#person` }
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'WebPage', '@id': `${url}#webpage`, url, name: HELP.title, description: HELP.description, inLanguage: 'en',
+        '@type': 'WebPage', '@id': `${url}#webpage`, url, name: HELP.title, description: HELP.description, inLanguage: lang(),
         isPartOf: { '@id': `${SITE_URL}/#website` }, about: person, dateModified: c.modified,
         breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
-          { '@type': 'ListItem', position: 1, name: c.home.name, item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'How Can I Help', item: url },
+          { '@type': 'ListItem', position: 1, name: c.home.name, item: `${SITE_URL}${local('/')}` },
+          { '@type': 'ListItem', position: 2, name: HELP.ui.breadcrumb, item: url },
         ] },
       },
       {
-        '@type': 'OfferCatalog', '@id': `${url}#services`, name: `Services by ${c.home.name}`,
+        '@type': 'OfferCatalog', '@id': `${url}#services`, name: `${HELP.ui.servicesBy} ${c.home.name}`,
         itemListElement: HELP.areas.map((area) => ({
           '@type': 'OfferCatalog', name: area.title,
           itemListElement: area.services.map((s) => ({
@@ -225,7 +241,7 @@ function data(c: SiteContent): object {
 }
 
 /** Two circles that meet in the middle: the person, the system, and where most challenges live. */
-export const lenses = (labels: string[]): Raw => html`<svg class="lens-art" viewBox="0 0 640 360" role="img" aria-label="${labels[0]} and ${labels[1].toLowerCase()} overlap. ${labels[2]}.">
+export const lenses = (labels: string[]): Raw => html`<svg class="lens-art" viewBox="0 0 640 360" role="img" aria-label="${labels[0]} ${lang() === 'id' ? 'dan' : 'and'} ${labels[1].toLowerCase()} ${lang() === 'id' ? 'saling beririsan' : 'overlap'}. ${labels[2]}.">
 <defs>
 <clipPath id="lens-a"><circle cx="250" cy="180" r="150" /></clipPath>
 <radialGradient id="lens-glow"><stop offset="0" stop-color="#BDA784" stop-opacity=".55" /><stop offset="1" stop-color="#BDA784" stop-opacity="0" /></radialGradient>
@@ -238,8 +254,8 @@ export const lenses = (labels: string[]): Raw => html`<svg class="lens-art" view
 <g class="lens-orbit lens-orbit-2"><circle cx="390" cy="330" r="5" /></g>
 <text class="lens-label" x="170" y="185" text-anchor="middle">${labels[0]}</text>
 <text class="lens-label" x="470" y="185" text-anchor="middle">${labels[1]}</text>
-<text class="lens-mid" x="320" y="176" text-anchor="middle">Most challenges</text>
-<text class="lens-mid" x="320" y="198" text-anchor="middle">live here</text>
+<text class="lens-mid" x="320" y="176" text-anchor="middle">${HELP.help.lensMid[0]}</text>
+<text class="lens-mid" x="320" y="198" text-anchor="middle">${HELP.help.lensMid[1]}</text>
 </svg>`
 
 const service = (s: Service, i: number): Raw => html`<li class="svc" id="${s.id}" data-reveal style="--i:${i}">
@@ -251,13 +267,13 @@ const service = (s: Service, i: number): Raw => html`<li class="svc" id="${s.id}
 ${s.points.length > 0 && html`<ul class="svc-points">
 ${lines(s.points.map((p) => html`<li>${emphasis(p)}</li>`))}
 </ul>`}
-${s.areas && html`<p class="svc-label">Areas I help with</p>
+${s.areas && html`<p class="svc-label">${HELP.ui.areasLabel}</p>
 <ul class="svc-areas">
 ${lines(s.areas.map((a) => html`<li>${a}</li>`))}
 </ul>`}
 ${s.note && html`<p class="svc-note">${emphasis(s.note)}</p>`}
 ${s.outcome && html`<p class="svc-outcome">${emphasis(s.outcome)}</p>`}
-<a class="svc-go" href="#${s.form.open}" data-open="${s.form.open}"${s.form.area ? html` data-area="${s.form.area}"` : ''}${s.form.format ? html` data-format="${s.form.format}"` : ''}>Start with ${s.title.replace(/ \(.*\)$/, '')}</a>
+<a class="svc-go" href="#${s.form.open}" data-open="${s.form.open}"${s.form.area ? html` data-area="${s.form.area}"` : ''}${s.form.format ? html` data-format="${s.form.format}"` : ''}>${HELP.ui.startWith} ${s.title.replace(/ \(.*\)$/, '')}</a>
 </article>
 </li>`
 
@@ -280,7 +296,7 @@ export function renderHelp(content: SiteContent): string {
   const number = content.site.whatsapp
   const marquee = HELP.areas.flatMap((a) => a.services.map((s) => s.title))
   return `<!DOCTYPE html>
-${html`<html lang="en" data-whatsapp="${number}" class="help-page">
+${html`<html lang="${lang()}" data-whatsapp="${number}" class="help-page">
 ${head(content, { title: HELP.title, description: HELP.description, path: HELP_PATH, data: data(content), styles: [BOLD_FONT, '/help.css?v=6'] })}
 <body>
 ${header(content, HELP_PATH)}
@@ -288,10 +304,10 @@ ${header(content, HELP_PATH)}
 <section class="hh" id="top">
 <div class="hh-art" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="shell hh-inner">
-<p class="hh-eyebrow">Sunil Tolani</p>
+<p class="hh-eyebrow">${HELP.ui.eyebrow}</p>
 <h1 class="hh-title">${raw(HELP.heroTitle.map((line) => `<span class="line"><span>${emphasis(line).__raw}</span></span>`).join(' '))}</h1>
 <p class="hh-line"><em>${HELP.heroLine}</em></p>
-<nav class="hh-paths" aria-label="Where to start">
+<nav class="hh-paths" aria-label="${HELP.ui.pathsLabel}">
 ${lines(HELP.paths.map((p, i) => html`<a class="hh-path" href="${p.href}"><span class="hh-path-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="hh-path-kicker">${p.kicker}</span><b>${p.title}</b><span class="hh-path-text">${p.text}</span><span class="hh-path-go">${p.go}</span></a>`))}
 </nav>
 <p class="hh-more">${HELP.stage.lead} <a href="${HELP.stage.href}">${HELP.stage.go}</a><span aria-hidden="true">·</span>${HELP.referLink.lead} <a href="${HELP.referLink.href}">${HELP.referLink.go}</a></p>
@@ -367,9 +383,9 @@ ${lines(refer.phrases.map((p, i) => html`<li style="--i:${i}"><svg class="refer-
 </main>
 ${footer(content)}
 ${engageDialog(content)}
-<script src="/script.js?v=19"></script>
+<script src="/script.js?v=20"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
-<script src="/smooth.js?v=3"></script>
+<script src="/smooth.js?v=4"></script>
 <script src="/help.js?v=3"></script>
 </body>
 </html>`.__raw}

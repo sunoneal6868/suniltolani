@@ -613,3 +613,16 @@ img.cut-soft, .profile-photo img.cut-soft, .media figure img.cut-soft, .poster-p
 @media (max-width: 1040px) { .hteaser-head, .hteaser-areas { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .hteaser-more .btn { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .hteaser::before { animation: none; } }
+
+/* EN | ID: the same page in the other language, at the end of the top bar */
+.lang-switch { display: flex; align-items: center; gap: .1rem; margin-left: 1.6rem; font-size: .78rem; font-weight: 600; letter-spacing: .08em; }
+.lang-switch a { padding: .35rem .4rem; text-decoration: none; opacity: .55; transition: opacity .2s; }
+.lang-switch a:hover { opacity: 1; }
+.lang-switch a[aria-current] { opacity: 1; text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
+.lang-switch span { opacity: .35; }
+.nav nav + .lang-switch { margin-left: 1.25rem; }
+@media (min-width: 1041px) and (max-width: 1320px) { .nav nav { gap: 1.1rem; } .nav nav a { font-size: .9rem; } }
+@media (max-width: 1040px) {
+  .lang-switch, .nav nav + .lang-switch { margin-left: auto; margin-right: .5rem; }
+  .nav nav { order: 3; }
+}

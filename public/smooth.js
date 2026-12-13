@@ -57,9 +57,10 @@
     ring.append(label);
     document.body.append(ring);
 
+    const id = document.documentElement.lang === "id";
     const cards = [
-      [".poster", "Play"],
-      [".feature figure a, .ventures li a, .shelf li a, .essays a, .press a", "View"],
+      [".poster", id ? "Putar" : "Play"],
+      [".feature figure a, .ventures li a, .shelf li a, .essays a, .press a", id ? "Lihat" : "View"],
     ];
     const update = (node) => {
       if (!node || !node.closest) return;

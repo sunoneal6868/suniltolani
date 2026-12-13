@@ -1,13 +1,33 @@
 import { html, type Raw } from '../html'
+import { tr } from '../id/studio'
+import { LANGS, lang, local, localized } from '../lang'
 import type { SiteContent } from '../types'
 import { HELP_PATH, JOURNEY_PATH } from '../urls'
 import { shown } from './visibility'
+
+const WORDS = localized({
+  en: { help: 'How Can I Help', journey: 'My Journey', skip: 'Skip to content', menu: 'Menu', main: 'Main', language: 'Language' },
+  id: { help: 'Cara Saya Membantu', journey: 'Perjalanan Saya', skip: 'Langsung ke isi', menu: 'Menu', main: 'Utama', language: 'Bahasa' },
+})
 
 /** The menu link to the How Can I Help page, added after the Studio's links unless the Studio has it already. */
 export const HELP_LINK = { label: 'How Can I Help', href: HELP_PATH }
 /** The menu link to the My Journey page, added the same way, before How Can I Help. */
 export const JOURNEY_LINK = { label: 'My Journey', href: JOURNEY_PATH }
 const PAGES = [JOURNEY_LINK, HELP_LINK]
+const pageLabel = (href: string, label: string) =>
+  lang() === 'en' ? label : href === HELP_PATH ? WORDS.help : href === JOURNEY_PATH ? WORDS.journey : tr(label)
+
+/**
+ * EN | ID: the same page in the other language. The script remembers the choice for the next visit.
+ * `at` is the page's English path; the home page has none.
+ */
+export function languageSwitch(at = '/'): Raw {
+  return html`<div class="lang-switch" role="group" aria-label="${WORDS.language}">${LANGS.map(
+    (l, i) =>
+      html`${i ? html`<span aria-hidden="true">|</span>` : ''}<a href="${local(at, l)}" hreflang="${l}" lang="${l}" data-lang="${l}"${l === lang() ? html` aria-current="true"` : ''}>${l.toUpperCase()}</a>`,
+  )}</div>`
+}
 
 /**
  * The top bar. On the home page the links jump to its sections. On another page (`at` is its path) they
@@ -15,27 +35,29 @@ const PAGES = [JOURNEY_LINK, HELP_LINK]
  */
 export function header({ home, navigation, ...content }: SiteContent, at?: string): Raw {
   const visible = shown(content)
-  const back = at ? '/' : ''
+  const back = at ? local('/') : ''
   const items = [...navigation.items, ...PAGES.filter((page) => !navigation.items.some((item) => item.href === page.href))]
   const entries = items.map((item) => {
     if (item.href === '#in-action') return html`<a href="${back}#in-action" data-in-action${visible.inAction ? '' : ' hidden'}>${item.label}</a>`
     // a link to a section with nothing in it would lead nowhere
     if ((item.href === '#books' && !visible.books) || (item.href === '#ventures' && !visible.ventures)) return null
-    if (PAGES.some((page) => page.href === item.href)) return html`<a href="${item.href}"${at === item.href ? html` aria-current="page"` : ''}>${item.label}</a>`
+    if (PAGES.some((page) => page.href === item.href))
+      return html`<a href="${local(item.href)}"${at === item.href ? html` aria-current="page"` : ''}>${pageLabel(item.href, item.label)}</a>`
     return html`<a href="${item.href.startsWith('#') ? back + item.href : '#'}">${item.label}</a>`
   })
   const cta = at
     ? html`<a href="#consult" class="nav-cta" data-open="consult">${navigation.ctaLabel}</a>`
     : html`<a href="#work" class="nav-cta">${navigation.ctaLabel}</a>`
-  return html`<a class="skip" href="#main">Skip to content</a>
+  return html`<a class="skip" href="#main">${WORDS.skip}</a>
 <div class="progress" aria-hidden="true"></div>
 <div class="peek" aria-hidden="true"><img alt="" /></div>
 <header class="nav" id="nav">
-<a href="${at ? '/' : '#top'}" class="brand">${home.name}</a>
-<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
-<nav id="menu" aria-label="Main">
+<a href="${at ? local('/') : '#top'}" class="brand">${home.name}</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">${WORDS.menu}</button>
+<nav id="menu" aria-label="${WORDS.main}">
 ${entries.filter(Boolean).map((a) => html`${a}
 `)}${cta}
 </nav>
+${languageSwitch(at)}
 </header>`
 }
