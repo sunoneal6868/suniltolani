@@ -32,7 +32,7 @@ export const HELP_ID: HelpCopy = {
   refer: {
     heading: 'Bagaimana Anda bisa *membantu saya?*',
     opener: 'Sebagian besar kerja terbaik saya berawal dari satu perkenalan yang hangat.',
-    text: 'Saat diperkenalkan oleh orang yang sudah mereka percaya, orang bisa melewati berminggu-minggu mencari dan ragu, dan saya bisa bertemu orang-orang yang paling bisa saya bantu. Kalau ada seseorang yang terlintas saat Anda membaca halaman ini, memperkenalkan kami mungkin hal paling berguna yang Anda lakukan untuknya minggu ini.',
+    text: 'Saat diperkenalkan oleh orang yang sudah mereka percaya, orang bisa melewati berminggu-minggu mencari dan ragu, dan saya bisa bertemu orang-orang yang paling bisa saya bantu. Kalau ada seseorang yang terlintas saat Anda membaca halaman ini, memperkenalkannya kepada saya mungkin hal paling berguna yang Anda lakukan untuknya minggu ini.',
     listTitle: 'Siapa yang bisa Anda perkenalkan kepada saya?',
     listText: 'Inilah orang-orang yang paling bisa saya bantu.',
     groups: [
