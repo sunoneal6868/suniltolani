@@ -1,19 +1,12 @@
-/* Gallery: the home page's language (home.css). A short hero with the years to jump to, then one row of
-   photos per year, set edge to edge at one height (each photo keeps its own shape, nothing is cut), with
-   the year beside it. A viewer opens each photo whole, with its caption. Motion stops for prefers-reduced-motion. */
+/* Gallery: the home page's language (home.css). A short hero, then one grid of photos set edge to edge
+   in rows of one height (each photo keeps its own shape, nothing is cut). A viewer opens each photo whole, with its caption. Motion stops for prefers-reduced-motion. */
 
 .g-hero { padding: clamp(8rem, 14vw, 11rem) 0 clamp(2.5rem, 5vw, 4rem); }
 .g-hero h1 { max-width: 14ch; font-size: clamp(2.9rem, 6vw, 6rem); line-height: .98; }
 .g-intro { max-width: 36rem; margin-top: 1.25rem; font-size: clamp(1.08rem, 1.4vw, 1.25rem); line-height: 1.6; color: var(--mute); }
-.g-jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
-.g-jump a { padding: .45rem .95rem; border: 1px solid var(--line-dark); border-radius: 999px; background: var(--paper); color: var(--mute); font-size: .9rem; text-decoration: none; transition: border-color .25s, color .25s, background-color .25s; }
-.g-jump a:hover, .g-jump a:focus-visible { border-color: var(--wine); color: var(--wine); }
 
-.g-body { padding: clamp(1rem, 2vw, 2rem) 0 var(--gap); background: var(--paper); }
-.g-year { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.5rem; padding: clamp(1.5rem, 3vw, 2.25rem) 0; border-top: 1px solid var(--line-dark); scroll-margin-top: 5.5rem; }
-.g-year .g-year-label { position: sticky; top: 6.5rem; align-self: start; font: 300 clamp(2rem, 3.2vw, 2.9rem)/1 var(--display); letter-spacing: -.02em; color: var(--wine); }
-.g-year .g-year-label-words { font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.1; }
-.g-grid { --h: 12.5rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.g-body { padding: clamp(1.5rem, 3vw, 2.5rem) 0 var(--gap); background: var(--paper); }
+.g-grid { --h: 14rem; display: flex; flex-wrap: wrap; gap: .6rem; }
 .g-grid::after { content: ""; flex: 999999 1 0; }
 .g-grid > li { flex: calc(var(--r) * 1000) 1 calc(var(--r) * var(--h)); min-width: 0; }
 .g-shot { position: relative; display: block; aspect-ratio: var(--r); overflow: hidden; background: var(--card); box-shadow: 0 0 0 1px var(--line-dark); }
@@ -40,13 +33,10 @@
 @keyframes g-fade { from { opacity: 0; } }
 
 @media (max-width: 1040px) {
-  .g-grid { --h: 10rem; }
+  .g-grid { --h: 11rem; }
 }
 @media (max-width: 700px) {
-  .g-year { grid-template-columns: 1fr; gap: .9rem; }
-  .g-year .g-year-label { position: static; font-size: 2rem; }
-  .g-year .g-year-label-words { font-size: 1.6rem; }
-  .g-grid { --h: 7.5rem; gap: .4rem; }
+  .g-grid { --h: 9rem; gap: .4rem; }
   .g-viewer-frame { padding: 3.75rem 1rem 5rem; }
   .g-viewer-frame img { max-height: calc(100dvh - 13rem); }
   .g-viewer-prev, .g-viewer-next { top: auto; bottom: 1rem; translate: none; }
@@ -57,7 +47,7 @@
   .g-shot-cap { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .g-shot img, .g-shot-cap, .g-jump a { transition: none; }
+  .g-shot img, .g-shot-cap { transition: none; }
   .g-shot:hover img, .g-shot:focus-visible img { transform: none; }
   .g-viewer[open] { animation: none; }
 }

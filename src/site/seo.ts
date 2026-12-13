@@ -139,7 +139,7 @@ export function llms(c: SiteContent): string {
     '',
     `[My Journey](${SITE_URL}${JOURNEY_PATH}): 25+ years, from systems architecture and technology leadership to coaching. Builder, technology leader, a turning point in 2013, then coach, author and speaker, podcast host, founder of Satori Triveka. Certified Hypnotherapist (CHt), NLP Associate Coach, Certified Life Coach, Certified Business Coach.`,
     '',
-    `[Gallery](${SITE_URL}${GALLERY_PATH}): event flyers and photos from 2013 to today, year by year, from LocalStartupFest, Festival Entrepreneur Indonesia and the Payoneer Forum Jakarta to IDMC, TOSSIDEAS and the IDX and KEIND Go Public Seminar.`,
+    `[Gallery](${SITE_URL}${GALLERY_PATH}): event flyers and photos from the stages and panels along the way, from LocalStartupFest, Festival Entrepreneur Indonesia and the Payoneer Forum Jakarta to IDMC, TOSSIDEAS and the IDX and KEIND Go Public Seminar.`,
     '',
     `Indonesian versions: ${SITE_URL}/id, ${SITE_URL}/id${HELP_PATH}, ${SITE_URL}/id${JOURNEY_PATH} and ${SITE_URL}/id${GALLERY_PATH}.`,
     '',
