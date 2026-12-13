@@ -73,3 +73,13 @@ describe('Gallery page', () => {
     expect(css.slice(css.indexOf('prefers-reduced-motion'))).toContain('.g-viewer[open]')
   })
 })
+
+describe('gallery order', () => {
+  it('puts photos with one or two others first and every flyer last', () => {
+    expect(SHOTS[0].file).toBe('gue-ogah-ribet-with-raffi')
+    const firstFlyer = SHOTS.findIndex((s) => s.kind === 'flyer')
+    expect(firstFlyer).toBeGreaterThan(0)
+    expect(SHOTS.slice(firstFlyer).every((s) => s.kind === 'flyer')).toBe(true)
+    expect(SHOTS.slice(0, 10).every((s) => s.kind === 'photo')).toBe(true)
+  })
+})

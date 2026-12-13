@@ -84,10 +84,10 @@ const ALONG = 'Along the way'
 const MM = 'IDMC x MindsetMerdeka: Udah, Gini Aja! Meet & Greet'
 
 /**
- * One grid, newest first, with no years shown (Sunil's choice on 13 December 2026): captions give the event and
- * his role only. The file names keep the year for whoever edits this list.
+ * Every shot, newest first, with no years shown (Sunil's choice on 13 December 2026): captions give the event and
+ * his role only. The file names keep the year for whoever edits this list. SHOTS below sets the order on the page.
  */
-export const SHOTS: Shot[] = [
+const ALL: Shot[] = [
   { file: '2026-bni-prestige', kind: 'photo', title: 'BNI Prestige' },
   { file: '2026-kopdar-speaking', kind: 'photo', title: KOPDAR, detail: SPEAKER },
   { file: '2026-kopdar-books', kind: 'photo', title: KOPDAR, detail: w('On the panel, with my books', 'Di panel, bersama buku saya') },
@@ -142,6 +142,33 @@ export const SHOTS: Shot[] = [
   { file: 'group-dinner', kind: 'photo', title: ALONG },
   { file: 'three-friends-mall', kind: 'photo', title: ALONG },
   { file: 'with-a-mentor', kind: 'photo', title: ALONG },
+]
+
+/** Photos of Sunil with one or two others, shown first in this order (Sunil's ask on 13 December 2026). */
+const DUO_TRIO = [
+  'gue-ogah-ribet-with-raffi',
+  'bigthinkers-guest-1',
+  'bigthinkers-guest-2',
+  'bigthinkers-guest-3',
+  'bigthinkers-guest-4',
+  '2026-idmc-selfie',
+  '2026-kopdar-with-guest',
+  'three-friends-mall',
+  'with-a-mentor',
+  'night-out',
+]
+
+const byFile = (file: string): Shot => {
+  const shot = ALL.find((s) => s.file === file)
+  if (!shot) throw new Error(`Gallery: no shot named ${file}`)
+  return shot
+}
+
+/** Page order: photos with one or two others, then the other photos, then every event flyer at the bottom. */
+export const SHOTS: Shot[] = [
+  ...DUO_TRIO.map(byFile),
+  ...ALL.filter((s) => s.kind === 'photo' && !DUO_TRIO.includes(s.file)),
+  ...ALL.filter((s) => s.kind === 'flyer'),
 ]
 
 const WORDS = {
