@@ -104,6 +104,8 @@ const SIZES: Record<string, [number, number, number, number]> = {
   'ai-boss-camp-room': [1200, 800, 560, 373],
   'ai-boss-camp-mic': [1200, 800, 560, 373],
   'ai-boss-camp-coaching': [1200, 800, 560, 373],
+  'group-warung-dinner': [1080, 842, 560, 437],
+  'cerita-untuk-indonesia': [967, 607, 560, 352],
 }
 
 const w = (en: string, id: string): Words => ({ en, id })
@@ -204,6 +206,8 @@ const ALL: Shot[] = [
   { file: 'ai-boss-camp-room', kind: 'photo', title: 'AI Boss Camp' },
   { file: 'ai-boss-camp-mic', kind: 'photo', title: 'AI Boss Camp' },
   { file: 'ai-boss-camp-coaching', kind: 'photo', title: 'AI Boss Camp' },
+  { file: 'group-warung-dinner', kind: 'photo', title: ALONG },
+  { file: 'cerita-untuk-indonesia', kind: 'photo', title: 'Cerita untuk Indonesia' },
 ]
 
 /**
@@ -218,6 +222,7 @@ const FRONT = [
   'bigthinkers-guest-4',
   'bigthinkers-guest-5',
   'bigthinkers-guest-6',
+  'cerita-untuk-indonesia',
   '2026-idmc-selfie',
   '2026-kopdar-with-guest',
   'three-friends-mall',
