@@ -55,7 +55,7 @@ export function header({ home, navigation, ...content }: SiteContent, at?: strin
 <div class="peek" aria-hidden="true"><img alt="" /></div>
 <header class="nav" id="nav">
 <a href="${at ? local('/') : '#top'}" class="brand">${home.name}</a>
-<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">${WORDS.menu}</button>
+<button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="${WORDS.menu}"><span class="burger" aria-hidden="true"><span></span><span></span><span></span></span></button>
 <nav id="menu" aria-label="${WORDS.main}">
 ${entries.filter(Boolean).map((a) => html`${a}
 `)}${cta}

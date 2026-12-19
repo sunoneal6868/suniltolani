@@ -29,7 +29,7 @@ const menuBtn = $("#menuBtn");
 const setMenu = (open) => {
   nav.classList.toggle("open", open);
   menuBtn.setAttribute("aria-expanded", String(open));
-  menuBtn.textContent = open ? WORDS.close : WORDS.menu;
+  menuBtn.setAttribute("aria-label", open ? WORDS.close : WORDS.menu);
 };
 menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
 $$("#menu a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
