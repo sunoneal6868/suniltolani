@@ -251,7 +251,7 @@ ${part.contact && contact(content.site.whatsapp)}
 </main>
 ${footer(content)}
 ${engageDialog(content)}
-<script src="/script.js?v=21"></script>
+<script src="/script.js?v=22"></script>
 </body>
 </html>`)}
 `
