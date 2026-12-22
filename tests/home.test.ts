@@ -154,6 +154,6 @@ describe('the calm home page', () => {
     const calm = css.slice(css.indexOf('prefers-reduced-motion: reduce'))
     expect(calm).toContain('.c-breath { animation: none;')
     expect(page).toContain('class="home-v2 home-calm"')
-    expect(page).toContain('calm.css?v=2')
+    expect(page).toContain('calm.css?v=3')
   })
 })

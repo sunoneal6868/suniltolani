@@ -10,7 +10,7 @@ import type { SiteContent } from './types'
 /** The home page's own styles, loaded after the shared ones. */
 export const HOME_STYLES = 'home.css?v=9'
 /** The calm layer on top: light and quiet, used on the home page only. */
-export const CALM_STYLES = 'calm.css?v=2'
+export const CALM_STYLES = 'calm.css?v=3'
 
 /** The whole public page, built on the server so search engines and assistants read every word. */
 export function renderHome(content: SiteContent): string {
