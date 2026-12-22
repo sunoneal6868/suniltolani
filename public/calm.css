@@ -9,7 +9,7 @@
   --sky: #2f6699; --sky-bg: #e6eef8;
   --sun: #96630f; --sun-bg: #fbf0db;
   --rose: #a8443e; --rose-bg: #f9e7e4;
-  --gap: clamp(5.5rem, 11vw, 10rem);
+  --gap: clamp(4.5rem, 8vw, 7rem);
   --glow: radial-gradient(circle at 28% 28%, rgba(246, 201, 168, .9), transparent 55%), radial-gradient(circle at 76% 34%, rgba(185, 211, 238, .9), transparent 55%), radial-gradient(circle at 52% 82%, rgba(191, 220, 198, .9), transparent 58%), radial-gradient(circle at 18% 74%, rgba(242, 190, 196, .75), transparent 52%);
 }
 .home-calm body { background: var(--paper); }
@@ -32,9 +32,9 @@
 .c-hero .v2-hero-body { max-width: 34rem; }
 .c-hero .v2-hero-actions { margin-top: 2.5rem; }
 .c-hero-visual { position: relative; isolation: isolate; justify-self: center; width: min(100%, 25rem); }
-.c-breath { position: absolute; z-index: -1; inset: -16% -20%; border-radius: 50%; background: var(--glow); filter: blur(34px); opacity: .85; animation: c-breathe 9s ease-in-out infinite; }
+.c-breath { position: absolute; z-index: -1; inset: -16% -20%; border-radius: 50%; background: var(--glow); filter: blur(26px); opacity: .9; animation: c-breathe 9s ease-in-out infinite; }
 .home-calm .c-hero .v2-hero-photo { margin: 0; aspect-ratio: 4 / 5; border-radius: 999px 999px 1.75rem 1.75rem; overflow: hidden; background: var(--cream); box-shadow: 0 2rem 4rem rgba(16, 15, 14, .1); }
-@keyframes c-breathe { 0%, 100% { transform: scale(.95); opacity: .7; } 50% { transform: scale(1.05); opacity: 1; } }
+@keyframes c-breathe { 0%, 100% { transform: scale(.95); opacity: .8; } 50% { transform: scale(1.06); opacity: 1; } }
 
 /* 2. Which one sounds like you: each card has its own colour */
 .home-calm .v2-situations { background: var(--paper); }
