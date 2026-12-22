@@ -53,11 +53,11 @@ describe('My Journey page', () => {
 })
 
 describe('Links to My Journey', () => {
-  it('sits in the menu on every page and under the home page hero', () => {
+  it('sits in the menu on every page and closes the home page\'s along-the-way block', () => {
     const home = renderHome(seedContent)
     expect(home).toContain('<a href="/my-journey">My Journey</a>')
     expect(renderHelp(seedContent)).toContain('<a href="/my-journey">My Journey</a>')
-    expect(home).toContain('<p class="v2-hero-journey">25+ years, from software architecture to the coaching room. <a class="v2-text-link" href="/my-journey">Read my journey</a></p>')
+    expect(home).toContain('<a class="v2-text-link" href="/my-journey">Read my journey</a>')
   })
 
   it('is in the sitemap and the summary for assistants', () => {

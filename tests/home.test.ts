@@ -10,26 +10,33 @@ const section = (id: string) => {
   return page.slice(at, page.indexOf('</section>', at))
 }
 
-describe('the redesigned home page', () => {
+describe('the calm home page', () => {
   it('reads in the order of the brief', () => {
-    const order = ['id="top"', 'id="situations"', 'id="experience"', 'id="voices"', 'id="speaking"', 'id="books"', 'id="work"']
+    const order = ['id="top"', 'id="situations"', 'id="experience"', 'id="voices"', 'id="books"', 'id="profile"', 'id="speaking"', 'id="work"']
     const at = order.map((id) => page.indexOf(id))
     for (const i of at) expect(i).toBeGreaterThan(0)
     expect([...at].sort((a, b) => a - b)).toEqual(at)
   })
 
-  it('opens with why to talk to Sunil, his proof line and two ways in, without the speaking badge', () => {
+  it('opens calmly: one line, his portrait and one button, with no achievements on the first screen', () => {
     const hero = section('top')
     expect(hero).toContain('Sunil Tolani · The Clarity Architect')
-    expect(hero).toContain('<h1>See what’s keeping you stuck. <em>Decide what to do next.</em></h1>')
-    expect(hero).toContain('<span>25+ years of experience</span>')
-    expect(hero).toContain('<span>Author of four books</span>')
-    expect(hero).toContain('<span>Co-founder and host of BigThinkersID</span>')
+    expect(hero).toContain('<h1>Slow down. <em>See clearly. Then decide.</em></h1>')
     expect(hero).toContain('href="#situations">Find the right support</a>')
-    expect(hero).toContain('data-open="speak">Invite me to speak</a>')
+    expect(hero.match(/<a /g)).toHaveLength(1)
     expect(hero).toContain('assets/portrait.jpg')
-    expect(hero).not.toContain('class="badge"')
+    for (const loud of ['25+', 'four books', 'BigThinkersID', 'v2-orbits', 'v2-badge']) expect(hero).not.toContain(loud)
     expect(hero.indexOf('<h1>')).toBeLessThan(hero.indexOf('v2-hero-photo'))
+  })
+
+  it('keeps the top bar to four links and one way to talk, and lists everything else in the footer', () => {
+    const bar = page.slice(page.indexOf('<nav id="menu"'), page.indexOf('</nav>', page.indexOf('<nav id="menu"')))
+    expect(bar.match(/<a /g)).toHaveLength(5)
+    for (const link of ['href="#profile">About</a>', 'href="/how-can-i-help">How I Help</a>', 'href="#books">Ideas</a>', 'href="/my-journey">Journey</a>', 'class="nav-cta">'])
+      expect(bar).toContain(link)
+    const foot = page.slice(page.indexOf('class="footer-menu"'), page.indexOf('</nav>', page.indexOf('class="footer-menu"')))
+    for (const link of ['<a href="#experience">Fields</a>', '<a href="#writing">Writing</a>', '<a href="/gallery">Gallery</a>', '<a href="/how-can-i-help">How Can I Help</a>'])
+      expect(foot).toContain(link)
   })
 
   it('lets each situation card fill the form with its sentence and leave the service unchosen', () => {
@@ -60,24 +67,34 @@ describe('the redesigned home page', () => {
     expect(proof).toContain(seedContent.links.voices.url)
   })
 
-  it('separates speaking, podcast guesting and BigThinkersID partnerships', () => {
+  it('separates speaking, podcast guesting and BigThinkersID partnerships, with three moments from the room', () => {
     const stage = section('speaking')
     expect(stage).toContain('class="btn btn-wine" href="#speak" data-open="speak">Invite Sunil to speak</a>')
     expect(stage).toContain('data-format="Podcast or media" data-dialog-title="Invite me as a podcast guest"')
     expect(stage).toContain('data-open="collaborate" data-type="BigThinkersID brand partnership">Partner with BigThinkersID</a>')
     expect(stage).toContain('assets/sunil-speaking.webp')
+    expect(stage.match(/<li data-reveal/g)).toHaveLength(3)
     expect(section('books')).toContain('assets/bigthinkers-solo.jpg')
     expect(page).toContain('<option>Podcast or media</option>')
     expect(page).toContain('<option>BigThinkersID brand partnership</option>')
   })
 
-  it('puts Udah, Gini Aja! first and keeps the profile, certifications, press and ventures under the shelf', () => {
+  it('puts Udah, Gini Aja! first on the shelf, with the essays and conversations beside it', () => {
     const shelf = section('books')
     expect(shelf.indexOf('Udah, Gini Aja!')).toBeLessThan(shelf.indexOf('Udah, Tenang Aja!'))
-    for (const id of ['book-shelf', 'writing', 'media', 'profile', 'ventures']) expect(shelf).toContain(`id="${id}"`)
-    expect(shelf).toContain(seedContent.profile.certifications)
-    for (const name of ['Satori Triveka', 'Sukha Tumuwuh', 'KinerjaTim', 'Media Indonesia']) expect(shelf).toContain(name)
+    for (const id of ['book-shelf', 'writing', 'media']) expect(shelf).toContain(`id="${id}"`)
     for (const label of ['Explore the books', 'Read the essays', 'Watch BigThinkersID', 'Listen to Mindset Merdeka']) expect(shelf).toContain(label)
+  })
+
+  it('gathers what he has built in one block lower down: facts, roles, profile, press and ventures', () => {
+    const along = section('profile')
+    for (const fact of ['<b>25+</b>', '<b>4</b>', '<b class="c-word">BigThinkersID</b>', '<b>2013</b>']) expect(along).toContain(fact)
+    for (const role of ['Life Coach', 'Business Coach', 'AI Enabler', 'Podcast Host', 'Author', 'Speaker']) expect(along).toContain(`<li>${role}</li>`)
+    expect(along).toContain(seedContent.profile.certifications)
+    expect(along).toContain('id="ventures"')
+    for (const name of ['Satori Triveka', 'Sukha Tumuwuh', 'KinerjaTim', 'Media Indonesia']) expect(along).toContain(name)
+    expect(along).toContain('href="/my-journey">Read my journey</a>')
+    expect(along).toContain('href="/gallery">See the gallery</a>')
   })
 
   it('closes with one main button and two quiet links', () => {
@@ -105,7 +122,7 @@ describe('the redesigned home page', () => {
     expect(page).not.toContain('smooth.js')
     expect(page).not.toContain('data-scramble')
     expect(page).not.toContain('class="line"')
-    const own = readFileSync('src/site/home.ts', 'utf8') + readFileSync('public/home.css', 'utf8')
+    const own = readFileSync('src/site/home.ts', 'utf8') + readFileSync('public/home.css', 'utf8') + readFileSync('public/calm.css', 'utf8')
     expect(own).not.toContain('—')
     const css = readFileSync('public/home.css', 'utf8')
     expect(css).toContain('prefers-reduced-motion: reduce')
@@ -113,7 +130,7 @@ describe('the redesigned home page', () => {
   })
 
   it('shows the media, essay, press and venture links as rows with an icon and an arrow', () => {
-    const shelf = section('books')
+    const shelf = section('books') + section('profile')
     for (const id of ['media', 'writing', 'ventures']) {
       const part = shelf.slice(shelf.indexOf(`id="${id}"`))
       expect(part.slice(0, part.indexOf('</ul>'))).toContain('class="v2-row"')
@@ -128,18 +145,15 @@ describe('the redesigned home page', () => {
     }
   })
 
-  it('carries The Clarity Architect and his roles in a moving band that stops for reduced motion', () => {
-    const at = page.indexOf('class="v2-kinetic"')
-    expect(at).toBeGreaterThan(page.indexOf('id="top"'))
-    expect(at).toBeLessThan(page.indexOf('id="situations"'))
-    const band = page.slice(at, page.indexOf('</section>', at))
-    expect(band).toContain('The Clarity Architect')
-    for (const role of ['Life Coach', 'Business Coach', 'AI Enabler', 'Podcast Host']) expect(band).toContain(role)
-    expect(band).toContain('class="sr-only"')
-    const css = readFileSync('public/home.css', 'utf8')
+  it('moves nothing on its own except one slow breath, which stops for reduced motion', () => {
+    for (const busy of ['v2-kinetic', 'v2-ribbon', 'v2-ticker', 'v2-orbits', 'v2-badge']) expect(page).not.toContain(busy)
+    expect(page.match(/class="c-breath"/g)).toHaveLength(1)
+    const css = readFileSync('public/calm.css', 'utf8')
+    expect(css.match(/animation: c-/g)).toHaveLength(1)
+    expect(css).toContain('.home-calm .lens-pulse, .home-calm .lens-orbit { animation: none; }')
     const calm = css.slice(css.indexOf('prefers-reduced-motion: reduce'))
-    expect(calm).toContain('.v2-ribbon p')
-    expect(calm).toContain('.v2-ticker p')
-    expect(calm).toContain('.v2-badge')
+    expect(calm).toContain('.c-breath { animation: none;')
+    expect(page).toContain('class="home-v2 home-calm"')
+    expect(page).toContain('calm.css?v=3')
   })
 })

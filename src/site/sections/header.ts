@@ -6,8 +6,14 @@ import { GALLERY_PATH, HELP_PATH, JOURNEY_PATH } from '../urls'
 import { shown } from './visibility'
 
 const WORDS = localized({
-  en: { help: 'How Can I Help', journey: 'My Journey', gallery: 'Gallery', skip: 'Skip to content', menu: 'Menu', main: 'Main', language: 'Language' },
-  id: { help: 'Cara Saya Membantu', journey: 'Perjalanan Saya', gallery: 'Galeri', skip: 'Langsung ke isi', menu: 'Menu', main: 'Utama', language: 'Bahasa' },
+  en: {
+    help: 'How Can I Help', journey: 'My Journey', gallery: 'Gallery', skip: 'Skip to content', menu: 'Menu', main: 'Main', language: 'Language',
+    about: 'About', howIHelp: 'How I Help', ideas: 'Ideas', journeyShort: 'Journey', more: 'More on this site',
+  },
+  id: {
+    help: 'Cara Saya Membantu', journey: 'Perjalanan Saya', gallery: 'Galeri', skip: 'Langsung ke isi', menu: 'Menu', main: 'Utama', language: 'Bahasa',
+    about: 'Tentang', howIHelp: 'Cara Saya Membantu', ideas: 'Gagasan', journeyShort: 'Perjalanan', more: 'Lainnya di situs ini',
+  },
 })
 
 /** The menu link to the How Can I Help page, added after the Studio's links unless the Studio has it already. */
@@ -32,21 +38,40 @@ export function languageSwitch(at = '/'): Raw {
 }
 
 /**
- * The top bar. On the home page the links jump to its sections. On another page (`at` is its path) they
- * lead back to those sections on the home page, and the call to action opens the form on the spot.
+ * Every link of the Studio's menu, plus My Journey, Gallery and How Can I Help. The footer carries them all,
+ * so the top bar can stay short. On another page (`at` is its path) the section links lead back to the home page.
  */
-export function header({ home, navigation, ...content }: SiteContent, at?: string): Raw {
+export function menuLinks({ navigation, ...content }: SiteContent, at?: string): Raw[] {
   const visible = shown(content)
   const back = at ? local('/') : ''
   const items = [...navigation.items, ...PAGES.filter((page) => !navigation.items.some((item) => item.href === page.href))]
-  const entries = items.map((item) => {
-    if (item.href === '#in-action') return html`<a href="${back}#in-action" data-in-action${visible.inAction ? '' : ' hidden'}>${item.label}</a>`
-    // a link to a section with nothing in it would lead nowhere
-    if ((item.href === '#books' && !visible.books) || (item.href === '#ventures' && !visible.ventures)) return null
-    if (PAGES.some((page) => page.href === item.href))
-      return html`<a href="${local(item.href)}"${at === item.href ? html` aria-current="page"` : ''}>${pageLabel(item.href, item.label)}</a>`
-    return html`<a href="${item.href.startsWith('#') ? back + item.href : '#'}">${item.label}</a>`
-  })
+  return items
+    .map((item) => {
+      if (item.href === '#in-action') return html`<a href="${back}#in-action" data-in-action${visible.inAction ? '' : ' hidden'}>${item.label}</a>`
+      // a link to a section with nothing in it would lead nowhere
+      if ((item.href === '#books' && !visible.books) || (item.href === '#ventures' && !visible.ventures)) return null
+      if (PAGES.some((page) => page.href === item.href))
+        return html`<a href="${local(item.href)}"${at === item.href ? html` aria-current="page"` : ''}>${pageLabel(item.href, item.label)}</a>`
+      return html`<a href="${item.href.startsWith('#') ? back + item.href : '#'}">${item.label}</a>`
+    })
+    .filter((a): a is Raw => Boolean(a))
+}
+
+/**
+ * The top bar: four calm links and one way to talk. On the home page the section links jump down the page.
+ * On another page (`at` is its path) they lead back to those sections, and the call to action opens the form on the spot.
+ */
+export function header(content: SiteContent, at?: string): Raw {
+  const { home, navigation } = content
+  const visible = shown(content)
+  const back = at ? local('/') : ''
+  const page = (href: string, label: string) => html`<a href="${local(href)}"${at === href ? html` aria-current="page"` : ''}>${label}</a>`
+  const entries = [
+    html`<a href="${back}#profile">${WORDS.about}</a>`,
+    page(HELP_PATH, WORDS.howIHelp),
+    html`<a href="${back}#${visible.books ? 'books' : 'shelf'}">${WORDS.ideas}</a>`,
+    page(JOURNEY_PATH, WORDS.journeyShort),
+  ]
   const cta = at
     ? html`<a href="#consult" class="nav-cta" data-open="consult">${navigation.ctaLabel}</a>`
     : html`<a href="#work" class="nav-cta">${navigation.ctaLabel}</a>`
@@ -57,9 +82,15 @@ export function header({ home, navigation, ...content }: SiteContent, at?: strin
 <a href="${at ? local('/') : '#top'}" class="brand">${home.name}</a>
 <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="${WORDS.menu}"><span class="burger" aria-hidden="true"><span></span><span></span><span></span></span></button>
 <nav id="menu" aria-label="${WORDS.main}">
-${entries.filter(Boolean).map((a) => html`${a}
+${entries.map((a) => html`${a}
 `)}${cta}
 </nav>
 ${languageSwitch(at)}
 </header>`
 }
+
+/** The footer's list of every page and section, under the line and above the socials. */
+export const footerMenu = (content: SiteContent, at?: string): Raw =>
+  html`<nav class="footer-menu" aria-label="${WORDS.more}">
+${menuLinks(content, at).map((a) => html`${a}
+`)}</nav>`

@@ -365,7 +365,7 @@ ${lines(SHOTS.map((s, i) => tile(s, i === 0)))}
 </div>
 </section>
 </main>
-${footer(content)}
+${footer(content, GALLERY_PATH)}
 ${engageDialog(content)}
 <dialog class="g-viewer" id="viewer" aria-label="${g.viewer}" data-of="${g.of}">
 <figure class="g-viewer-frame">

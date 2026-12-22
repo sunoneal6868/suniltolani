@@ -381,7 +381,7 @@ ${lines(refer.phrases.map((p, i) => html`<li style="--i:${i}"><svg class="refer-
 </div>
 </section>
 </main>
-${footer(content)}
+${footer(content, HELP_PATH)}
 ${engageDialog(content)}
 <script src="/script.js?v=22"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>

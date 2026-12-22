@@ -3,6 +3,7 @@ import { picture } from '../picture'
 import { playlistUrl, showUrl } from '../urls'
 import type { SiteContent } from '../types'
 import { INTENTS } from './hero'
+import { footerMenu } from './header'
 import { consentBanner, legal } from './legal'
 
 export function media({ mediaPage: page, links, press }: SiteContent): Raw {
@@ -94,9 +95,11 @@ export function know({ knowPage: page, links, home }: SiteContent): Raw {
 </section>`
 }
 
-export function footer({ headings, links, home, modified }: SiteContent): Raw {
+export function footer(content: SiteContent, at?: string): Raw {
+  const { headings, links, home, modified } = content
   return html`<footer class="footer shell">
 <p class="footer-line">${emphasis(headings.footerLine)}</p>
+${footerMenu(content, at)}
 <ul class="social">
 ${lines(links.socials.map((l) => html`<li><a ${link(l.url)}>${l.label}</a></li>`))}
 </ul>

@@ -1,30 +1,27 @@
-import { emphasis, esc, html, lines, link, raw, type Raw } from './html'
+import { emphasis, html, lines, link, raw, type Raw } from './html'
 import { picture, source } from './picture'
 import { COLLABORATION } from './sections/collaboration'
 import { inAction } from './sections/about'
 import type { Book, Image, SiteContent, Testimonial } from './types'
 import { HELP, lenses as lensArt } from './help'
-import { HELP_PATH, JOURNEY_PATH, playlistUrl, showUrl } from './urls'
+import { GALLERY_PATH, HELP_PATH, JOURNEY_PATH, playlistUrl, showUrl } from './urls'
 import { HOME_ID } from './id/home'
 import { tr } from './id/studio'
 import { lang, local, localized } from './lang'
 
 /**
- * The home page copy, in the order a new visitor reads it: why talk to Sunil, which situation sounds
- * like theirs, how he looks at it, who vouches for him, the stage, his books and media, then one way to start.
+ * The home page copy, in the order a new visitor reads it: a calm first screen, which situation sounds
+ * like theirs, how he looks at it, who vouches for him, his books and media, what he has built along the way,
+ * the stage, then one way to start.
  * The words live here, as on the How Can I Help page. Photos, testimonials, books, essays, press,
  * ventures, links and the WhatsApp number still come from the Studio.
  */
 const HOME_EN = {
   hero: {
     eyebrow: 'Sunil Tolani · The Clarity Architect',
-    title: 'See what’s keeping you stuck. *Decide what to do next.*',
+    title: 'Slow down. *See clearly. Then decide.*',
     body: 'I work with people facing a crossroads and founders facing tough calls. Together, we look at what’s shaping the decision and what you can change next.',
-    proof: ['25+ years of experience', 'Author of four books', 'Co-founder and host of BigThinkersID'],
     primary: 'Find the right support',
-    secondary: 'Invite me to speak',
-    journey: '25+ years, from software architecture to the coaching room.',
-    journeyLink: 'Read my journey',
   },
   situations: {
     heading: 'Which one *sounds like you?*',
@@ -77,19 +74,28 @@ const HOME_EN = {
     mediaInterviews: { title: 'Interviews', text: 'Sunil as a guest on other shows.' },
     venturesHeading: 'Ventures and products',
   },
-  kinetic: {
-    title: 'The Clarity Architect',
-    // more roles from the Studio's role list are added after these
+  along: {
+    heading: 'What I’ve built *along the way*',
+    intro: 'For anyone who wants the background before we talk. The full story is on My Journey.',
+    stats: [
+      { n: '25+', text: 'years, from software architecture to the coaching room' },
+      { n: '4', text: 'books, including *Gue Ogah Ribet* and *Udah, Gini Aja!*' },
+      { n: 'BigThinkersID', text: 'co-founder and host' },
+      { n: '2013', text: 'the year my inner work began' },
+    ],
+    rolesLabel: 'Roles I hold',
+    // the Studio's role list comes first, these follow
     roles: ['Author', 'Speaker'],
-    // what the site should stand for, in his words: technology, creativity, wisdom, leadership, simplicity
-    badge: 'Technology · Creativity · Wisdom · Leadership · Simplicity · ',
+    journey: 'Read my journey',
+    gallery: 'See the gallery',
   },
   index: {
     situations: 'Start here',
     lenses: 'The method',
     proof: 'Proof',
-    stage: 'On stage',
     shelf: 'Ideas',
+    along: 'Along the way',
+    stage: 'On stage',
   },
   close: {
     heading: 'What are you trying *to figure out?*',
@@ -105,7 +111,7 @@ export const HOME = localized<HomeCopy>({ en: HOME_EN, id: HOME_ID })
 
 /** Sunil on stage at AI Boss Camp, December 2026, where the speaking invitation sits. */
 export const STAGE_PHOTO: Image = { originalAsset: 'sunil-speaking.webp', width: 1200, height: 1390, alt: HOME.stage.photoAlt }
-/** Three more moments from AI Boss Camp, December 2026, in a strip under the speaking invitation. */
+/** More moments from AI Boss Camp, December 2026; the first three sit in a strip under the speaking invitation. */
 const ROOM_PHOTOS: Image[] = [
   { originalAsset: 'sunil-map-the-work.webp', width: 1200, height: 800, alt: 'Sunil Tolani presenting a slide titled Why Map the Work to business owners at AI Boss Camp' },
   { originalAsset: 'sunil-boss-camp-mic.webp', width: 1200, height: 800, alt: 'Sunil Tolani laughing as he answers a question with a microphone at AI Boss Camp' },
@@ -129,23 +135,17 @@ const podcast = () => COLLABORATION.invitations.find((v) => v.dialog)
 
 export function homeHero({ home }: SiteContent): Raw {
   const h = HOME.hero
-  return html`<section class="v2-hero v2-grid-bg" id="top">
-<div class="shell v2-hero-grid">
-<div class="v2-hero-text">
+  return html`<section class="v2-hero c-hero" id="top">
+<div class="shell c-hero-grid">
+<div class="c-hero-text">
 <p class="v2-eyebrow">${h.eyebrow}</p>
 <h1>${emphasis(h.title)}</h1>
 <p class="v2-hero-body">${h.body}</p>
-<p class="v2-hero-proof">${lines(h.proof.map((item) => html`<span>${item}</span>`))}</p>
-<p class="v2-hero-journey">${h.journey} <a class="v2-text-link" href="${local(JOURNEY_PATH)}">${h.journeyLink}</a></p>
-<p class="v2-hero-actions">
-<a class="btn btn-wine" href="#situations">${h.primary}</a>
-<a class="v2-text-link" href="#speak" data-open="speak">${h.secondary}</a>
-</p>
+<p class="v2-hero-actions"><a class="btn btn-wine" href="#situations">${h.primary}</a></p>
 </div>
-${home.portrait && html`<div class="v2-hero-visual">
-<div class="v2-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
+${home.portrait && html`<div class="c-hero-visual">
+<div class="c-breath" aria-hidden="true"></div>
 <figure class="v2-hero-photo">${photo(home.portrait, { priority: true })}</figure>
-${badge()}
 </div>`}
 </div>
 </section>`
@@ -153,33 +153,6 @@ ${badge()}
 
 /** A small numbered label above a section's heading, like the label on a drawing. */
 export const index = (n: number, name: string): Raw => html`<p class="v2-index" aria-hidden="true"><b>${String(n).padStart(2, '0')}</b>${name}</p>`
-
-/** A slowly turning ring of words in the portrait's corner. */
-const badge = (): Raw => html`<svg class="v2-badge" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-<defs><path id="v2-badge-ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs>
-<circle cx="100" cy="100" r="99" />
-<text><textPath href="#v2-badge-ring" textLength="462" lengthAdjust="spacing">${HOME.kinetic.badge}</textPath></text>
-<path class="v2-badge-mark" d="M100 80 L104 96 L120 100 L104 104 L100 120 L96 104 L80 100 L96 96 Z" />
-</svg>`
-
-/** The Clarity Architect and the roles it holds, in two ribbons that cross and drift in opposite directions. */
-export function kinetic({ home }: SiteContent): Raw {
-  const k = HOME.kinetic
-  const roles = [...home.roles.items.map((r) => r.title), ...k.roles].filter((t, i, all) => t && all.indexOf(t) === i)
-  const run = (words: string[], times: number) =>
-    raw(Array.from({ length: times }, () => words.map((w, i) => `<span${i % 2 ? ' class="v2-hollow"' : ''}>${esc(w)}</span><i>✦</i>`).join('')).join(''))
-  return html`<section class="v2-kinetic" aria-label="${k.title}">
-<p class="sr-only">${k.title}: ${roles.join(', ')}.</p>
-<div class="v2-ribbon v2-ribbon-a" aria-hidden="true"><p>${run([k.title, k.title], 4)}</p></div>
-<div class="v2-ribbon v2-ribbon-b" aria-hidden="true"><p>${run(roles, 3)}</p></div>
-</section>`
-}
-
-/** Every service, running past in one line, between the two lenses and the proof. */
-export function ribbon(): Raw {
-  const services = HELP.areas.flatMap((a) => a.services.map((s) => s.title))
-  return html`<div class="v2-ticker" aria-hidden="true"><p>${raw(Array.from({ length: 2 }, () => services.map((t) => `<span>${esc(t)}</span><i>✦</i>`).join('')).join(''))}</p></div>`
-}
 
 export function situations(): Raw {
   const s = HOME.situations
@@ -261,7 +234,7 @@ export function stage(): Raw {
 <div class="shell v2-stage-grid">
 <figure class="v2-stage-photo" data-reveal>${photo(STAGE_PHOTO)}<figcaption>${s.caption}</figcaption></figure>
 <div class="v2-stage-text" data-reveal style="--i:1">
-${index(4, HOME.index.stage)}
+${index(6, HOME.index.stage)}
 <h2 id="stage-h">${emphasis(s.heading)}</h2>
 <p>${s.body}</p>
 <p><a class="btn btn-wine" href="#speak" data-open="speak">${s.speak}</a></p>
@@ -273,7 +246,7 @@ ${index(4, HOME.index.stage)}
 </div>
 <div class="shell">
 <ul class="v2-room">
-${lines(ROOM_PHOTOS.map((img, i) => html`<li data-reveal style="--i:${i}"><figure>${photo(img)}</figure></li>`))}
+${lines(ROOM_PHOTOS.slice(0, 3).map((img, i) => html`<li data-reveal style="--i:${i}"><figure>${photo(img)}</figure></li>`))}
 </ul>
 </div>
 </section>`
@@ -315,7 +288,7 @@ const written = (date: string) => (Number.isNaN(Date.parse(date)) ? '' : days[la
 
 export function shelf(content: SiteContent): Raw {
   const s = HOME.shelf
-  const { books, essays, links, profile: p, press, ventures, mediaPage } = content
+  const { books, essays, links } = content
   const featured = books.find((b) => b.featured) ?? books[0]
   const rest = books.filter((b) => b !== featured)
   const youtube = links.socials.find((l) => /youtube/i.test(l.url))?.url ?? links.media[0]?.url
@@ -324,7 +297,7 @@ export function shelf(content: SiteContent): Raw {
   return html`<section class="v2-shelf" id="${books.length ? 'books' : 'shelf'}" aria-labelledby="shelf-h">
 <div class="shell">
 <header class="v2-head">
-${index(5, HOME.index.shelf)}
+${index(4, HOME.index.shelf)}
 <h2 id="shelf-h">${emphasis(s.heading)}</h2>
 <p>${s.body}</p>
 <p class="v2-shelf-nav">
@@ -368,7 +341,35 @@ ${linkRow(playlistUrl(links.playlistId), 'mic', s.mediaInterviews.title, s.media
 </ul>
 </div>
 </div>
-<div class="v2-about" id="profile" data-reveal>
+</div>
+</section>`
+}
+
+/**
+ * What he has built, gathered in one calm place lower on the page: a few facts, his roles, the profile,
+ * the press and his ventures. The full story stays on My Journey.
+ */
+export function along(content: SiteContent): Raw {
+  const a = HOME.along
+  const { home, profile: p, press, ventures, mediaPage } = content
+  const roles = [...home.roles.items.map((r) => tr(r.title)), ...a.roles].filter((t, i, all) => t && all.indexOf(t) === i)
+  return html`<section class="c-along" id="profile" aria-labelledby="along-h">
+<div class="shell">
+<header class="v2-head">
+${index(5, HOME.index.along)}
+<h2 id="along-h">${emphasis(a.heading)}</h2>
+<p>${a.intro}</p>
+</header>
+<ul class="c-stats">
+${lines(a.stats.map((stat, i) => html`<li data-reveal style="--i:${i}"><b${stat.n.length > 5 ? raw(' class="c-word"') : ''}>${stat.n}</b><span>${emphasis(stat.text)}</span></li>`))}
+</ul>
+<div class="c-roles">
+<h3>${a.rolesLabel}</h3>
+<ul>
+${lines(roles.map((role) => html`<li>${role}</li>`))}
+</ul>
+</div>
+<div class="v2-about" data-reveal>
 ${p.photo && html`<figure class="v2-about-photo">${photo(p.photo)}</figure>`}
 <div class="v2-about-text">
 <h3>${emphasis(p.heading)}</h3>
@@ -391,6 +392,7 @@ ${lines(ventures.map((v) => linkRow(v.url, 'site', v.name, v.role)))}
 </ul>
 </div>
 </div>
+<p class="v2-links c-along-links"><a class="v2-text-link" href="${local(JOURNEY_PATH)}">${a.journey}</a><a class="v2-text-link" href="${local(GALLERY_PATH)}">${a.gallery}</a></p>
 </div>
 </section>`
 }
@@ -400,7 +402,6 @@ export function closing(): Raw {
   return html`<section class="v2-close" id="work" aria-labelledby="close-h">
 <div class="shell">
 <div class="v2-close-panel" data-reveal>
-<div class="v2-orbits v2-orbits-close" aria-hidden="true"><i></i><i></i><i></i></div>
 <h2 id="close-h">${emphasis(c.heading)}</h2>
 <p>${c.body}</p>
 <p><a class="btn btn-paper" href="#consult" data-open="consult">${c.primary}</a></p>
@@ -413,4 +414,4 @@ export function closing(): Raw {
 /** The photo gallery stays where it was in the Studio's control: hidden until the owner switches it on. */
 export const gallery = (content: SiteContent): Raw => inAction(content)
 
-export const HOME_SECTIONS = [homeHero, kinetic, situations, lenses, ribbon, proof, stage, gallery, shelf, closing] as const
+export const HOME_SECTIONS = [homeHero, situations, lenses, proof, shelf, along, stage, gallery, closing] as const
