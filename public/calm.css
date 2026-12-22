@@ -1,0 +1,140 @@
+/* The calm home page. Loaded after home.css, on the home page only (html.home-calm).
+   A light, warm page with room to breathe. Colour comes in small doses: one tone per card, a few
+   soft chips, one soft gradient. The only thing that moves on its own is the slow breath behind the
+   portrait, and it stops for prefers-reduced-motion. */
+.home-calm {
+  --paper: #fbf8f2; --cream: #f5f0e7; --card: #fff; --mute: #4a443e; --quiet: #716a60;
+  --line-dark: rgba(16, 15, 14, .11);
+  --sage: #3f7a52; --sage-bg: #e9f2eb;
+  --sky: #2f6699; --sky-bg: #e6eef8;
+  --sun: #96630f; --sun-bg: #fbf0db;
+  --rose: #a8443e; --rose-bg: #f9e7e4;
+  --gap: clamp(5.5rem, 11vw, 10rem);
+  --glow: radial-gradient(circle at 28% 28%, rgba(246, 201, 168, .9), transparent 55%), radial-gradient(circle at 76% 34%, rgba(185, 211, 238, .9), transparent 55%), radial-gradient(circle at 52% 82%, rgba(191, 220, 198, .9), transparent 58%), radial-gradient(circle at 18% 74%, rgba(242, 190, 196, .75), transparent 52%);
+}
+.home-calm body { background: var(--paper); }
+.home-calm h2 { font-size: clamp(2.3rem, 4.4vw, 4rem); line-height: 1.04; }
+
+/* Top bar: light and see-through once the page scrolls */
+.home-calm .nav.solid, .home-calm .nav.open { background: rgba(251, 248, 242, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line-dark); }
+.home-calm .progress { background: linear-gradient(90deg, #e7b48f, #8fb4dc, #8fbf9c); }
+
+/* Section labels: quieter, no boxes */
+.home-calm .v2-index, .home-calm .v2-head > .v2-index, .home-calm .v2-stage-text > .v2-index, .home-calm .v2-proof .v2-index { color: var(--quiet); letter-spacing: .2em; }
+.home-calm .v2-index b { border: 0; padding: 0; color: var(--wine); }
+.home-calm .v2-grid-bg::before { display: none; }
+
+/* 1. First screen: one calm line, the portrait, a lot of room, one button */
+.c-hero { display: flex; align-items: center; min-height: min(100svh, 58rem); padding: clamp(8rem, 16vh, 10.5rem) 0 clamp(4.5rem, 9vw, 7rem); overflow: hidden; }
+.c-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: center; width: 100%; }
+.c-hero h1 { font-weight: 400; font-size: clamp(2.8rem, 5.6vw, 5.6rem); line-height: 1.02; letter-spacing: -.025em; margin: 1.5rem 0; text-wrap: balance; }
+.c-hero h1 em { display: block; color: var(--wine); }
+.c-hero .v2-hero-body { max-width: 34rem; }
+.c-hero .v2-hero-actions { margin-top: 2.5rem; }
+.c-hero-visual { position: relative; isolation: isolate; justify-self: center; width: min(100%, 25rem); }
+.c-breath { position: absolute; z-index: -1; inset: -16% -20%; border-radius: 50%; background: var(--glow); filter: blur(34px); opacity: .85; animation: c-breathe 9s ease-in-out infinite; }
+.home-calm .c-hero .v2-hero-photo { margin: 0; aspect-ratio: 4 / 5; border-radius: 999px 999px 1.75rem 1.75rem; overflow: hidden; background: var(--cream); box-shadow: 0 2rem 4rem rgba(16, 15, 14, .1); }
+@keyframes c-breathe { 0%, 100% { transform: scale(.95); opacity: .7; } 50% { transform: scale(1.05); opacity: 1; } }
+
+/* 2. Which one sounds like you: each card has its own colour */
+.home-calm .v2-situations { background: var(--paper); }
+.home-calm .v2-sit-grid li:nth-child(4n+1) .v2-sit { --tone: var(--sage); --tone-bg: var(--sage-bg); }
+.home-calm .v2-sit-grid li:nth-child(4n+2) .v2-sit { --tone: var(--sky); --tone-bg: var(--sky-bg); }
+.home-calm .v2-sit-grid li:nth-child(4n+3) .v2-sit { --tone: var(--sun); --tone-bg: var(--sun-bg); }
+.home-calm .v2-sit-grid li:nth-child(4n+4) .v2-sit { --tone: var(--rose); --tone-bg: var(--rose-bg); }
+.home-calm .v2-sit { background: var(--tone-bg); border: 1px solid transparent; border-radius: 1.5rem; transition: border-color .3s ease-out; }
+.home-calm .v2-sit::before { background: radial-gradient(26rem circle at var(--x) var(--y), rgba(255, 255, 255, .75), transparent 60%); }
+.home-calm .v2-sit::after { display: none; }
+.home-calm .v2-sit:hover, .home-calm .v2-sit:focus-visible { transform: none; box-shadow: none; border-color: var(--tone); }
+.home-calm .v2-sit-n { color: var(--tone); -webkit-text-stroke: 0; font-weight: 400; opacity: .55; }
+.home-calm .v2-go { color: var(--tone); }
+
+/* 3. The person and the system: still drawings, no spinning */
+.home-calm .lens-pulse, .home-calm .lens-orbit { animation: none; }
+.home-calm .v2-lens { border-radius: 1.25rem; background: var(--card); }
+.home-calm .v2-lens::before { display: none; }
+.home-calm .v2-lens-person { box-shadow: inset 4px 0 0 var(--wine); }
+.home-calm .v2-lens-system { box-shadow: inset 4px 0 0 var(--sky); }
+.home-calm .v2-question { border-radius: 1.25rem; background: linear-gradient(120deg, var(--sun-bg), var(--rose-bg) 55%, var(--sky-bg)); color: var(--ink); }
+.home-calm .v2-services { border-top-color: var(--line-dark); }
+
+/* 4. What clients say: light, the main quote on a white card */
+.home-calm .v2-proof { background: var(--cream); color: var(--ink); }
+.home-calm .v2-proof h2 em { color: var(--wine); }
+.home-calm .v2-quote blockquote { color: var(--ink); }
+.home-calm .v2-quote-big { padding: clamp(1.75rem, 4vw, 3rem); border-radius: 1.75rem; background: var(--card); }
+.home-calm .v2-quote-big blockquote p { font-size: clamp(1.6rem, 2.8vw, 2.6rem); line-height: 1.2; }
+.home-calm .v2-quote figcaption span { color: var(--quiet); }
+.home-calm .v2-tag { border: 0; padding: .3rem .8rem; border-radius: 999px; background: var(--sage-bg); color: var(--sage); }
+.home-calm .v2-proof-side { border-left-color: var(--line-dark); border-top-color: var(--line-dark); }
+.home-calm .v2-proof .v2-text-link { color: var(--ink); }
+.home-calm .v2-proof .v2-text-link:hover, .home-calm .v2-proof .v2-text-link:focus-visible { color: var(--wine); }
+
+/* 5. Books, essays and conversations */
+.home-calm .v2-feature-moment { box-shadow: none; border-radius: 1.5rem; overflow: hidden; }
+.home-calm .v2-feature figure:not(.v2-feature-moment) img, .home-calm .v2-cover { border-radius: .6rem; }
+.home-calm .v2-media-photo { border-radius: 1.25rem; }
+.home-calm .v2-secondary { border-top-color: var(--line-dark); }
+
+/* 6. Along the way: everything he has built, in one tidy place */
+.c-along { padding: var(--gap) 0; background: var(--cream); }
+.c-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.c-stats li { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; min-height: 11.5rem; padding: clamp(1.4rem, 2.6vw, 2rem); border-radius: 1.5rem; background: var(--tone-bg); }
+.c-stats li:nth-child(4n+1) { --tone: var(--sun); --tone-bg: var(--sun-bg); }
+.c-stats li:nth-child(4n+2) { --tone: var(--sky); --tone-bg: var(--sky-bg); }
+.c-stats li:nth-child(4n+3) { --tone: var(--rose); --tone-bg: var(--rose-bg); }
+.c-stats li:nth-child(4n+4) { --tone: var(--sage); --tone-bg: var(--sage-bg); }
+.c-stats b { font: 400 clamp(2.8rem, 4.6vw, 4.2rem)/1 var(--display); letter-spacing: -.02em; color: var(--tone); }
+.c-stats b.c-word { font-size: clamp(1.7rem, 2.5vw, 2.3rem); overflow-wrap: anywhere; }
+.c-stats span { font-size: .98rem; line-height: 1.45; color: var(--mute); }
+.js .c-stats [data-reveal] { transition-delay: calc(var(--i, 0) * 100ms); }
+.c-roles { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2.5rem; }
+.c-roles h3 { font: 600 .78rem var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--quiet); }
+.c-roles ul { display: flex; flex-wrap: wrap; gap: .6rem; }
+.c-roles li { display: inline-flex; align-items: center; gap: .55rem; padding: .45rem 1rem; border: 1px solid var(--line-dark); border-radius: 999px; background: var(--card); font-size: .95rem; }
+.c-roles li::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--dot, var(--sage)); }
+.c-roles li:nth-child(4n+2) { --dot: var(--sky); }
+.c-roles li:nth-child(4n+3) { --dot: var(--sun); }
+.c-roles li:nth-child(4n+4) { --dot: var(--rose); }
+.c-along .v2-about, .c-along .v2-foot { border-top-color: var(--line-dark); }
+.c-along .v2-about-photo { border-radius: 1.5rem; }
+.c-along .v2-row:hover, .c-along .v2-row:focus-visible { background: var(--card); }
+.c-along-links { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+
+/* 7. On stage */
+.home-calm .v2-stage { background: var(--paper); }
+.home-calm .v2-stage-photo { overflow: hidden; border-radius: 1.75rem; box-shadow: none; }
+.home-calm .v2-stage-photo figcaption { left: 1rem; right: auto; bottom: 1rem; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--ink); }
+.home-calm .v2-room li:first-child { grid-column: auto; }
+.home-calm .v2-room figure { border-radius: 1.25rem; }
+.home-calm .v2-room li:hover img { transform: none; }
+
+/* 8. Let's talk: the same soft colours, on a light panel */
+.home-calm .v2-close-panel { border-radius: 2rem; background: radial-gradient(60% 85% at 12% 18%, rgba(246, 201, 168, .55), transparent 62%), radial-gradient(60% 85% at 88% 26%, rgba(185, 211, 238, .6), transparent 62%), radial-gradient(70% 90% at 50% 105%, rgba(191, 220, 198, .65), transparent 62%), var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--line-dark); }
+.home-calm .v2-close-panel h2 em { color: var(--wine); }
+.home-calm .v2-close-panel > p { color: var(--mute); }
+.home-calm .v2-close-panel .btn-paper { background: var(--wine); color: var(--paper); }
+.home-calm .v2-close-panel .btn-paper:hover { background: var(--ink); }
+.home-calm .v2-close-links a { color: var(--ink); }
+.home-calm .v2-close-links a:hover, .home-calm .v2-close-links a:focus-visible { color: var(--wine); }
+
+@media (max-width: 1040px) {
+  .c-hero { min-height: 0; }
+  .c-hero-grid { grid-template-columns: 1fr; }
+  .c-hero-visual { width: min(74vw, 21rem); margin-top: 1rem; }
+  .c-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .c-hero { padding-top: 7.5rem; }
+  .c-hero h1 { font-size: clamp(2.4rem, 10.5vw, 3.3rem); }
+  .c-stats { gap: .75rem; }
+  .c-stats li { min-height: 0; gap: .75rem; padding: 1.25rem; border-radius: 1.25rem; }
+  .c-stats b { font-size: 2.6rem; }
+  .c-stats b.c-word { font-size: 1.45rem; }
+  .c-stats span { font-size: .9rem; }
+  .home-calm .v2-room li:first-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-breath { animation: none; transform: none; opacity: .85; }
+  .home-calm .v2-sit { transition: none; }
+}

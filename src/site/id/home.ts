@@ -4,13 +4,9 @@ import type { HomeCopy } from '../home'
 export const HOME_ID: HomeCopy = {
   hero: {
     eyebrow: 'Sunil Tolani · The Clarity Architect',
-    title: 'Lihat apa yang membuat Anda tertahan. *Putuskan langkah berikutnya.*',
+    title: 'Pelan dulu. *Lihat dengan jernih, lalu putuskan.*',
     body: 'Saya mendampingi orang yang sedang berada di persimpangan dan founder yang menghadapi keputusan sulit. Bersama, kita melihat apa yang membentuk keputusan itu dan apa yang bisa Anda ubah berikutnya.',
-    proof: ['Pengalaman 25+ tahun', 'Penulis empat buku', 'Co-founder dan host BigThinkersID'],
     primary: 'Temukan dukungan yang tepat',
-    secondary: 'Undang saya sebagai pembicara',
-    journey: '25+ tahun, dari arsitektur software sampai ruang coaching.',
-    journeyLink: 'Baca perjalanan saya',
   },
   situations: {
     heading: 'Mana yang *paling mirip dengan Anda?*',
@@ -63,18 +59,27 @@ export const HOME_ID: HomeCopy = {
     mediaInterviews: { title: 'Wawancara', text: 'Sunil sebagai tamu di acara lain.' },
     venturesHeading: 'Usaha dan produk',
   },
-  kinetic: {
-    title: 'The Clarity Architect',
+  along: {
+    heading: 'Yang saya bangun *sepanjang perjalanan*',
+    intro: 'Untuk Anda yang ingin tahu latar belakang saya sebelum kita bicara. Cerita lengkapnya ada di Perjalanan Saya.',
+    stats: [
+      { n: '25+', text: 'tahun, dari arsitektur software sampai ruang coaching' },
+      { n: '4', text: 'buku, di antaranya *Gue Ogah Ribet* dan *Udah, Gini Aja!*' },
+      { n: 'BigThinkersID', text: 'co-founder dan host' },
+      { n: '2013', text: 'tahun perjalanan batin saya dimulai' },
+    ],
+    rolesLabel: 'Peran yang saya jalani',
     roles: ['Penulis', 'Pembicara'],
-    // the turning ring keeps its English words: they are sized to fit the circle
-    badge: 'Technology · Creativity · Wisdom · Leadership · Simplicity · ',
+    journey: 'Baca perjalanan saya',
+    gallery: 'Lihat galeri',
   },
   index: {
     situations: 'Mulai di sini',
     lenses: 'Metodenya',
     proof: 'Bukti',
-    stage: 'Di panggung',
     shelf: 'Gagasan',
+    along: 'Sepanjang perjalanan',
+    stage: 'Di panggung',
   },
   close: {
     heading: 'Apa yang sedang *ingin Anda pecahkan?*',

@@ -249,7 +249,7 @@ ${part.contact && contact(content.site.whatsapp)}
 </div>
 </section>
 </main>
-${footer(content)}
+${footer(content, PRIVACY_PATH)}
 ${engageDialog(content)}
 <script src="/script.js?v=22"></script>
 </body>

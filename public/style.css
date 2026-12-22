@@ -662,3 +662,8 @@ img.cut-soft, .profile-photo img.cut-soft, .media figure img.cut-soft, .poster-p
 @media (max-width: 1040px) {
   .menu-btn { display: flex; align-items: center; justify-content: flex-end; width: 2.75rem; height: 2.25rem; padding: 0; margin-right: 0; }
 }
+
+/* Footer: the full list of pages and sections, so the top bar can stay short */
+.footer-menu { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin-top: 2.25rem; font-size: .95rem; }
+.footer-menu a { text-decoration: none; opacity: .8; transition: opacity .2s; }
+.footer-menu a:hover, .footer-menu a[aria-current="page"] { opacity: 1; text-decoration: underline; text-underline-offset: .35em; }
