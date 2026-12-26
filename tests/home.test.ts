@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 import { seedContent } from '../src/seed/content'
 import { renderJourney } from '../src/site/journey'
+import { inLanguage } from '../src/site/id/studio'
 import { renderHome } from '../src/site/page'
 
 const page = renderHome(seedContent)
@@ -192,5 +193,24 @@ describe('the calm home page', () => {
     expect(css.slice(0, at)).not.toContain('animation:')
     expect(css.slice(at)).toContain('.f-photo { animation: f-focus')
     expect(page).toContain('clear.css?v=1')
+  })
+
+  it('shows the headline, opening line and bio the owner wrote, in each language', () => {
+    const content = structuredClone(seedContent)
+    content.home.opening = { english: { title: 'One. *Two, three.* Four <b>', body: 'Body EN' }, indonesian: { title: 'Satu. *Dua.*', body: 'Isi ID' } }
+    content.profile.about = { english: { heading: 'About *me*', bio: 'First.\n\nSecond.' }, indonesian: { heading: 'Tentang *saya*', bio: 'Pertama.' } }
+    const en = renderHome(content)
+    expect(en).toContain('<span class="f-line">One.</span> <em><span class="f-line">Two,</span> <span class="f-line">three.</span></em> <span class="f-line">Four &lt;b&gt;</span></h1>')
+    for (const text of ['Body EN', 'About <em>me</em>', '<p>First.</p>', '<p>Second.</p>']) expect(en).toContain(text)
+    const id = inLanguage('id', renderHome)(content)
+    for (const text of ['<span class="f-line">Satu.</span> <em>', 'Isi ID', 'Tentang <em>saya</em>', '<p>Pertama.</p>']) expect(id).toContain(text)
+    expect(id).not.toContain('Body EN')
+  })
+
+  it('falls back to the known words when a field is empty', () => {
+    const content = structuredClone(seedContent)
+    content.home.opening = { english: { title: '', body: '' }, indonesian: { title: '', body: '' } }
+    content.profile.about = { english: { heading: '', bio: '' }, indonesian: { heading: '', bio: '' } }
+    expect(renderHome(content)).toBe(renderHome(seedContent))
   })
 })

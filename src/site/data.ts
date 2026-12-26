@@ -9,6 +9,16 @@ import type { Image, SiteContent } from './types'
 type Doc = Record<string, any>
 export type ReadOptions = { draft?: boolean; user?: unknown }
 
+/** A new entry is saved while it is still being typed. It joins the preview once it has these. */
+const NEEDS: Record<string, string[]> = {
+  testimonials: ['name', 'quote'],
+  books: ['title'],
+  ventures: ['name', 'url'],
+  press: ['title', 'url'],
+  essays: ['title', 'url'],
+  gallery: ['title', 'photo'],
+}
+
 const list = (value: unknown): any[] => (Array.isArray(value) ? value : [])
 
 /** An uploaded picture. The website's own photos keep their file; uploads use the 1600px version when there is one. */
@@ -33,7 +43,7 @@ export async function readContent(payload: Payload, { draft = false, user }: Rea
   }
   const entries = async (collection: string): Promise<Doc[]> => {
     const found = await payload.find({ collection: collection as never, sort: 'order', depth: 1, limit: 100, ...as })
-    return (found.docs as unknown as Doc[]).map(note)
+    return (found.docs as unknown as Doc[]).map(note).filter((doc) => NEEDS[collection].every((field) => doc[field]))
   }
   const page = async (slug: string): Promise<Doc> => note((await payload.findGlobal({ slug: slug as never, depth: 1, ...as })) as unknown as Doc)
 
