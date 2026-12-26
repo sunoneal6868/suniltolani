@@ -62,10 +62,10 @@ describe('menu icons', () => {
 })
 
 describe('long pages', () => {
-  it('splits the home page into tabs without changing what is stored', async () => {
+  it('shows only what the home page still uses, without changing what is stored', async () => {
     const home = (await config).globals.find((g) => g.slug === 'home')!
-    const tabs = home.fields.find((f) => f.type === 'tabs') as Extract<Field, { type: 'tabs' }>
-    expect(tabs.tabs.map((t) => t.label)).toEqual(['Hero', 'Tombol', 'Peran', 'Pertanyaan', 'Pita berjalan'])
+    const shown = walk(home.fields.filter((f) => !(f.admin as { hidden?: boolean } | undefined)?.hidden)).map((f) => f.path).filter((p) => ['name', 'tagline', 'portrait', 'headline', 'intro'].includes(p))
+    expect(shown.sort()).toEqual(['name', 'portrait', 'tagline'])
     const names = walk(home.fields).map((f) => f.path).filter((p) => !p.includes('.') && !['updatedAt', 'createdAt', 'globalType', '_status'].includes(p))
     expect(names.sort()).toEqual(['actions', 'badge', 'band', 'headline', 'heroWord', 'intro', 'mirror', 'name', 'portrait', 'proof', 'roles', 'tagline'])
   })

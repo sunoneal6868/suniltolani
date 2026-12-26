@@ -14,36 +14,46 @@ Link masuk berlaku 15 menit dan hanya bisa dipakai sekali. Sesi berlaku 1 hari. 
 
 ## 2. Halaman Selamat datang
 
-Isinya tombol cepat (ganti judul utama, upload gambar, tambah testimoni, tambah foto In Action) dan kartu untuk setiap bagian. Menu di kiri punya isi yang sama:
+Bagian utamanya adalah **peta website**: website lo sendiri, tampil kecil dan langsung.
+
+- Arahkan ke satu baris, misalnya **Buku**. Website bergeser ke bagian itu dan memberi garis penanda.
+- Klik barisnya, atau klik bagiannya langsung di gambar website, untuk membuka formnya.
+- Tombol **Homepage** dan **My Journey** mengganti halaman yang ditampilkan.
+
+Di atasnya ada tombol cepat (upload gambar, tambah testimoni, tambah esai, buat invoice). Di bawahnya ada invoice, klien, gambar, menu dan pengaturan. Menu di kiri punya isi yang sama:
 
 | Menu | Isi |
 | --- | --- |
-| **Halaman** | Teks tiap bagian website: Beranda, Profil, Fields, Media, Tulisan, Ajakan kerja sama, Get to know me, Judul section, Form |
+| **Halaman** | Beranda, Profil, Fields, Media, In Action & kalimat footer, Form |
 | **Koleksi** | Daftar yang bisa ditambah dan diurutkan: Testimoni, Buku, Services & produk, Foto In Action, Press, Essay |
 | **Gambar** | Pustaka semua foto dan logo |
-| **Link** | Menu atas dan tombolnya, sosial media, link di bawah tiap bagian |
+| **Link** | Link di footer dan tombol menu, sosial media, link di bawah tiap bagian |
+| **Klien** | Penawaran & invoice, pre-assessment, klien |
 | **Pengaturan** | Nomor WhatsApp untuk form, judul dan deskripsi di Google, gambar saat link dibagikan, pengguna |
+
+**Siang atau malam:** tombol bulan/matahari di kanan atas mengganti tampilan. Awalnya mengikuti setelan perangkat lo.
+
+**Yang tidak ada di Studio:** judul besar, kalimat pembuka dan bio di homepage diatur di kode. Kolom dari desain lama disembunyikan, isinya tetap tersimpan.
 
 Link milik satu buku, produk atau artikel diedit langsung di datanya masing-masing.
 
 ## 3. Mengubah teks
 
-1. Buka halamannya, misalnya **Halaman > Beranda**. Halaman panjang dibagi ke beberapa tab (Hero, Tombol, Peran, dan seterusnya).
+1. Buka halamannya, misalnya **Buku** di peta website.
 2. Ubah teksnya. Perubahan tersimpan otomatis sebagai **draft**. Pengunjung belum melihatnya.
 3. Klik **Publikasikan perubahan** di kanan atas. Dalam satu menit perubahan tampil di website.
 
-Daftar berisi beberapa baris (misalnya tiga baris judul utama) tampil tertutup. Klik barisnya untuk membuka.
+Daftar berisi beberapa baris (misalnya link beli di satu buku) tampil tertutup. Klik barisnya untuk membuka.
 
 **Gaya tulisan**
-- Apit kata dengan satu bintang supaya miring dan berwarna emas: `*consulting and*`.
-- Di kolom yang menyebut **tebal**, apit dengan dua bintang: `**BigThinkersID**`.
+- Apit kata dengan satu bintang supaya miring dan berwarna: `*Create freely.*`.
 
 **Batas panjang:** kolom yang bisa merusak desain (judul, tombol) punya batas huruf. Teks yang terlalu panjang tetap tersimpan sebagai draft, tapi ditolak saat Publikasikan. Pendekkan dulu, lalu publikasikan lagi.
 
 ## 4. Melihat dulu sebelum tayang (preview)
 
-1. Di halaman yang sedang diedit, klik ikon **mata** (*Pratinjau Langsung*) di kanan atas.
-2. Website tampil di sebelah form, dengan label *Preview · draft*. Setiap ketikan muncul di sana sekitar 3 detik kemudian.
+1. Di komputer, website tampil otomatis di sebelah form, tepat di bagian yang sedang diedit, dengan label *Preview · draft*. Setiap ketikan muncul di sana sekitar 3 detik kemudian. Ikon **mata** menutup atau membukanya.
+2. Di HP, form tampil penuh. Klik ikon **panah keluar** untuk membuka preview.
 3. Pilih ukuran **HP**, **Tablet** atau **Desktop** di atas preview.
 4. Kalau sudah pas, klik **Publikasikan perubahan**.
 
@@ -60,23 +70,23 @@ Studio menyimpan 30 versi terakhir untuk tiap halaman dan tiap data.
 
 **Upload:** **Gambar > Pustaka gambar > Buat Baru**, pilih file, isi *Isi gambar* (satu kalimat tentang isi foto, dibaca Google), lalu simpan. Foto otomatis dikecilkan ke beberapa ukuran supaya website tetap cepat.
 
-**Mengganti foto di website:** buka halamannya (misalnya **Beranda > Hero > Foto utama**), klik tanda silang di foto lama, pilih foto dari pustaka atau upload baru, lalu Publikasikan.
+**Mengganti foto di website:** buka halamannya (misalnya **Beranda > Foto utama**), klik tanda silang di foto lama, pilih foto dari pustaka atau upload baru, lalu Publikasikan.
 
 Foto bawaan (foto utama, foto profil, cover buku, foto BigThinkers) punya potongan latar yang dibuat khusus. Foto pengganti tampil dengan **tepi yang dilembutkan** karena belum punya potongan itu. Untuk hasil terbaik, pakai foto berlatar gelap dan polos.
 
 ## 7. Menambah data
 
-- **Testimoni:** **Koleksi > Testimoni > Buat Baru**. Isi kutipan, nama, jabatan dan hubungan, lalu Publikasikan.
+- **Testimoni:** **Koleksi > Testimoni > Buat Baru**. Isi kutipan, nama dan jabatan, lalu Publikasikan.
 - **Buku, Services & produk, Press, Essay:** caranya sama.
 - **Urutan:** isi kolom *Urutan* di kanan. Angka kecil tampil lebih dulu.
 - **Menyembunyikan:** buka datanya, lalu *Batalkan publikasi* dari menu titik tiga. Data tetap tersimpan.
 
 Bagian yang kosong otomatis tidak tampil, termasuk link-nya di menu.
 
-## 8. Tab In Action
+## 8. In Action
 
 1. Tambah foto di **Koleksi > Foto In Action > Buat Baru**: foto, nama acara, jenis (Speaking, Workshop...) dan kota. Publikasikan.
-2. Nyalakan bagiannya di **Halaman > Judul section > tab In Action**: centang *Tampilkan bagian ini di website*, lalu Publikasikan.
+2. Nyalakan bagiannya di **Halaman > In Action & kalimat footer**: centang *Tampilkan bagian ini di website*, lalu Publikasikan.
 
 Bagian dan link menunya baru tampil kalau saklar menyala **dan** ada minimal satu foto.
 

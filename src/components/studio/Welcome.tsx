@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Payload, TypedUser } from 'payload'
 import React from 'react'
 
+import { greeting } from '../../studio/greeting'
 import { EXTRA_ICONS, ICONS } from '../../studio/icons'
 import { MODULES } from '../../studio/modules'
 import { SITE_MAP } from '../../studio/siteMap'
@@ -17,12 +18,6 @@ const shortcuts = [
   { title: 'Tambah esai', href: '/studio/collections/essays/create', icon: ICONS['collections/essays'] },
 ]
 const invoice = { title: 'Buat invoice', href: '/studio/collections/documents/create', icon: ICONS['collections/documents'] }
-
-/** "Selamat pagi" by the clock in Jakarta. */
-export const greeting = (now = new Date()): string => {
-  const hour = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Jakarta' }).format(now))
-  return hour < 4 ? 'Selamat malam' : hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 19 ? 'Selamat sore' : 'Selamat malam'
-}
 
 export async function Welcome({ payload, user }: Props) {
   // The client pages (invoices, pre-assessments) are for admins only.
