@@ -102,6 +102,23 @@ describe.skipIf(!process.env.DATABASE_URL)('the draft preview page', () => {
     expect((await ask(undefined, '?page=my-journey')).status).toBe(401)
   })
 
+  it('still opens while a new entry is half typed', async () => {
+    const made: [string, number][] = []
+    for (const slug of CONTENT) {
+      const doc = await payload.create({ collection: slug as never, data: { _status: 'draft' } as never, draft: true })
+      made.push([slug, (doc as { id: number }).id])
+    }
+    expect((await ask(token)).status).toBe(200)
+    expect((await ask(token, '?page=my-journey')).status).toBe(200)
+    for (const [collection, id] of made) await payload.delete({ collection: collection as never, id })
+  })
+
+  it('shows the draft in Indonesian', async () => {
+    const page = await (await ask(token, '?lang=id')).text()
+    expect(page).toContain('<html lang="id"')
+    expect(page).toContain(draft)
+  })
+
   it('keeps showing the published words on the public page', async () => {
     const page = await (await site()).text()
     expect(page).toContain(published)

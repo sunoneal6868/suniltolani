@@ -7,6 +7,7 @@ import * as migration_20261202_070000_hero_word from './20261202_070000_hero_wor
 import * as migration_20261202_090000_portrait_size from './20261202_090000_portrait_size';
 import * as migration_20261202_100000_clarity_architect from './20261202_100000_clarity_architect';
 import * as migration_20261211_155149_pre_assessment from './20261211_155149_pre_assessment';
+import * as migration_20261226_195623_opening_and_about from './20261226_195623_opening_and_about';
 
 export const migrations = [
   {
@@ -52,6 +53,11 @@ export const migrations = [
   {
     up: migration_20261211_155149_pre_assessment.up,
     down: migration_20261211_155149_pre_assessment.down,
-    name: '20261211_155149_pre_assessment'
+    name: '20261211_155149_pre_assessment',
+  },
+  {
+    up: migration_20261226_195623_opening_and_about.up,
+    down: migration_20261226_195623_opening_and_about.down,
+    name: '20261226_195623_opening_and_about'
   },
 ];

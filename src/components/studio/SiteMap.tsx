@@ -70,6 +70,8 @@ export function SiteMap({ counts }: { counts: Record<string, number> }) {
     doc.addEventListener(
       'click',
       (e) => {
+        // EN | ID is handled by preview.js
+        if ((e.target as Element).closest?.('[data-lang]')) return
         e.preventDefault()
         e.stopPropagation()
         const i = partOf(e.target)
