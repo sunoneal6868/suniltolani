@@ -108,6 +108,11 @@ html { background: var(--theme-bg); font-size: 14.5px; }
 .btn.btn--style-primary:hover { background-color: var(--studio-accent-strong); color: var(--studio-on-accent); }
 .btn.btn--style-primary.btn--disabled, .btn.btn--style-primary:disabled { background-color: var(--theme-elevation-100); color: var(--theme-elevation-500); }
 .theme-toggle { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--studio-line); border-radius: 50%; background: var(--studio-card); color: var(--theme-text); cursor: pointer; }
+/* a long page name shortens instead of pushing the buttons off a phone screen */
+.app-header__step-nav-wrapper, .step-nav { min-width: 0; overflow: hidden; }
+.app-header__step-nav-wrapper { flex: 1; }
+.step-nav > * { white-space: nowrap; }
+.app-header__actions-wrapper, .app-header__account { flex: none; }
 .theme-toggle:hover { color: var(--studio-accent); border-color: var(--studio-accent); }
 
 /* Forms: one quiet sheet of paper, with room to breathe */
