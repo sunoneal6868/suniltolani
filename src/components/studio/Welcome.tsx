@@ -2,19 +2,22 @@ import Link from 'next/link'
 import type { Payload, TypedUser } from 'payload'
 import React from 'react'
 
+import { greeting } from '../../studio/greeting'
 import { EXTRA_ICONS, ICONS } from '../../studio/icons'
 import { MODULES } from '../../studio/modules'
+import { SITE_MAP } from '../../studio/siteMap'
 import { Icon } from './Icon'
 import { SeedButton } from './SeedButton'
+import { SiteMap } from './SiteMap'
 
 type Props = { payload: Payload; user?: TypedUser | null }
 
 const shortcuts = [
-  { title: 'Ganti judul utama', text: 'Baris besar di atas website', href: '/studio/globals/home', icon: ICONS['globals/home'] },
-  { title: 'Upload gambar', text: 'Foto atau logo baru', href: '/studio/collections/media/create', icon: EXTRA_ICONS.upload },
-  { title: 'Tambah testimoni', text: 'Kutipan klien baru', href: '/studio/collections/testimonials/create', icon: ICONS['collections/testimonials'] },
-  { title: 'Tambah foto In Action', text: 'Speaking atau workshop', href: '/studio/collections/gallery/create', icon: ICONS['collections/gallery'] },
+  { title: 'Upload gambar', href: '/studio/collections/media/create', icon: EXTRA_ICONS.upload },
+  { title: 'Tambah testimoni', href: '/studio/collections/testimonials/create', icon: ICONS['collections/testimonials'] },
+  { title: 'Tambah esai', href: '/studio/collections/essays/create', icon: ICONS['collections/essays'] },
 ]
+const invoice = { title: 'Buat invoice', href: '/studio/collections/documents/create', icon: ICONS['collections/documents'] }
 
 export async function Welcome({ payload, user }: Props) {
   // The client pages (invoices, pre-assessments) are for admins only.
@@ -49,6 +52,13 @@ export async function Welcome({ payload, user }: Props) {
         .then((r) => r.docs as unknown as { id: number; client?: { name?: string }; status?: string; riskFlag?: boolean; screeningFlag?: boolean }[])
         .catch(() => [])
     : []
+  // what the map already opens is not listed twice
+  const mapped = new Set(SITE_MAP.flatMap((p) => p.parts.map((part) => part.path)))
+  const left = (keep: (group: string) => boolean) => modules.filter((m) => keep(m.group)).flatMap((m) => m.cards).filter((card) => !mapped.has(card.path))
+  const rest = [
+    { group: 'Klien', hint: 'Invoice, klien dan pre-assessment', cards: left((g) => g === 'Klien') },
+    { group: 'Lainnya', hint: 'Gambar, menu dan pengaturan', cards: left((g) => g !== 'Klien') },
+  ].filter((m) => m.cards.length > 0)
   const name = (user as { name?: string } | null | undefined)?.name
   const empty = counts.get('collections/testimonials') === 0
 
@@ -56,34 +66,24 @@ export async function Welcome({ payload, user }: Props) {
     <div className="welcome gutter--left gutter--right">
       <header className="welcome__hero">
         <div>
-          <p className="welcome__eyebrow">suniltolani.com</p>
-          <h1>Selamat datang, {name && name !== 'Admin' ? name : 'Sunil'}</h1>
-          <ol className="welcome__steps">
-            <li>Pilih bagian</li>
-            <li>Ubah teks atau gambar</li>
-            <li>Klik Publikasikan</li>
-          </ol>
+          <h1>
+            {greeting()}, <em>{name && name !== 'Admin' ? name : 'Sunil'}</em>
+          </h1>
+          <p>Pilih bagian website yang mau lo ubah. Perubahan baru tampil setelah lo klik Publikasikan.</p>
         </div>
-        <a href="https://suniltolani.com" target="_blank" rel="noopener" className="welcome__site">
-          Lihat website <Icon paths={EXTRA_ICONS.external} />
-        </a>
-      </header>
-
-      <nav aria-label="Aksi cepat">
-        <ul className="welcome__quick">
-          {shortcuts.map((s) => (
-            <li key={s.href}>
-              <Link href={s.href}>
-                <span className="welcome__icon">
-                  <Icon paths={s.icon} />
-                </span>
-                <strong>{s.title}</strong>
-                <span className="welcome__text">{s.text}</span>
-              </Link>
-            </li>
+        <nav aria-label="Aksi cepat" className="welcome__quick">
+          {(isAdmin ? [...shortcuts, invoice] : shortcuts).map((s) => (
+            <Link key={s.href} href={s.href}>
+              <Icon paths={s.icon} />
+              {s.title}
+            </Link>
           ))}
-        </ul>
-      </nav>
+          <a href="https://suniltolani.com" target="_blank" rel="noopener">
+            <Icon paths={EXTRA_ICONS.external} />
+            Lihat website
+          </a>
+        </nav>
+      </header>
 
       {empty && (
         <section className="welcome__import">
@@ -115,7 +115,9 @@ export async function Welcome({ payload, user }: Props) {
         </section>
       )}
 
-      {modules.map((m) => (
+      {!empty && <SiteMap counts={Object.fromEntries(counts)} />}
+
+      {rest.map((m) => (
         <section key={m.group} className="welcome__group">
           <h2>
             {m.group} <small>{m.hint}</small>

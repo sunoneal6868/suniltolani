@@ -10,14 +10,11 @@ export const MODULES: Module[] = [
     group: 'Halaman',
     hint: 'Teks di tiap bagian website',
     cards: [
-      page('home', 'Beranda', 'Judul utama, tombol, peran, pita berjalan'),
-      page('profile', 'Profil', 'Bio, kutipan, nilai, sertifikasi, foto'),
+      page('home', 'Beranda', 'Nama dan foto utama'),
+      page('profile', 'Profil', 'Foto, sertifikasi, nilai'),
       page('page-fields', 'Fields', 'Bidang yang lo kerjakan'),
-      page('page-media', 'Media', 'BigThinkersID dan fotonya'),
-      page('page-writing', 'Tulisan', 'Judul dan kalimat keyakinan'),
-      page('page-work', 'Ajakan kerja sama', 'Tiga panel ajakan'),
-      page('page-know', 'Get to know me', 'Video interview dan podcast'),
-      page('headings', 'Judul section', 'Judul testimoni, buku, produk, In Action'),
+      page('page-media', 'Media', 'Judul daftar liputan'),
+      page('headings', 'In Action & kalimat footer', 'Nyalakan In Action, kalimat penutup'),
       page('engage', 'Form', 'Judul form dan pembuka pesan WhatsApp'),
     ],
   },
@@ -37,7 +34,7 @@ export const MODULES: Module[] = [
   {
     group: 'Link',
     hint: 'Menu dan alamat link',
-    cards: [page('navigation', 'Menu', 'Menu atas dan tombol Hire'), page('links', 'Sosial media & link tombol', 'Instagram, LinkedIn, YouTube, Spotify')],
+    cards: [page('navigation', 'Menu', 'Link footer dan tombol menu'), page('links', 'Sosial media & link tombol', 'Instagram, LinkedIn, YouTube, Spotify')],
   },
   {
     group: 'Klien',

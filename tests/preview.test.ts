@@ -4,6 +4,7 @@ import vm from 'node:vm'
 import { getPayload, type Payload } from 'payload'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
+import { previewUrl } from '../src/studio/siteMap'
 import { GET as preview } from '../src/app/(site)/preview/route'
 import { GET as site } from '../src/app/(site)/route'
 import config from '../src/payload.config'
@@ -21,9 +22,15 @@ describe('Live Preview in the Studio', () => {
     expect(items).toHaveLength(12 + CONTENT.length)
     for (const item of items) {
       const live = item.admin?.livePreview
-      expect([item.slug, typeof live?.url === 'function' ? await live.url({} as never) : live?.url]).toEqual([item.slug, '/preview'])
+      expect([item.slug, String(live?.url).split('?')[0], live?.openByDefault]).toEqual([item.slug, '/preview', true])
       expect([item.slug, live?.breakpoints?.map((b) => b.width)]).toEqual([item.slug, [390, 820, 1440]])
     }
+  })
+
+  it('opens on the part being edited', () => {
+    expect(previewUrl('books')).toBe('/preview?at=%23book-shelf')
+    expect(previewUrl('ventures')).toBe('/preview?page=my-journey&at=%23ventures')
+    expect(previewUrl('site')).toBe('/preview')
   })
 })
 
@@ -31,12 +38,13 @@ describe('the preview page script', () => {
   it('tells the Studio it is ready, otherwise edits never reach it', () => {
     const posted: unknown[] = []
     const page: Record<string, unknown> = {
-      location: { origin: 'https://studio.test', reload() {} },
+      location: { origin: 'https://studio.test', search: '', reload() {} },
+      URLSearchParams,
       addEventListener() {},
       sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
       scrollY: 0,
       scrollTo() {},
-      document: { createElement: () => ({ style: {}, setAttribute() {} }), body: { appendChild() {} } },
+      document: { querySelector: () => null, createElement: () => ({ style: {}, setAttribute() {} }), body: { appendChild() {} } },
       setTimeout,
       clearTimeout,
     }
@@ -69,7 +77,7 @@ describe.skipIf(!process.env.DATABASE_URL)('the draft preview page', () => {
     await payload.delete({ collection: 'users', where: { email: { equals: email } } })
   })
 
-  const ask = (auth?: string) => preview(new Request('http://localhost/preview', { headers: auth ? { Authorization: `JWT ${auth}` } : {} }))
+  const ask = (auth?: string, query = '') => preview(new Request(`http://localhost/preview${query}`, { headers: auth ? { Authorization: `JWT ${auth}` } : {} }))
 
   it('refuses visitors who are not signed in', async () => {
     const res = await ask()
@@ -89,6 +97,11 @@ describe.skipIf(!process.env.DATABASE_URL)('the draft preview page', () => {
     expect(page).toContain('<script src="preview.js')
   })
 
+  it('shows My Journey too', async () => {
+    expect(await (await ask(token, '?page=my-journey')).text()).toContain('journey-page')
+    expect((await ask(undefined, '?page=my-journey')).status).toBe(401)
+  })
+
   it('keeps showing the published words on the public page', async () => {
     const page = await (await site()).text()
     expect(page).toContain(published)
@@ -97,7 +110,7 @@ describe.skipIf(!process.env.DATABASE_URL)('the draft preview page', () => {
 
   it('refuses to publish text longer than the design allows', async () => {
     // drafts save as you type; the limit stops it at Publish, before any visitor sees it
-    await expect(payload.updateGlobal({ slug: 'home' as never, data: { heroWord: 'x'.repeat(21), _status: 'published' } as never })).rejects.toThrow('Tulisan besar')
+    await expect(payload.updateGlobal({ slug: 'home' as never, data: { name: 'x'.repeat(41), _status: 'published' } as never })).rejects.toThrow('Nama')
     expect(((await payload.findGlobal({ slug: 'home' as never })) as unknown as { heroWord: string }).heroWord).toBe('Clarity Architect')
   })
 })

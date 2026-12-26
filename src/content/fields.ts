@@ -1,6 +1,7 @@
 import type { CollectionConfig, Field, GlobalConfig } from 'payload'
 
 import { admins, editors, publishedOrTeam } from '../access/roles'
+import { previewUrl } from '../studio/siteMap'
 
 /** Short builders so every collection and global reads the same way. */
 export const text = (name: string, label: string, maxLength?: number, required = true): Field => ({ name, label, type: 'text', required, maxLength })
@@ -39,20 +40,28 @@ export const titled = (name: string, label: string, item: string, bounds?: { min
 const emphasis = 'Apit kata dengan *bintang* supaya tampil miring.'
 export const withEmphasis = (field: Field): Field => ({ ...field, admin: { description: emphasis } }) as Field
 
+/**
+ * A field the current design no longer shows. It stays in the database with its text, but the form leaves it out,
+ * and a new entry does not ask for it.
+ */
+export const unused = (...fields: Field[]): Field[] =>
+  fields.map((field) => ({ ...field, admin: { ...(field as { admin?: object }).admin, hidden: true }, ...('name' in field ? { validate: () => true } : {}) }) as Field)
+
 const drafts = { drafts: { autosave: { interval: 1500 } }, maxPerDoc: 30 }
 
 /** The page as visitors will see it, drafts included, beside the form. Signed-in only. */
-const preview = {
+const preview = (slug: string) => ({
   livePreview: {
-    url: '/preview',
+    url: previewUrl(slug),
+    openByDefault: true,
     breakpoints: [
       { label: 'HP', name: 'mobile', width: 390, height: 844 },
       { label: 'Tablet', name: 'tablet', width: 820, height: 1180 },
       { label: 'Desktop', name: 'desktop', width: 1440, height: 900 },
     ],
   },
-  preview: () => '/preview',
-}
+  preview: () => previewUrl(slug),
+})
 const access = { read: publishedOrTeam, readVersions: editors, create: editors, update: editors, delete: admins }
 
 export const contentCollection = (
@@ -64,17 +73,17 @@ export const contentCollection = (
 ): CollectionConfig => ({
   slug,
   labels,
-  admin: { useAsTitle, group: 'Koleksi', hideAPIURL: true, description: options.about, defaultColumns: [...options.columns, '_status', 'order'], ...preview },
+  admin: { useAsTitle, group: 'Koleksi', hideAPIURL: true, description: options.about, defaultColumns: [...options.columns, '_status', 'order'], ...preview(slug) },
   access,
   versions: drafts,
   defaultSort: 'order',
   fields: [...fields, { name: 'order', label: 'Urutan', type: 'number', defaultValue: 10, admin: { position: 'sidebar', description: 'Angka kecil tampil lebih dulu.' } }],
 })
 
-export const contentGlobal = (group: 'Halaman' | 'Link' | 'Pengaturan', slug: string, label: string, fields: Field[], description?: string): GlobalConfig => ({
+export const contentGlobal = (group: 'Halaman' | 'Link' | 'Pengaturan', slug: string, label: string, fields: Field[], description?: string, hidden = false): GlobalConfig => ({
   slug,
   label,
-  admin: { group, hideAPIURL: true, description, ...preview },
+  admin: { group, hideAPIURL: true, hidden, description, ...preview(slug) },
   access: { read: publishedOrTeam, readVersions: editors, update: editors },
   versions: { drafts: { autosave: { interval: 1500 } }, max: 30 },
   fields,

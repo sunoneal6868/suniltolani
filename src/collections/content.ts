@@ -1,13 +1,14 @@
-import { contentCollection, links, long, photo, row, text, wide } from '../content/fields'
+import { contentCollection, links, long, photo, row, text, unused, wide } from '../content/fields'
 
 export const Testimonials = contentCollection(
   'testimonials',
   { singular: 'Testimoni', plural: 'Testimoni' },
   'name',
-  { about: 'Kutipan di bagian "In their words".', columns: ['name', 'quote', 'role'] },
+  { about: 'Tiga testimoni tampil di homepage: satu besar, dua di sampingnya.', columns: ['name', 'quote', 'role'] },
   [
     long('quote', 'Kata mereka', 600),
-    row(text('name', 'Nama', 60), text('role', 'Jabatan dan perusahaan', 80), text('relation', 'Hubungan dengan lo (Client, Worked together)', 40)),
+    row(text('name', 'Nama', 60), text('role', 'Jabatan dan perusahaan', 80)),
+    ...unused(text('relation', 'Hubungan dengan lo', 40)),
   ],
 )
 
@@ -32,19 +33,19 @@ export const Ventures = contentCollection(
   'ventures',
   { singular: 'Service atau produk', plural: 'Services & produk' },
   'name',
-  { about: 'Service tampil di bagian Services, produk digital di barisan yang bisa digeser.', columns: ['name', 'logo', 'kind'] },
+  { about: 'Daftar usaha dan produk di halaman My Journey. Deskripsinya dibaca Google dan asisten AI.', columns: ['name', 'role', 'url'] },
   [
-    row(
-      { name: 'kind', label: 'Jenis', type: 'select', required: true, defaultValue: 'product', options: [{ label: 'Service', value: 'service' }, { label: 'Digital product', value: 'product' }] },
+    row(text('name', 'Nama', 40), text('role', 'Peran lo', 40)),
+    text('url', 'Alamat website', 300),
+    long('description', 'Deskripsi', 260),
+    { name: 'kind', label: 'Jenis', type: 'select', required: true, defaultValue: 'product', options: [{ label: 'Service', value: 'service' }, { label: 'Digital product', value: 'product' }] },
+    ...unused(
       { name: 'look', label: 'Gaya gambar', type: 'select', required: true, defaultValue: 'logo', options: [
         { label: 'Logo', value: 'logo' }, { label: 'Logo (jarak Sukha Tumuwuh)', value: 'sukha' }, { label: 'Logo (jarak KinerjaTim)', value: 'kinerja' }, { label: 'Foto produk', value: 'photo' }, { label: 'Nama sebagai tulisan', value: 'word' },
       ] },
+      photo('logo', 'Logo atau foto', false),
+      text('wordmarkTagline', 'Kalimat di bawah nama', 80, false),
     ),
-    row(text('name', 'Nama', 40), text('role', 'Peran lo', 40)),
-    long('description', 'Deskripsi', 260),
-    text('url', 'Alamat website', 300),
-    photo('logo', 'Logo atau foto', false),
-    text('wordmarkTagline', 'Kalimat di bawah nama (untuk "Nama sebagai tulisan")', 80, false),
   ],
 )
 
@@ -52,7 +53,7 @@ export const Gallery = contentCollection(
   'gallery',
   { singular: 'Foto In Action', plural: 'Foto In Action' },
   'title',
-  { about: 'Foto speaking dan workshop. Bagiannya dinyalakan di Halaman, Judul section, tab In Action.', columns: ['title', 'photo', 'place'] },
+  { about: 'Foto speaking dan workshop. Bagiannya dinyalakan di Halaman, In Action & kalimat footer.', columns: ['title', 'photo', 'place'] },
   [photo('photo', 'Foto'), row(text('title', 'Nama acara', 60), text('type', 'Jenis (Speaking, Workshop...)', 30, false), text('place', 'Kota', 40, false))],
 )
 
@@ -60,7 +61,7 @@ export const Press = contentCollection(
   'press',
   { singular: 'Liputan press', plural: 'Press' },
   'title',
-  { about: 'Daftar nama media di bagian Media.', columns: ['title', 'url'] },
+  { about: 'Daftar liputan media di halaman My Journey.', columns: ['title', 'url'] },
   [row(wide(text('title', 'Nama media', 60), '35%'), wide(text('url', 'Alamat artikel', 600), '65%'))],
 )
 
@@ -68,7 +69,7 @@ export const Essays = contentCollection(
   'essays',
   { singular: 'Essay', plural: 'Essay' },
   'title',
-  { about: 'Tulisan terbaru di bagian Writing.', columns: ['title', 'category', 'date'] },
+  { about: 'Dua esai teratas tampil di homepage.', columns: ['title', 'category', 'date'] },
   [
     text('title', 'Judul', 140),
     text('url', 'Alamat link', 600),
