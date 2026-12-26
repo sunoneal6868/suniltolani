@@ -21,12 +21,12 @@ describe('the calm home page', () => {
   it('opens calmly: one line, his portrait and one button, with no achievements on the first screen', () => {
     const hero = section('top')
     expect(hero).toContain('Sunil Tolani · The Clarity Architect')
-    expect(hero).toContain('<h1>Slow down. <em>See clearly. Then decide.</em></h1>')
+    expect(hero).toContain('<h1><span class="f-line">Slow down.</span> <em><span class="f-line">See clearly.</span> <span class="f-line">Then decide.</span></em></h1>')
     expect(hero).toContain('href="#situations">Find the right support</a>')
     expect(hero.match(/<a /g)).toHaveLength(1)
-    expect(hero).toContain('assets/portrait.jpg')
+    expect(hero.match(/assets\/portrait-cut\.webp/g)).toHaveLength(2)
     for (const loud of ['25+', 'four books', 'BigThinkersID', 'v2-orbits', 'v2-badge']) expect(hero).not.toContain(loud)
-    expect(hero.indexOf('<h1>')).toBeLessThan(hero.indexOf('v2-hero-photo'))
+    expect(hero.indexOf('<h1>')).toBeLessThan(hero.indexOf('f-photo'))
   })
 
   it('keeps the top bar to four links and one way to talk, and lists everything else in the footer', () => {
@@ -167,6 +167,22 @@ describe('the calm home page', () => {
     expect(bw).toContain('.in-colour')
     expect(bw.slice(bw.indexOf('prefers-reduced-motion: reduce'))).toContain('--bw-ease: 0ms')
     expect(readFileSync('public/home.js', 'utf8')).toContain('classList.toggle("in-colour")')
-    expect(page).toContain('home.js?v=2')
+    expect(page).toContain('home.js?v=3')
+  })
+
+  it('shows a photo uploaded in the Studio as it is, without the cut-out', () => {
+    const content = structuredClone(seedContent)
+    content.home.portrait = { url: '/media/new.jpg', width: 800, height: 900, alt: 'New photo' }
+    const own = renderHome(content)
+    expect(own).toContain('<figure class="f-photo f-whole"><img class="f-bw" src="/media/new.jpg" alt="New photo"')
+    expect(own).not.toContain('portrait-cut.webp')
+  })
+
+  it('clears the fog only for people who allow motion', () => {
+    const css = readFileSync('public/clear.css', 'utf8')
+    const at = css.indexOf('@media (prefers-reduced-motion: no-preference)')
+    expect(css.slice(0, at)).not.toContain('animation:')
+    expect(css.slice(at)).toContain('.f-photo { animation: f-focus')
+    expect(page).toContain('clear.css?v=1')
   })
 })

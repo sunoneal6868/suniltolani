@@ -26,7 +26,7 @@ describe('the Indonesian pages', () => {
   })
 
   it('are written in Indonesian, with Anda for the reader', () => {
-    expect(home).toContain('<h1>Pelan dulu. <em>Lihat dengan jernih, lalu putuskan.</em></h1>')
+    expect(home).toContain('<h1 class="f-long"><span class="f-line">Pelan dulu.</span> <em><span class="f-line">Lihat dengan jernih,</span> <span class="f-line">lalu putuskan.</span></em></h1>')
     expect(help).toContain('Apa yang bisa')
     expect(help).toContain('Fractional CEO')
     expect(journey).toContain('<span class="j-nowrap">Dua puluh lima</span>')

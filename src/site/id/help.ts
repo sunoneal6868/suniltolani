@@ -69,7 +69,7 @@ export const HELP_ID: HelpCopy = {
     message: 'Halo Sunil, saya kenal seseorang yang ingin bertemu Anda, dan mereka sudah setuju untuk diperkenalkan.\n\nNamanya:\nSaya kenal mereka dari:',
   },
   help: {
-    heading: 'Apa yang bisa *saya bantu?*',
+    heading: 'Manusianya *dan sistemnya*',
     opener: 'Saya melihat setiap tantangan lewat dua lensa: manusianya dan sistemnya.',
     text: 'Ada tantangan yang ada di dalam diri Anda. Ada yang ada di dalam bisnis Anda. Kebanyakan ada di keduanya. Pilih area yang paling sesuai dengan posisi Anda sekarang.',
     lenses: ['Manusianya', 'Sistemnya', 'Di sinilah kebanyakan tantangan berada'],

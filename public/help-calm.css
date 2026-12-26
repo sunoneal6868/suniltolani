@@ -1,0 +1,68 @@
+/* How Can I Help on the calm layer of the home page: same light, same thin type, same round glass cards.
+   Loaded after help.css, home.css and calm.css. Sage marks the personal area, sky the business area. */
+.help-calm { --section: clamp(4.5rem, 8vw, 7rem); }
+.help-calm h1, .help-calm h2, .help-calm h3 { font-weight: 300 !important; }
+.help-calm :is(.nav.solid, .nav.open) { background: rgba(251, 249, 244, .7); }
+
+/* First screen */
+.help-calm .hh { min-height: 0; padding: clamp(8rem, 17vh, 11rem) 0 clamp(3rem, 6vw, 5rem); background: none; overflow: visible; }
+.help-calm .hh-inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 0 clamp(2rem, 4vw, 4rem); align-items: end; }
+.help-calm .hh-eyebrow { grid-column: 1 / -1; color: var(--quiet); font-weight: 500; letter-spacing: .22em; }
+.help-calm .hh-eyebrow::before { background: var(--line-dark); }
+.help-calm .hh-title { font-size: clamp(3rem, 7vw, 6.6rem); line-height: 1; letter-spacing: -.025em; margin: 1.5rem 0 0; }
+.help-calm .hh-title em { font-weight: 300; }
+.help-calm .hh-line { font: 400 1.2rem/1.6 var(--text); color: var(--mute); padding-bottom: .8rem; }
+.help-calm .hh-line em { font-style: normal; }
+.help-calm .hh-paths, .help-calm .hh-more { grid-column: 1 / -1; }
+.help-calm .hh-path { padding: clamp(1.75rem, 3vw, 2.6rem); min-height: 15rem; border-radius: 1.75rem; border: 1px solid var(--glass-line); box-shadow: var(--glass); background: linear-gradient(155deg, var(--tone-bg), rgba(255, 255, 255, .5) 70%); }
+.help-calm .hh-path:nth-child(1), .help-calm .area-individual { --tone: var(--sage); --tone-bg: var(--sage-bg); }
+.help-calm .hh-path:nth-child(2), .help-calm .area-business { --tone: var(--sky); --tone-bg: var(--sky-bg); }
+.help-calm .hh-path:hover { transform: none; border-color: #fff; box-shadow: 0 2.25rem 4rem -2rem rgba(60, 45, 30, .24); }
+.help-calm .hh-path::before, .help-calm .svc article::before { background: radial-gradient(24rem circle at var(--x) var(--y), rgba(255, 255, 255, .7), transparent 60%); }
+.help-calm :is(.hh-path, .svc article, .collab-card article)::after { display: none; }
+.help-calm .hh-path b { font-weight: 300; font-size: clamp(1.7rem, 2.7vw, 2.4rem); line-height: 1.12; }
+.help-calm .hh-path-n { color: var(--tone); -webkit-text-stroke: 0; opacity: .3; }
+.help-calm :is(.hh-path-kicker, .hh-path-go) { color: var(--tone); }
+.help-calm .hh-path-go { margin-top: auto; padding-top: 1rem; }
+
+/* The two areas */
+.help-calm .area { background: none; border: 0; }
+.help-calm .area-head { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); grid-template-rows: auto; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.help-calm :is(.area-opener, .lens-opener, .refer-opener, .collab-opener, .svc-opener) { color: var(--mute) !important; }
+.help-calm .area-opener { font: 400 1.12rem/1.5 var(--text); margin: 0 0 .4rem; }
+.help-calm .area-opener em { font-style: normal; }
+.help-calm .area-guide { max-width: none; margin: 0 0 1.25rem; padding: 1.5rem clamp(1.5rem, 2.6vw, 2.4rem); border: 1px solid var(--glass-line); border-radius: 1.5rem; background: linear-gradient(120deg, var(--tone-bg), rgba(255, 255, 255, .45) 75%); box-shadow: var(--glass); }
+.help-calm :is(.svc article, .area-business .svc article, .collab-card article, .refer-how) { border-radius: 1.75rem; border: 1px solid var(--glass-line); background: var(--card); box-shadow: var(--glass); }
+.help-calm .area .svc article { background: linear-gradient(170deg, var(--tone-bg), rgba(255, 255, 255, .55) 34%); }
+.help-calm :is(.svc article, .collab-card article):hover { transform: none; border-color: #fff; box-shadow: 0 2.25rem 4rem -2rem rgba(60, 45, 30, .24); }
+.help-calm :is(.svc-label, .svc-go) { color: var(--tone); }
+.help-calm .svc-opener { font: 400 1.05rem/1.5 var(--text); color: var(--ink) !important; }
+.help-calm .svc-opener em { font-style: normal; }
+.help-calm .svc-points li::before { border-color: var(--tone); }
+.help-calm .svc article:hover .svc-points li::before { background: var(--tone); }
+.help-calm .svc-note { border: 0; border-radius: 1rem; background: rgba(255, 255, 255, .6); }
+
+/* Drawing, collaboration, referrals */
+.help-calm .lens { padding-block: var(--section); }
+.help-calm .collab { background: none; }
+.help-calm .collab::before { display: none; }
+.help-calm .collab-eyebrow { color: var(--quiet); font-weight: 500; }
+.help-calm .collab .collab-card:nth-child(1) article { background: linear-gradient(155deg, var(--sun-bg), rgba(255, 255, 255, .5) 60%); }
+.help-calm .collab .collab-card:nth-child(2) article { background: linear-gradient(155deg, var(--rose-bg), rgba(255, 255, 255, .5) 60%); }
+.help-calm .refer { background: none; }
+.help-calm :is(.refer-list, .refer-phrases) { border-top: 1px solid var(--line-dark); }
+.help-calm :is(.refer-list p, .refer-phrases-head p) { font: 400 1.05rem/1.5 var(--text); color: var(--mute); }
+.help-calm .refer-n { color: var(--quiet); }
+.help-calm .refer .shell .refer-how { background: linear-gradient(120deg, var(--sun-bg), var(--rose-bg) 50%, var(--sky-bg)); }
+.help-calm .refer-how::before { display: none; }
+
+/* Close: the same glass panel as the home page */
+.help-calm .finale { background: none; padding-top: 0; overflow: visible; }
+.help-calm .finale::before { display: none; }
+.help-calm .finale-inner { padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 6vw, 6rem); border-radius: 2.25rem; border: 1px solid var(--glass-line); background: var(--card); box-shadow: var(--glass); width: min(100% - 2 * var(--pad), 90rem - 2 * var(--pad)); margin-inline: auto; }
+.help-calm .finale h2 { font-size: clamp(2.6rem, 5.6vw, 5rem); }
+.help-calm .finale-opener { font: 400 1.12rem/1.6 var(--text); }
+.help-calm .finale-opener em { font-style: normal; }
+
+@media (max-width: 1040px) { .help-calm :is(.hh-inner, .area-head) { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .help-calm .hh-paths { margin-top: 1.5rem; } }
+@media (max-width: 700px) { .help-calm .hh { padding-top: 7rem; } .help-calm .hh-path { min-height: 0; } .help-calm :is(.svc article, .hh-path, .collab-card article) { border-radius: 1.4rem; } }

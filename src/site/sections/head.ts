@@ -62,7 +62,7 @@ ${raw(data)}
 </script>
 <link rel="preconnect" href="https://api.fontshare.com" />
 <link href="https://api.fontshare.com/v2/css?f[]=boska@300,400,401,500&f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="${at}style.css?v=38" />
+<link rel="stylesheet" href="${at}style.css?v=39" />
 <link rel="stylesheet" href="${at}motion.css?v=33" />
 ${[...(page?.styles ?? []), ...styles].map((href) => html`<link rel="stylesheet" href="${href}" />
 `)}
