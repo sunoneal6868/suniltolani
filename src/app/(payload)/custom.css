@@ -112,6 +112,8 @@ html { background: var(--theme-bg); font-size: 14.5px; }
 .app-header__step-nav-wrapper, .step-nav { min-width: 0; overflow: hidden; }
 .app-header__step-nav-wrapper { flex: 1; }
 .step-nav > * { white-space: nowrap; }
+.step-nav__home, .step-nav__home * { flex: none; }
+.step-nav__home { min-width: 18px; }
 .app-header__actions-wrapper, .app-header__account { flex: none; }
 .theme-toggle:hover { color: var(--studio-accent); border-color: var(--studio-accent); }
 
