@@ -38,21 +38,14 @@
   }), { threshold: 0.3 });
   headings.forEach((h) => io.observe(h));
 
-  /* 2. Scroll: reading progress and a slow drift on the hero circles */
+  /* 2. Scroll: reading progress */
   const bar = $(".progress");
-  const art = $(".hh-art");
-  const hero = $(".hh");
   let frame = 0;
   const draw = () => {
     frame = 0;
     const y = window.scrollY;
     const vh = window.innerHeight;
     if (bar) bar.style.transform = `scaleX(${clamp(y / Math.max(1, root.scrollHeight - vh))})`;
-    if (art && hero) {
-      const p = clamp(y / hero.offsetHeight);
-      art.style.translate = `0 ${p * 120}px`;
-      art.style.opacity = 1 - p * 0.8;
-    }
   };
   const request = () => { if (!frame) frame = requestAnimationFrame(draw); };
   window.addEventListener("scroll", request, { passive: true });

@@ -7,6 +7,7 @@ import { footer } from './sections/voice'
 import type { SiteContent } from './types'
 import { HELP_ID } from './id/help'
 import { lang, local, localized } from './lang'
+import { CALM_STYLES, HOME_STYLES } from './styles'
 import { HELP_PATH, SITE_URL } from './urls'
 
 /**
@@ -26,9 +27,6 @@ type Service = {
   /** which form the button opens, and what it fills in */
   form: { open: 'consult' | 'speak'; area?: string; format?: string }
 }
-
-/** The hero title is set in Boska Bold, a weight only this page needs. */
-const BOLD_FONT = 'https://api.fontshare.com/v2/css?f[]=boska@700,701&display=swap'
 
 type Area = { id: string; number: string; title: string; opener: string; guide?: string; services: Service[] }
 
@@ -96,7 +94,7 @@ const HELP_EN = {
     message: 'Hi Sunil, I know someone who’d like to meet you, and they’ve said it’s okay to introduce you.\n\nTheir name:\nHow I know them:',
   },
   help: {
-    heading: 'How can I *help you?*',
+    heading: 'The person *and the system*',
     opener: 'I look at every challenge through two lenses: the person and the system.',
     text: 'Some challenges sit inside you. Some sit inside your business. Most sit in both. Pick the area that fits where you are right now.',
     lenses: ['The person', 'The system', 'Most challenges live here'],
@@ -260,7 +258,6 @@ export const lenses = (labels: string[]): Raw => html`<svg class="lens-art" view
 
 const service = (s: Service, i: number): Raw => html`<li class="svc" id="${s.id}" data-reveal style="--i:${i}">
 <article>
-<p class="svc-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p>
 <h3>${s.title}</h3>
 <p class="svc-opener"><em>${s.opener}</em></p>
 <p class="svc-text">${s.text}</p>
@@ -280,7 +277,6 @@ ${s.outcome && html`<p class="svc-outcome">${emphasis(s.outcome)}</p>`}
 const area = (a: Area): Raw => html`<section class="area area-${a.id}" id="${a.id}" aria-labelledby="${a.id}-h">
 <div class="shell">
 <header class="area-head" data-reveal>
-<p class="area-num" aria-hidden="true">${a.number}</p>
 <h2 id="${a.id}-h">${a.title}</h2>
 <p class="area-opener"><em>${a.opener}</em></p>
 </header>
@@ -294,15 +290,13 @@ ${lines(a.services.map(service))}
 export function renderHelp(content: SiteContent): string {
   const { refer, help, close } = HELP
   const number = content.site.whatsapp
-  const marquee = HELP.areas.flatMap((a) => a.services.map((s) => s.title))
   return `<!DOCTYPE html>
-${html`<html lang="${lang()}" data-whatsapp="${number}" class="help-page">
-${head(content, { title: HELP.title, description: HELP.description, path: HELP_PATH, data: data(content), styles: [BOLD_FONT, '/help.css?v=6'] })}
+${html`<html lang="${lang()}" data-whatsapp="${number}" class="help-page home-calm help-calm">
+${head(content, { title: HELP.title, description: HELP.description, path: HELP_PATH, data: data(content), styles: [`/${HOME_STYLES}`, `/${CALM_STYLES}`, '/help.css?v=7', '/help-calm.css?v=1'] })}
 <body>
 ${header(content, HELP_PATH)}
 <main id="main">
 <section class="hh" id="top">
-<div class="hh-art" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="shell hh-inner">
 <p class="hh-eyebrow">${HELP.ui.eyebrow}</p>
 <h1 class="hh-title">${raw(HELP.heroTitle.map((line) => `<span class="line"><span>${emphasis(line).__raw}</span></span>`).join(' '))}</h1>
@@ -312,10 +306,7 @@ ${lines(HELP.paths.map((p, i) => html`<a class="hh-path" href="${p.href}"><span 
 </nav>
 <p class="hh-more">${HELP.stage.lead} <a href="${HELP.stage.href}">${HELP.stage.go}</a><span aria-hidden="true">·</span>${HELP.referLink.lead} <a href="${HELP.referLink.href}">${HELP.referLink.go}</a></p>
 </div>
-<div class="hh-scroll" aria-hidden="true"><span></span></div>
 </section>
-
-<div class="ticker" aria-hidden="true"><p>${raw(Array.from({ length: 2 }, () => marquee.map((t) => `<span>${t}</span><i>✦</i>`).join('')).join(''))}</p></div>
 
 <section class="lens shell" id="help" aria-labelledby="help-h">
 <header class="lens-head" data-reveal>
@@ -386,7 +377,7 @@ ${engageDialog(content)}
 <script src="/script.js?v=22"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
 <script src="/smooth.js?v=4"></script>
-<script src="/help.js?v=3"></script>
+<script src="/help.js?v=4"></script>
 </body>
 </html>`.__raw}
 `

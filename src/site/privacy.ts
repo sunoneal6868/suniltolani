@@ -1,6 +1,6 @@
 import { emphasis, html, lines, toString, type Raw } from './html'
 import { lang, local, localized } from './lang'
-import { HOME_STYLES } from './page'
+import { HOME_STYLES } from './styles'
 import { engageDialog } from './sections/engage'
 import { head } from './sections/head'
 import { header } from './sections/header'

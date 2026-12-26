@@ -133,19 +133,40 @@ export const photo = (image: Image, { alt = tr(image.alt), priority = false } = 
 
 const podcast = () => COLLABORATION.invitations.find((v) => v.dialog)
 
+/** The hero photo without its background, made by hand from portrait.jpg. */
+const PORTRAIT_CUT = '/assets/portrait-cut.webp'
+
+/** One line per sentence, so each can come out of the fog in turn. A long sentence breaks at its comma. *words* stay wine. */
+function heroTitle(title: string): Raw {
+  const [first, accent = ''] = title.split('*')
+  const rows = (text: string) => text.split(/(?<=[.?!,])\s+/).map((row) => row.trim()).filter(Boolean)
+  const set = (text: string) => raw(rows(text).map((row) => html`<span class="f-line">${row}</span>`.__raw).join(' '))
+  const long = rows(`${first} ${accent}`).some((row) => row.length > 15)
+  return html`<h1${long && raw(' class="f-long"')}>${set(first)}${accent && html` <em>${set(accent)}</em>`}</h1>`
+}
+
+/** The portrait twice: black and white below, colour on top inside a circle of light that follows the pointer (home.js). */
+function heroPortrait(image: Image): Raw {
+  const cut = image.originalAsset === 'portrait.jpg'
+  const src = cut ? PORTRAIT_CUT : source(image)
+  const size = image.width && image.height ? raw(` width="${Number(image.width)}" height="${Number(image.height)}"`) : ''
+  return html`<figure class="f-photo${cut ? '' : ' f-whole'}"><img class="f-bw" src="${src}" alt="${tr(image.alt)}"${size} fetchpriority="high" /><img class="f-colour" src="${src}" alt=""${size} /></figure>`
+}
+
 export function homeHero({ home }: SiteContent): Raw {
   const h = HOME.hero
-  return html`<section class="v2-hero c-hero" id="top">
+  return html`<section class="v2-hero c-hero f-hero" id="top">
 <div class="shell c-hero-grid">
 <div class="c-hero-text">
 <p class="v2-eyebrow">${h.eyebrow}</p>
-<h1>${emphasis(h.title)}</h1>
+${heroTitle(h.title)}
 <p class="v2-hero-body">${h.body}</p>
 <p class="v2-hero-actions"><a class="btn btn-wine" href="#situations">${h.primary}</a></p>
 </div>
-${home.portrait && html`<div class="c-hero-visual">
+${home.portrait && html`<div class="f-visual">
 <div class="c-breath" aria-hidden="true"></div>
-<figure class="v2-hero-photo">${photo(home.portrait, { priority: true })}</figure>
+${heroPortrait(home.portrait)}
+<div class="f-fog" aria-hidden="true"></div>
 </div>`}
 </div>
 </section>`

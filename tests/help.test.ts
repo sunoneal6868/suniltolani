@@ -28,7 +28,7 @@ describe('How Can I Help page', () => {
     expect(hero).toContain('<a href="#collaboration">Speaking and podcast guesting</a>')
     expect(hero).not.toContain('small ask')
     const order = ['Individual Area', 'Life Coaching', 'Counseling', 'Hypnotherapy Session', 'Business Area', 'Business Coaching', 'Business Consulting', 'Advisory (Fractional CEO)', 'Corporate Training', 'Invite as a Speaker', 'Invite as a Podcast Guest', 'How can you', 'Who can you refer me to?', 'Not sure which']
-    // from the two lenses on, after the hero and the moving band of service names
+    // from the two lenses on, after the hero
     const body = page.slice(page.indexOf('id="help"'))
     // a service is found by its card title, since the guide above the cards names them too
     const services = ['Life Coaching', 'Counseling', 'Hypnotherapy Session', 'Business Coaching', 'Business Consulting', 'Advisory (Fractional CEO)', 'Corporate Training']
@@ -74,11 +74,15 @@ describe('How Can I Help page', () => {
       expect(page).toContain(`<option>${area.replace(/&/g, '&amp;')}</option>`)
   })
 
-  it('sets the hero title in bold and keeps the page light', () => {
+  it('shares the calm look of the home page and keeps the page light', () => {
     expect(page).toContain('<h1 class="hh-title"><span class="line"><span>How can I</span></span> <span class="line"><span><em>help you?</em></span></span></h1>')
-    expect(page).toContain('boska@700')
+    expect(page).toContain('class="help-page home-calm help-calm"')
+    for (const file of ['/home.css', '/calm.css', '/help.css', '/help-calm.css']) expect(page).toContain(`href="${file}?v=`)
+    for (const busy of ['boska@700', 'class="ticker"', 'hh-art']) expect(page).not.toContain(busy)
+    // the question is asked once, at the top
+    expect(page.match(/<em>help you\?<\/em>/g)).toHaveLength(1)
     const css = readFileSync('public/help.css', 'utf8')
-    expect(css).toMatch(/\.hh-title \{[^}]*font-weight: 700/)
+    expect(readFileSync('public/help-calm.css', 'utf8')).toContain('.help-calm h1, .help-calm h2, .help-calm h3 { font-weight: 300 !important; }')
     expect(css).toMatch(/\.help-page body \{ background: var\(--paper\)/)
     expect(css).not.toMatch(/\.(hh|refer|refer-how|ticker|area-individual|area-business|svc article|finale) \{[^}]*background: var\(--(ink|ink-2|wine)\)/)
   })
