@@ -56,7 +56,7 @@ describe('My Journey page', () => {
   })
 
   it('marks itself in the menu and opens the form or How Can I Help from the closing panel', () => {
-    expect(page).toContain('<a href="/my-journey" aria-current="page">My Journey</a>')
+    expect(page).toContain('<a href="/my-journey" aria-current="page">Journey</a>')
     expect(page).toContain('<a class="btn btn-paper" href="#consult" data-open="consult">Tell me what’s going on</a>')
     expect(page).toContain('<a href="/how-can-i-help">See how I can help</a>')
   })
@@ -73,8 +73,8 @@ describe('My Journey page', () => {
 describe('Links to My Journey', () => {
   it('sits in the menu on every page and closes the home page\'s along-the-way block', () => {
     const home = renderHome(seedContent)
-    expect(home).toContain('<a href="/my-journey">My Journey</a>')
-    expect(renderHelp(seedContent)).toContain('<a href="/my-journey">My Journey</a>')
+    expect(home).toContain('<a href="/my-journey">Journey</a>')
+    expect(renderHelp(seedContent)).toContain('<a href="/my-journey">Journey</a>')
     expect(home).toContain('<a class="v2-text-link" href="/my-journey">Read my journey</a>')
   })
 

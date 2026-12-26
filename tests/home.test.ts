@@ -36,8 +36,10 @@ describe('the calm home page', () => {
     for (const link of ['href="#profile">About</a>', 'href="/how-can-i-help">How I Help</a>', 'href="#books">Ideas</a>', 'href="/my-journey">Journey</a>', 'class="nav-cta">'])
       expect(bar).toContain(link)
     const foot = page.slice(page.indexOf('class="footer-menu"'), page.indexOf('</nav>', page.indexOf('class="footer-menu"')))
-    for (const link of ['<a href="#experience">Fields</a>', '<a href="#writing">Writing</a>', '<a href="/gallery">Gallery</a>', '<a href="/how-can-i-help">How Can I Help</a>'])
-      expect(foot).toContain(link)
+    for (const link of ['<a href="#experience">Fields</a>', '<a href="#writing">Writing</a>', '<a href="/gallery">Gallery</a>']) expect(foot).toContain(link)
+    // one page, one name: the footer opens with the same four links as the top bar
+    const links = (part: string) => part.match(/<a href="[^"]*">[^<]*<\/a>/g)!.slice(0, 4)
+    expect(links(foot)).toEqual(links(bar))
   })
 
   it('lets each situation card fill the form with its sentence and leave the service unchosen', () => {
