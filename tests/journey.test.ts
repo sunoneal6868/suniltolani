@@ -27,7 +27,23 @@ describe('My Journey page', () => {
     const at = order.map((w) => road.indexOf(w))
     expect(at.every((i) => i >= 0)).toBe(true)
     expect([...at].sort((a, b) => a - b)).toEqual(at)
-    expect(page.match(/\b(19|20)\d\d\b/g)?.filter((y) => y !== '2013' && y !== '2026')).toEqual([])
+    // the books below the road carry their own dates from the Studio
+    expect(page.slice(0, page.indexOf('id="more"')).match(/\b(19|20)\d\d\b/g)?.filter((y) => y !== '2013' && y !== '2026')).toEqual([])
+  })
+
+  it('holds everything the home page leaves out: all books, ventures, conversations and press', () => {
+    const more = page.slice(page.indexOf('id="more"'), page.indexOf('id="certifications"'))
+    for (const book of seedContent.books) expect(more).toContain(book.title)
+    for (const v of seedContent.ventures) expect(more).toContain(`<b>${v.name}</b>`)
+    for (const p of seedContent.press) expect(more).toContain(p.title)
+    for (const text of ['id="ventures"', 'BigThinkersID', 'Mindset Merdeka', 'Interviews', 'As covered in']) expect(more).toContain(text)
+  })
+
+  it('shares the calm look and lets a tap bring its photos to colour', () => {
+    expect(page).toContain('class="home-v2 home-calm journey-page"')
+    expect(page).toContain('home.js?v=4')
+    expect(readFileSync('public/home.js', 'utf8')).toContain('.j-photo')
+    for (const busy of ['v2-ticker', 'v2-orbits', 'j-seal']) expect(page).not.toContain(busy)
   })
 
   it('names the stages without a count, keeps counseling non-clinical, and shows no prices or long dashes', () => {
@@ -45,10 +61,12 @@ describe('My Journey page', () => {
     expect(page).toContain('<a href="/how-can-i-help">See how I can help</a>')
   })
 
-  it('stops its motion for people who ask for less', () => {
+  it('fills the road on scroll only for people who allow motion', () => {
     const css = readFileSync('public/journey.css', 'utf8')
-    const reduced = css.slice(css.indexOf('prefers-reduced-motion'))
-    for (const rule of ['.j-steps::after', '.j-years::before', '.j-seal', '.j-turn-panel::before']) expect(reduced).toContain(rule)
+    const at = css.indexOf('prefers-reduced-motion: no-preference')
+    expect(css.slice(0, at)).not.toContain('animation:')
+    expect(css.match(/animation: /g)).toHaveLength(1)
+    expect(css.slice(at)).toContain('.j-steps::after { animation: j-fill')
   })
 })
 

@@ -61,11 +61,7 @@ const HOME_EN = {
   shelf: {
     heading: 'Get to know *how I think.*',
     body: 'Start with a book, an essay, or a conversation. Pick a subject you’ve already been thinking about.',
-    books: 'Explore the books',
-    essays: 'Read the essays',
-    watch: 'Watch BigThinkersID',
-    listen: 'Listen to Mindset Merdeka',
-    moreBooks: 'More books',
+    moreBooks: 'Books',
     bookMoment: 'With readers at AI Boss Camp, December 2026',
     essaysHeading: 'Recent essays',
     mediaHeading: 'Conversations',
@@ -73,19 +69,19 @@ const HOME_EN = {
     mediaListen: { title: 'Mindset Merdeka', text: 'Sunil’s podcast on Spotify.' },
     mediaInterviews: { title: 'Interviews', text: 'Sunil as a guest on other shows.' },
     venturesHeading: 'Ventures and products',
+    all: 'All books, conversations and ventures',
   },
   along: {
-    heading: 'What I’ve built *along the way*',
-    intro: 'For anyone who wants the background before we talk. The full story is on My Journey.',
+    heading: 'The man *behind the mind*',
+    bio: [
+      'I’ve spent over 25 years building software, systems and businesses. Over time, the question that held my attention moved from how a system runs to why the people inside it decide the way they do.',
+      'Today I help people notice the patterns they’ve stopped seeing, question the beliefs that hold them back, and choose their next step on purpose. I do that through coaching, books, conversations and Satori Triveka, the firm I founded.',
+    ],
     stats: [
       { n: '25+', text: 'years, from software architecture to the coaching room' },
       { n: '4', text: 'books, including *Gue Ogah Ribet* and *Udah, Gini Aja!*' },
-      { n: 'BigThinkersID', text: 'co-founder and host' },
       { n: '2013', text: 'the year my inner work began' },
     ],
-    rolesLabel: 'Roles I hold',
-    // the Studio's role list comes first, these follow
-    roles: ['Author', 'Speaker'],
     journey: 'Read my journey',
     gallery: 'See the gallery',
   },
@@ -94,7 +90,7 @@ const HOME_EN = {
     lenses: 'The method',
     proof: 'Proof',
     shelf: 'Ideas',
-    along: 'Along the way',
+    along: 'About me',
     stage: 'On stage',
   },
   close: {
@@ -307,26 +303,20 @@ const days = {
 }
 const written = (date: string) => (Number.isNaN(Date.parse(date)) ? '' : days[lang()].format(new Date(date)))
 
+/** The home page keeps one door into each kind of idea: a book, two essays, one conversation. The rest is on My Journey. */
 export function shelf(content: SiteContent): Raw {
   const s = HOME.shelf
   const { books, essays, links } = content
   const featured = books.find((b) => b.featured) ?? books[0]
-  const rest = books.filter((b) => b !== featured)
   const youtube = links.socials.find((l) => /youtube/i.test(l.url))?.url ?? links.media[0]?.url
-  const essaysUrl = links.writing[0]?.url
+  const writing = links.writing[0]
   // without books the menu drops its Books link, so the section takes another name
-  return html`<section class="v2-shelf" id="${books.length ? 'books' : 'shelf'}" aria-labelledby="shelf-h">
+  return html`<section class="v2-shelf s-shelf" id="${books.length ? 'books' : 'shelf'}" aria-labelledby="shelf-h">
 <div class="shell">
 <header class="v2-head">
 ${index(4, HOME.index.shelf)}
 <h2 id="shelf-h">${emphasis(s.heading)}</h2>
 <p>${s.body}</p>
-<p class="v2-shelf-nav">
-${featured && html`<a class="v2-text-link" href="#book-shelf">${s.books}</a>`}
-${essaysUrl && html`<a class="v2-text-link" ${link(essaysUrl)}>${s.essays}</a>`}
-${youtube && html`<a class="v2-text-link" ${link(youtube)}>${s.watch}</a>`}
-<a class="v2-text-link" ${link(showUrl(links.spotifyShowId))}>${s.listen}</a>
-</p>
 </header>
 ${featured && html`<article class="v2-feature" id="book-shelf" data-reveal>
 ${featured.cover && html`<figure>${picture(featured.cover, { lazy: true })}</figure>`}
@@ -335,85 +325,94 @@ ${featured.cover && html`<figure>${picture(featured.cover, { lazy: true })}</fig
 <p${language(featured)}>${featured.description}</p>
 ${featured.links.length > 0 && html`<p class="v2-links">${featured.links.map((l) => html`<a class="v2-text-link" ${link(l.url)}>${l.label}</a>`)}</p>`}
 </div>
-<figure class="v2-feature-moment">${photo(BOOK_GROUP)}<figcaption>${HOME.shelf.bookMoment}</figcaption></figure>
+<figure class="v2-feature-moment">${photo(BOOK_GROUP)}<figcaption>${s.bookMoment}</figcaption></figure>
 </article>`}
 <div class="v2-secondary" data-reveal>
-${rest.length > 0 && html`<div class="v2-books">
-<h3>${s.moreBooks}</h3>
-<ul>
-${lines(rest.map(smallBook))}
-</ul>
-<p class="v2-links"><a class="v2-text-link" ${link(links.booksFoot.url)}>${links.booksFoot.label}</a></p>
-</div>`}
 <div class="v2-essays" id="writing">
 <h3>${s.essaysHeading}</h3>
 ${essays.length > 0 && html`<ul>
-${lines(essays.slice(0, 4).map((e) => linkRow(e.url, 'essay', e.title, [e.category, written(e.date)].filter(Boolean).join(', '))))}
+${lines(essays.slice(0, 2).map((e) => linkRow(e.url, 'essay', e.title, [e.category, written(e.date)].filter(Boolean).join(', '))))}
 </ul>`}
-<p class="v2-links">${links.writing.map((l) => html`<a class="v2-text-link" ${link(l.url)}>${l.label}</a>`)}</p>
+${writing && html`<p class="v2-links"><a class="v2-text-link" ${link(writing.url)}>${writing.label}</a></p>`}
 </div>
 <div class="v2-media" id="media">
 <h3>${s.mediaHeading}</h3>
+<div class="s-talk">
 <figure class="v2-media-photo">${photo(STUDIO_PHOTO)}</figure>
+<ul>
+${youtube && linkRow(youtube, 'play', s.mediaWatch.title, s.mediaWatch.text)}
+</ul>
+</div>
+</div>
+</div>
+<p class="s-all"><a class="v2-text-link" href="${local(JOURNEY_PATH)}#more">${s.all}</a></p>
+</div>
+</section>`
+}
+
+/** Who he is, in his own words and in one screen. The road, the press and the ventures are on My Journey. */
+export function along(content: SiteContent): Raw {
+  const a = HOME.along
+  const { profile: p } = content
+  return html`<section class="c-along s-about" id="profile" aria-labelledby="along-h">
+<div class="shell">
+<div class="v2-about" data-reveal>
+${p.photo && html`<figure class="v2-about-photo">${photo(p.photo)}</figure>`}
+<div class="v2-about-text">
+${index(5, HOME.index.along)}
+<h2 id="along-h">${emphasis(a.heading)}</h2>
+${lines(a.bio.map((text) => html`<p>${emphasis(text)}</p>`))}
+<p class="v2-links"><a class="v2-text-link" href="${local(JOURNEY_PATH)}">${a.journey}</a><a class="v2-text-link" href="${local(GALLERY_PATH)}">${a.gallery}</a></p>
+</div>
+</div>
+<ul class="s-facts" data-reveal>
+${lines(a.stats.map((stat) => html`<li><b>${stat.n}</b><span>${emphasis(stat.text)}</span></li>`))}
+</ul>
+</div>
+</section>`
+}
+
+/** Books, conversations, press and ventures in full. It sits on My Journey, after the road. */
+export function everything(content: SiteContent, copy: { label: string; heading: string; intro: string }): Raw {
+  const s = HOME.shelf
+  const { books, links, press, ventures, mediaPage } = content
+  const youtube = links.socials.find((l) => /youtube/i.test(l.url))?.url ?? links.media[0]?.url
+  return html`<section class="j-more" id="more" aria-labelledby="more-h">
+<div class="shell">
+<header class="v2-head">
+${index(3, copy.label)}
+<h2 id="more-h">${emphasis(copy.heading)}</h2>
+<p>${copy.intro}</p>
+</header>
+${books.length > 0 && html`<div class="v2-books j-books" data-reveal>
+<h3>${s.moreBooks}</h3>
+<ul>
+${lines(books.map(smallBook))}
+</ul>
+<p class="v2-links"><a class="v2-text-link" ${link(links.booksFoot.url)}>${links.booksFoot.label}</a></p>
+</div>`}
+<div class="j-lists" data-reveal>
+<div class="v2-ventures" id="ventures"${ventures.length ? '' : ' hidden'}>
+<h3>${s.venturesHeading}</h3>
+<ul>
+${lines(ventures.map((v) => linkRow(v.url, 'site', v.name, v.role)))}
+</ul>
+</div>
+<div class="v2-media">
+<h3>${s.mediaHeading}</h3>
 <ul>
 ${youtube && linkRow(youtube, 'play', s.mediaWatch.title, s.mediaWatch.text)}
 ${linkRow(showUrl(links.spotifyShowId), 'listen', s.mediaListen.title, s.mediaListen.text)}
 ${linkRow(playlistUrl(links.playlistId), 'mic', s.mediaInterviews.title, s.mediaInterviews.text)}
 </ul>
 </div>
-</div>
-</div>
-</section>`
-}
-
-/**
- * What he has built, gathered in one calm place lower on the page: a few facts, his roles, the profile,
- * the press and his ventures. The full story stays on My Journey.
- */
-export function along(content: SiteContent): Raw {
-  const a = HOME.along
-  const { home, profile: p, press, ventures, mediaPage } = content
-  const roles = [...home.roles.items.map((r) => tr(r.title)), ...a.roles].filter((t, i, all) => t && all.indexOf(t) === i)
-  return html`<section class="c-along" id="profile" aria-labelledby="along-h">
-<div class="shell">
-<header class="v2-head">
-${index(5, HOME.index.along)}
-<h2 id="along-h">${emphasis(a.heading)}</h2>
-<p>${a.intro}</p>
-</header>
-<ul class="c-stats">
-${lines(a.stats.map((stat, i) => html`<li data-reveal style="--i:${i}"><b${stat.n.length > 5 ? raw(' class="c-word"') : ''}>${stat.n}</b><span>${emphasis(stat.text)}</span></li>`))}
-</ul>
-<div class="c-roles">
-<h3>${a.rolesLabel}</h3>
-<ul>
-${lines(roles.map((role) => html`<li>${role}</li>`))}
-</ul>
-</div>
-<div class="v2-about" data-reveal>
-${p.photo && html`<figure class="v2-about-photo">${photo(p.photo)}</figure>`}
-<div class="v2-about-text">
-<h3>${emphasis(p.heading)}</h3>
-<p class="v2-about-lede">${p.lede}</p>
-${lines(p.paragraphs.map((line) => html`<p>${emphasis(line.text)}</p>`))}
-<p class="v2-certs">${p.certifications}</p>
-</div>
-</div>
-<div class="v2-foot">
 ${press.length > 0 && html`<div class="v2-press">
 <h3>${mediaPage.pressHeading}</h3>
 <ul>
 ${lines(press.map((item) => linkRow(item.url, 'press', item.title)))}
 </ul>
 </div>`}
-<div class="v2-ventures" id="ventures"${ventures.length ? '' : ' hidden'}>
-<h3>${HOME.shelf.venturesHeading}</h3>
-<ul>
-${lines(ventures.map((v) => linkRow(v.url, 'site', v.name, v.role)))}
-</ul>
 </div>
-</div>
-<p class="v2-links c-along-links"><a class="v2-text-link" href="${local(JOURNEY_PATH)}">${a.journey}</a><a class="v2-text-link" href="${local(GALLERY_PATH)}">${a.gallery}</a></p>
 </div>
 </section>`
 }

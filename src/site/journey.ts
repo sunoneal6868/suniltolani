@@ -1,6 +1,6 @@
 import { emphasis, esc, html, lines, raw, toString, type Raw } from './html'
-import { index, photo, STAGE_PHOTO, STUDIO_PHOTO } from './home'
-import { HOME_STYLES } from './styles'
+import { everything, index, photo, STAGE_PHOTO, STUDIO_PHOTO } from './home'
+import { CALM_STYLES, HOME_STYLES } from './styles'
 import { engageDialog } from './sections/engage'
 import { head } from './sections/head'
 import { header } from './sections/header'
@@ -78,6 +78,7 @@ const JOURNEY_EN = {
       { icon: 'media', title: 'Media and authorship', items: ['Four books', 'BigThinkersID', 'Mindset Merdeka', 'Essays on Substack and Medium'] },
     ],
   },
+  more: { label: 'All of it', heading: 'Books, press *and ventures*', intro: 'Everything I’ve written, hosted and built, in one place.' },
   certs: {
     label: 'Certifications',
     heading: '*Certifications*',
@@ -108,7 +109,6 @@ const svgIcon = (name: string): Raw =>
 
 const step = (s: Step, n: number): Raw => html`<li class="j-step${s.photo ? ' j-step-photo' : ''}" data-reveal>
 <span class="j-node" aria-hidden="true"></span>
-<p class="j-n" aria-hidden="true">${String(n).padStart(2, '0')}</p>
 <div class="j-body">
 <h3><span class="sr-only">${String(n).padStart(2, '0')}. </span>${s.title}</h3>
 <p>${emphasis(s.text)}</p>
@@ -136,15 +136,14 @@ function data(c: SiteContent): object {
 export function renderJourney(content: SiteContent): string {
   const j = JOURNEY
   const portrait = content.profile.photo ?? content.home.portrait
-  const titles = [...j.before, ...j.after].map((s) => s.title)
   const before = j.before.length
   return `<!DOCTYPE html>
-${toString(html`<html lang="${lang()}" data-whatsapp="${content.site.whatsapp}" class="home-v2 journey-page">
-${head(content, { title: j.title, description: j.description, path: JOURNEY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, '/journey.css?v=1'] })}
+${toString(html`<html lang="${lang()}" data-whatsapp="${content.site.whatsapp}" class="home-v2 home-calm journey-page">
+${head(content, { title: j.title, description: j.description, path: JOURNEY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, `/${CALM_STYLES}`, '/journey.css?v=2'] })}
 <body>
 ${header(content, JOURNEY_PATH)}
 <main id="main">
-<section class="v2-hero v2-grid-bg j-hero" id="top">
+<section class="v2-hero j-hero" id="top">
 <div class="shell v2-hero-grid">
 <div class="v2-hero-text">
 <p class="v2-eyebrow">${j.eyebrow}</p>
@@ -153,14 +152,12 @@ ${header(content, JOURNEY_PATH)}
 <p class="v2-hero-proof">${lines(j.roles.map((r) => html`<span>${r}</span>`))}</p>
 </div>
 ${portrait && html`<div class="v2-hero-visual">
-<div class="v2-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="c-breath" aria-hidden="true"></div>
 <figure class="v2-hero-photo">${photo(portrait, { priority: true })}</figure>
 <p class="j-years" aria-hidden="true"><b>${j.years.n}</b><span>${j.years.label}</span></p>
 </div>`}
 </div>
 </section>
-
-<div class="v2-ticker" aria-hidden="true"><p>${raw(Array.from({ length: 2 }, () => titles.map((t) => `<span>${esc(t)}</span><i>✦</i>`).join('')).join(''))}</p></div>
 
 <section class="j-road" id="road" aria-labelledby="road-h">
 <div class="shell">
@@ -185,7 +182,7 @@ ${lines(j.after.map((s, i) => step(s, before + i + 1)))}
 </div>
 </section>
 
-<section class="j-bring v2-grid-bg" id="bring" aria-labelledby="bring-h">
+<section class="j-bring" id="bring" aria-labelledby="bring-h">
 <div class="shell">
 <header class="v2-head">
 ${index(2, j.bring.label)}
@@ -201,12 +198,14 @@ ${lines(j.bring.items.map((b, i) => html`<li class="j-card" data-reveal style="-
 </div>
 </section>
 
+${everything(content, j.more)}
+
 <section class="j-certs" id="certifications" aria-labelledby="certs-h">
 <div class="shell">
-${index(3, j.certs.label)}
+${index(4, j.certs.label)}
 <h2 id="certs-h">${emphasis(j.certs.heading)}</h2>
 <ul class="j-cert-grid">
-${lines(j.certs.items.map((c, i) => html`<li class="j-cert" data-reveal style="--i:${i}"><span class="j-seal" aria-hidden="true">✦</span>${c}</li>`))}
+${lines(j.certs.items.map((c, i) => html`<li class="j-cert" data-reveal style="--i:${i}">${c}</li>`))}
 </ul>
 </div>
 </section>
@@ -214,7 +213,6 @@ ${lines(j.certs.items.map((c, i) => html`<li class="j-cert" data-reveal style="-
 <section class="v2-close" id="work" aria-labelledby="close-h">
 <div class="shell">
 <div class="v2-close-panel" data-reveal>
-<div class="v2-orbits v2-orbits-close" aria-hidden="true"><i></i><i></i><i></i></div>
 <h2 id="close-h">${emphasis(j.close.heading)}</h2>
 <p>${j.close.body}</p>
 <p><a class="btn btn-paper" href="#consult" data-open="consult">${j.close.primary}</a></p>
@@ -226,6 +224,7 @@ ${lines(j.certs.items.map((c, i) => html`<li class="j-cert" data-reveal style="-
 ${footer(content, JOURNEY_PATH)}
 ${engageDialog(content)}
 <script src="/script.js?v=22"></script>
+<script src="/home.js?v=4" defer></script>
 </body>
 </html>`)}
 `

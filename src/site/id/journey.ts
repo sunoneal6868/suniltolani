@@ -64,6 +64,7 @@ export const JOURNEY_ID: JourneyCopy = {
       { icon: 'media', title: 'Media dan kepenulisan', items: ['Empat buku', 'BigThinkersID', 'Mindset Merdeka', 'Esai di Substack dan Medium'] },
     ],
   },
+  more: { label: 'Selengkapnya', heading: 'Buku, media, *dan usaha*', intro: 'Semua yang saya tulis, pandu, dan bangun, di satu tempat.' },
   certs: {
     label: 'Sertifikasi',
     heading: '*Sertifikasi*',

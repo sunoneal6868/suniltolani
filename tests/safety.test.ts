@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { seedContent } from '../src/seed/content'
+import { renderJourney } from '../src/site/journey'
 import { renderHome } from '../src/site/page'
 import type { Image, SiteContent } from '../src/site/types'
 
@@ -8,6 +9,12 @@ const render = (change: (content: SiteContent) => void) => {
   const content = structuredClone(seedContent)
   change(content)
   return renderHome(content)
+}
+/** All books, the ventures and the press are on My Journey. */
+const journey = (change: (content: SiteContent) => void) => {
+  const content = structuredClone(seedContent)
+  change(content)
+  return renderJourney(content)
 }
 const section = (page: string, id: string) => page.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`))?.[0] ?? ''
 const uploaded: Image = { alt: 'New photo', url: '/api/media/file/new-photo.webp', width: 900, height: 1200 }
@@ -34,7 +41,7 @@ describe('whatever the owner types is shown safely', () => {
   })
 
   it('turns *words* into italics and **words** into bold', () => {
-    const page = render((c) => (c.profile.heading = '**Bold** and *soft*'))
+    const page = render((c) => (c.headings.footerLine = '**Bold** and *soft*'))
     expect(page).toContain('<strong>Bold</strong> and <em>soft</em>')
   })
 })
@@ -52,31 +59,35 @@ describe('an empty part is left out', () => {
     expect(page).not.toContain('href="#books"')
   })
 
-  it('drops the shelf when only the featured book is left', () => {
-    expect(render((c) => (c.books = c.books.filter((b) => b.featured)))).not.toContain('class="v2-books"')
+  it('drops the book list on My Journey when there are none', () => {
+    expect(journey((c) => (c.books = []))).not.toContain('v2-books')
   })
 
   it('shows no picture for a book without a cover', () => {
-    const page = render((c) => c.books.forEach((b) => (b.cover = null)))
-    expect(section(page, 'books')).toContain('Udah, Tenang Aja!')
-    expect(section(page, 'books')).not.toContain('assets/book-')
-    expect(section(page, 'books')).not.toContain('v2-cover')
+    const bare = (c: SiteContent) => c.books.forEach((b) => (b.cover = null))
+    for (const part of [section(render(bare), 'books'), section(journey(bare), 'more')]) {
+      expect(part).toContain('Udah, Gini Aja!')
+      expect(part).not.toContain('assets/book-')
+      expect(part).not.toContain('v2-cover')
+    }
   })
 
   it('lists only the ventures the Studio has', () => {
-    const page = render((c) => (c.ventures = c.ventures.filter((v) => v.kind === 'service')))
+    const page = journey((c) => (c.ventures = c.ventures.filter((v) => v.kind === 'service')))
     expect(page).toContain('<b>Satori Triveka</b>')
     expect(page).not.toContain('<b>KinerjaTim</b>')
   })
 
   it('drops the ventures link when there is nothing to show', () => {
-    const page = render((c) => (c.ventures = []))
-    expect(page).not.toContain('href="#ventures"')
-    expect(page).toContain('<div class="v2-ventures" id="ventures" hidden>')
+    const none = (c: SiteContent) => (c.ventures = [])
+    expect(render(none)).not.toContain('#ventures"')
+    expect(journey(none)).not.toContain('href="#ventures"')
+    expect(journey(none)).toContain('<div class="v2-ventures" id="ventures" hidden>')
   })
 
   it('drops the press list', () => {
-    expect(render((c) => (c.press = []))).not.toContain('As covered in')
+    expect(journey(() => {})).toContain('As covered in')
+    expect(journey((c) => (c.press = []))).not.toContain('As covered in')
   })
 })
 

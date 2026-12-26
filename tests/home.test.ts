@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 import { seedContent } from '../src/seed/content'
+import { renderJourney } from '../src/site/journey'
 import { renderHome } from '../src/site/page'
 
 const page = renderHome(seedContent)
@@ -79,22 +80,24 @@ describe('the calm home page', () => {
     expect(page).toContain('<option>BigThinkersID brand partnership</option>')
   })
 
-  it('puts Udah, Gini Aja! first on the shelf, with the essays and conversations beside it', () => {
+  it('keeps the shelf to one book, two essays and one conversation, and sends the rest to My Journey', () => {
     const shelf = section('books')
-    expect(shelf.indexOf('Udah, Gini Aja!')).toBeLessThan(shelf.indexOf('Udah, Tenang Aja!'))
+    expect(shelf).toContain('Udah, Gini Aja!')
+    expect(shelf).not.toContain('Udah, Tenang Aja!')
     for (const id of ['book-shelf', 'writing', 'media']) expect(shelf).toContain(`id="${id}"`)
-    for (const label of ['Explore the books', 'Read the essays', 'Watch BigThinkersID', 'Listen to Mindset Merdeka']) expect(shelf).toContain(label)
+    expect(shelf.slice(shelf.indexOf('id="writing"'), shelf.indexOf('id="media"')).match(/class="v2-row"/g)).toHaveLength(2)
+    expect(shelf.slice(shelf.indexOf('id="media"')).match(/class="v2-row"/g)).toHaveLength(1)
+    expect(shelf).toContain('href="/my-journey#more">All books, conversations and ventures</a>')
   })
 
-  it('gathers what he has built in one block lower down: facts, roles, profile, press and ventures', () => {
+  it('introduces him in the first person, with three facts and the way to the full story', () => {
     const along = section('profile')
-    for (const fact of ['<b>25+</b>', '<b>4</b>', '<b class="c-word">BigThinkersID</b>', '<b>2013</b>']) expect(along).toContain(fact)
-    for (const role of ['Life Coach', 'Business Coach', 'AI Enabler', 'Podcast Host', 'Author', 'Speaker']) expect(along).toContain(`<li>${role}</li>`)
-    expect(along).toContain(seedContent.profile.certifications)
-    expect(along).toContain('id="ventures"')
-    for (const name of ['Satori Triveka', 'Sukha Tumuwuh', 'KinerjaTim', 'Media Indonesia']) expect(along).toContain(name)
+    expect(along).toContain('<p>I’ve spent over 25 years building software, systems and businesses.')
+    expect(along).toContain('Satori Triveka, the firm I founded.')
+    for (const fact of ['<b>25+</b>', '<b>4</b>', '<b>2013</b>']) expect(along).toContain(fact)
     expect(along).toContain('href="/my-journey">Read my journey</a>')
     expect(along).toContain('href="/gallery">See the gallery</a>')
+    for (const moved of ['id="ventures"', 'As covered in', seedContent.profile.certifications]) expect(page).not.toContain(moved)
   })
 
   it('closes with one main button and two quiet links', () => {
@@ -105,9 +108,11 @@ describe('the calm home page', () => {
     expect(close).toContain('data-open="collaborate">Propose a collaboration</a>')
   })
 
-  it('keeps every menu link pointing at something on the page', () => {
-    for (const item of seedContent.navigation.items.filter((i) => i.href.startsWith('#')))
+  it('keeps every menu link pointing at something, with the ventures on My Journey', () => {
+    for (const item of seedContent.navigation.items.filter((i) => i.href.startsWith('#') && i.href !== '#ventures'))
       expect(page, item.href).toContain(`id="${item.href.slice(1)}"`)
+    expect(page).toContain('<a href="/my-journey#ventures">Ventures</a>')
+    expect(renderJourney(seedContent)).toContain('id="ventures"')
   })
 
   it('asks what is happening first and says WhatsApp opens a draft to review', () => {
@@ -129,8 +134,9 @@ describe('the calm home page', () => {
     expect(css).not.toMatch(/parallax|scroll-snap|position: sticky/)
   })
 
-  it('shows the media, essay, press and venture links as rows with an icon and an arrow', () => {
-    const shelf = section('books') + section('profile')
+  it('shows the media, essay, press and venture links, here and on My Journey, as rows with an icon and an arrow', () => {
+    const journey = renderJourney(seedContent)
+    const shelf = section('books') + journey.slice(journey.indexOf('id="more"'))
     for (const id of ['media', 'writing', 'ventures']) {
       const part = shelf.slice(shelf.indexOf(`id="${id}"`))
       expect(part.slice(0, part.indexOf('</ul>'))).toContain('class="v2-row"')
@@ -154,7 +160,7 @@ describe('the calm home page', () => {
     const calm = css.slice(css.indexOf('prefers-reduced-motion: reduce'))
     expect(calm).toContain('.c-breath { animation: none;')
     expect(page).toContain('class="home-v2 home-calm"')
-    expect(page).toContain('calm.css?v=4')
+    expect(page).toContain('calm.css?v=5')
   })
 
   it('shows every photo of Sunil in studio black and white that turns to colour on hover, focus or tap, and leaves book covers alone', () => {
@@ -167,7 +173,7 @@ describe('the calm home page', () => {
     expect(bw).toContain('.in-colour')
     expect(bw.slice(bw.indexOf('prefers-reduced-motion: reduce'))).toContain('--bw-ease: 0ms')
     expect(readFileSync('public/home.js', 'utf8')).toContain('classList.toggle("in-colour")')
-    expect(page).toContain('home.js?v=3')
+    expect(page).toContain('home.js?v=4')
   })
 
   it('shows a photo uploaded in the Studio as it is, without the cut-out', () => {

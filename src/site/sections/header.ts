@@ -50,6 +50,8 @@ export function menuLinks({ navigation, ...content }: SiteContent, at?: string):
       if (item.href === '#in-action') return html`<a href="${back}#in-action" data-in-action${visible.inAction ? '' : ' hidden'}>${item.label}</a>`
       // a link to a section with nothing in it would lead nowhere
       if ((item.href === '#books' && !visible.books) || (item.href === '#ventures' && !visible.ventures)) return null
+      // the ventures live on My Journey
+      if (item.href === '#ventures') return html`<a href="${at === JOURNEY_PATH ? '' : local(JOURNEY_PATH)}#ventures">${item.label}</a>`
       if (PAGES.some((page) => page.href === item.href))
         return html`<a href="${local(item.href)}"${at === item.href ? html` aria-current="page"` : ''}>${pageLabel(item.href, item.label)}</a>`
       return html`<a href="${item.href.startsWith('#') ? back + item.href : '#'}">${item.label}</a>`
