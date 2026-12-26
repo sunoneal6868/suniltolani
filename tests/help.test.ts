@@ -126,7 +126,7 @@ describe('How Can I Help page', () => {
   })
 
   it('is linked from the home page menu, the sitemap and the summary for AI assistants', () => {
-    expect(renderHome(seedContent)).toContain('<a href="/how-can-i-help">How Can I Help</a>')
+    expect(renderHome(seedContent)).toContain('<a href="/how-can-i-help">How I Help</a>')
     expect(sitemap(seedContent)).toContain('<loc>https://suniltolani.com/how-can-i-help</loc>')
     expect(llms(seedContent)).toContain('https://suniltolani.com/how-can-i-help')
   })

@@ -108,9 +108,9 @@ export const EngageForms = contentGlobal('Halaman', 'engage', 'Form', [
 /* ---------- Link ---------- */
 
 export const Navigation = contentGlobal('Link', 'navigation', 'Menu', [
-  list('items', 'Menu di atas', 'Menu', [row(wide(text('label', 'Tulisan', 18), '35%'), wide(text('href', 'Menuju ke', 300), '65%'))]),
+  list('items', 'Link di footer', 'Link', [row(wide(text('label', 'Tulisan', 18), '35%'), wide(text('href', 'Menuju ke', 300), '65%'))]),
   text('ctaLabel', 'Tombol menu', 18),
-])
+], 'About, How I Help, Ideas, dan Journey selalu tampil dengan nama yang sama di menu atas dan footer, jadi nama Profile dan Books di sini tidak dipakai. Link lainnya tampil di footer.')
 
 export const LinksPage = contentGlobal('Link', 'links', 'Sosial media & link tombol', [
   tabs(
