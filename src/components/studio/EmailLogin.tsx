@@ -15,6 +15,8 @@ export function EmailLogin({ initPageResult }: AdminViewServerProps) {
         <p>Tulis email lo, link masuk dikirim ke sana. Tanpa password.</p>
         <EmailLoginForm />
       </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="studio-login__photo" src="/assets/portrait-cut.webp" alt="" />
     </main>
   )
 }

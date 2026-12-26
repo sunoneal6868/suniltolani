@@ -33,10 +33,11 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     avatar: 'default',
-    // the website is black, and so is the Studio
-    theme: 'dark',
+    // light like the website, or dark for the evening: the button in the top bar switches
+    theme: 'all',
     // sign-in is by emailed link, so the password form is replaced
     components: {
+      actions: ['/components/studio/ThemeToggle#ThemeToggle'],
       beforeNavLinks: ['/components/studio/NavHome#NavHome'],
       graphics: { Icon: '/components/studio/Brand#Mark', Logo: '/components/studio/Brand#Logo' },
       views: {
