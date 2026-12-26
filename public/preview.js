@@ -19,6 +19,16 @@
     if (part) scrollTo({ top: part.getBoundingClientRect().top + scrollY - 90, behavior: "instant" });
   });
   if (y) addEventListener("load", () => { (window.__lenis ? window.__lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y)); sessionStorage.removeItem("st-preview-y"); });
+  // EN | ID shows the draft in that language, instead of leaving for the public page
+  addEventListener("click", (e) => {
+    const link = e.target instanceof Element && e.target.closest("[data-lang]");
+    if (!link) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const next = new URL(location.href);
+    next.searchParams.set("lang", link.dataset.lang);
+    location.replace(next);
+  }, true);
   const tag = document.createElement("div");
   tag.className = "preview-tag";
   tag.textContent = "Preview · draft";

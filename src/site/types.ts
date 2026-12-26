@@ -24,7 +24,10 @@ export type Links = {
   spotifyShowId: string
 }
 export type Navigation = { items: { label: string; href: string }[]; ctaLabel: string }
+/** One text per language, written by the owner. */
+export type InBoth<T> = { english: T; indonesian: T }
 export type Home = {
+  opening?: InBoth<{ title: string; body: string }>
   name: string
   tagline: string
   headline: Line[]
@@ -39,6 +42,7 @@ export type Home = {
   band: Line[]
 }
 export type Profile = {
+  about?: InBoth<{ heading: string; bio: string }>
   heading: string
   lede: string
   paragraphs: Line[]

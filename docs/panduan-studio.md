@@ -33,7 +33,7 @@ Di atasnya ada tombol cepat (upload gambar, tambah testimoni, tambah esai, buat 
 
 **Siang atau malam:** tombol bulan/matahari di kanan atas mengganti tampilan. Awalnya mengikuti setelan perangkat lo.
 
-**Yang tidak ada di Studio:** judul besar, kalimat pembuka dan bio di homepage diatur di kode. Kolom dari desain lama disembunyikan, isinya tetap tersimpan.
+**Yang tidak ada di Studio:** teks halaman How I Help, cerita di My Journey, dan judul-judul bagian homepage diatur di kode. Kolom dari desain lama disembunyikan, isinya tetap tersimpan.
 
 Link milik satu buku, produk atau artikel diedit langsung di datanya masing-masing.
 
@@ -49,6 +49,12 @@ Daftar berisi beberapa baris (misalnya link beli di satu buku) tampil tertutup. 
 - Apit kata dengan satu bintang supaya miring dan berwarna: `*Create freely.*`.
 
 **Batas panjang:** kolom yang bisa merusak desain (judul, tombol) punya batas huruf. Teks yang terlalu panjang tetap tersimpan sebagai draft, tapi ditolak saat Publikasikan. Pendekkan dulu, lalu publikasikan lagi.
+
+**Judul besar, kalimat pembuka dan bio** ada dalam dua bahasa, Inggris dan Indonesia. Ubah dua-duanya:
+- **Beranda > Kata-kata di layar pertama:** judul besar dan kalimat pembuka. Tiap kalimat di judul tampil di barisnya sendiri.
+- **Profil > Tentang lo, di homepage:** judul dan bio. Beri satu baris kosong untuk memulai paragraf baru.
+
+Klik **EN** atau **ID** di preview untuk melihat masing-masing bahasa.
 
 ## 4. Melihat dulu sebelum tayang (preview)
 

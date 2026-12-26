@@ -1,8 +1,9 @@
+import { ABOUT, OPENING } from '../content/words'
 import { emphasis, html, lines, link, raw, type Raw } from './html'
 import { picture, source } from './picture'
 import { COLLABORATION } from './sections/collaboration'
 import { inAction } from './sections/about'
-import type { Book, Image, SiteContent, Testimonial } from './types'
+import type { InBoth, Book, Image, SiteContent, Testimonial } from './types'
 import { HELP, lenses as lensArt } from './help'
 import { GALLERY_PATH, HELP_PATH, JOURNEY_PATH, playlistUrl, showUrl } from './urls'
 import { HOME_ID } from './id/home'
@@ -17,12 +18,7 @@ import { lang, local, localized } from './lang'
  * ventures, links and the WhatsApp number still come from the Studio.
  */
 const HOME_EN = {
-  hero: {
-    eyebrow: 'Sunil Tolani · The Clarity Architect',
-    title: 'Slow down. *See clearly. Then decide.*',
-    body: 'I work with people facing a crossroads and founders facing tough calls. Together, we look at what’s shaping the decision and what you can change next.',
-    primary: 'Find the right support',
-  },
+  hero: { primary: 'Find the right support' },
   situations: {
     heading: 'Which one *sounds like you?*',
     intro: 'Start with what’s happening. We can figure out what kind of help fits from there.',
@@ -72,11 +68,6 @@ const HOME_EN = {
     all: 'All books, conversations and ventures',
   },
   along: {
-    heading: 'The man *behind the mind*',
-    bio: [
-      'I’ve spent over 25 years building software, systems and businesses. Over time, the question that held my attention moved from how a system runs to why the people inside it decide the way they do.',
-      'Today I help people notice the patterns they’ve stopped seeing, question the beliefs that hold them back, and choose their next step on purpose. I do that through coaching, books, conversations and Satori Triveka, the firm I founded.',
-    ],
     stats: [
       { n: '25+', text: 'years, from software architecture to the coaching room' },
       { n: '4', text: 'books, including *Gue Ogah Ribet* and *Udah, Gini Aja!*' },
@@ -132,13 +123,17 @@ const podcast = () => COLLABORATION.invitations.find((v) => v.dialog)
 /** The hero photo without its background, made by hand from portrait.jpg. */
 const PORTRAIT_CUT = '/assets/portrait-cut.webp'
 
+/** The owner's words in the page's language. (A field cannot be called `id`, so the names are written out.) */
+const mine = <T>(words?: InBoth<T>): T | undefined => words?.[lang() === 'id' ? 'indonesian' : 'english']
+
 /** One line per sentence, so each can come out of the fog in turn. A long sentence breaks at its comma. *words* stay wine. */
 function heroTitle(title: string): Raw {
-  const [first, accent = ''] = title.split('*')
+  // the pieces between stars, in turn plain and wine
+  const parts = title.split('*').map((text) => text.trim())
   const rows = (text: string) => text.split(/(?<=[.?!,])\s+/).map((row) => row.trim()).filter(Boolean)
   const set = (text: string) => raw(rows(text).map((row) => html`<span class="f-line">${row}</span>`.__raw).join(' '))
-  const long = rows(`${first} ${accent}`).some((row) => row.length > 15)
-  return html`<h1${long && raw(' class="f-long"')}>${set(first)}${accent && html` <em>${set(accent)}</em>`}</h1>`
+  const long = parts.flatMap(rows).some((row) => row.length > 15)
+  return html`<h1${long && raw(' class="f-long"')}>${raw(parts.map((text, i) => (!text ? '' : i % 2 ? html`<em>${set(text)}</em>`.__raw : set(text).__raw)).filter(Boolean).join(' '))}</h1>`
 }
 
 /** The portrait twice: black and white below, colour on top inside a circle of light that follows the pointer (home.js). */
@@ -151,12 +146,13 @@ function heroPortrait(image: Image): Raw {
 
 export function homeHero({ home }: SiteContent): Raw {
   const h = HOME.hero
+  const words = mine(home.opening)
   return html`<section class="v2-hero c-hero f-hero" id="top">
 <div class="shell c-hero-grid">
 <div class="c-hero-text">
-<p class="v2-eyebrow">${h.eyebrow}</p>
-${heroTitle(h.title)}
-<p class="v2-hero-body">${h.body}</p>
+<p class="v2-eyebrow">${home.name} · ${home.tagline}</p>
+${heroTitle(words?.title || OPENING[lang()].title)}
+<p class="v2-hero-body">${words?.body || OPENING[lang()].body}</p>
 <p class="v2-hero-actions"><a class="btn btn-wine" href="#situations">${h.primary}</a></p>
 </div>
 ${home.portrait && html`<div class="f-visual">
@@ -354,14 +350,16 @@ ${youtube && linkRow(youtube, 'play', s.mediaWatch.title, s.mediaWatch.text)}
 export function along(content: SiteContent): Raw {
   const a = HOME.along
   const { profile: p } = content
+  const words = mine(p.about)
+  const bio = (words?.bio || ABOUT[lang()].bio).split(/\n\s*\n/).filter((text) => text.trim())
   return html`<section class="c-along s-about" id="profile" aria-labelledby="along-h">
 <div class="shell">
 <div class="v2-about" data-reveal>
 ${p.photo && html`<figure class="v2-about-photo">${photo(p.photo)}</figure>`}
 <div class="v2-about-text">
 ${index(5, HOME.index.along)}
-<h2 id="along-h">${emphasis(a.heading)}</h2>
-${lines(a.bio.map((text) => html`<p>${emphasis(text)}</p>`))}
+<h2 id="along-h">${emphasis(words?.heading || ABOUT[lang()].heading)}</h2>
+${lines(bio.map((text) => html`<p>${emphasis(text)}</p>`))}
 <p class="v2-links"><a class="v2-text-link" href="${local(JOURNEY_PATH)}">${a.journey}</a><a class="v2-text-link" href="${local(GALLERY_PATH)}">${a.gallery}</a></p>
 </div>
 </div>

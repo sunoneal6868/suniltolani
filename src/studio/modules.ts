@@ -10,8 +10,8 @@ export const MODULES: Module[] = [
     group: 'Halaman',
     hint: 'Teks di tiap bagian website',
     cards: [
-      page('home', 'Beranda', 'Nama dan foto utama'),
-      page('profile', 'Profil', 'Foto, sertifikasi, nilai'),
+      page('home', 'Beranda', 'Judul besar, kalimat pembuka, foto'),
+      page('profile', 'Profil', 'Bio, foto, sertifikasi'),
       page('page-fields', 'Fields', 'Bidang yang lo kerjakan'),
       page('page-media', 'Media', 'Judul daftar liputan'),
       page('headings', 'In Action & kalimat footer', 'Nyalakan In Action, kalimat penutup'),

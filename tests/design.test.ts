@@ -67,6 +67,6 @@ describe('long pages', () => {
     const shown = walk(home.fields.filter((f) => !(f.admin as { hidden?: boolean } | undefined)?.hidden)).map((f) => f.path).filter((p) => ['name', 'tagline', 'portrait', 'headline', 'intro'].includes(p))
     expect(shown.sort()).toEqual(['name', 'portrait', 'tagline'])
     const names = walk(home.fields).map((f) => f.path).filter((p) => !p.includes('.') && !['updatedAt', 'createdAt', 'globalType', '_status'].includes(p))
-    expect(names.sort()).toEqual(['actions', 'badge', 'band', 'headline', 'heroWord', 'intro', 'mirror', 'name', 'portrait', 'proof', 'roles', 'tagline'])
+    expect(names.sort()).toEqual(['actions', 'badge', 'band', 'headline', 'heroWord', 'intro', 'mirror', 'name', 'opening', 'portrait', 'proof', 'roles', 'tagline'])
   })
 })

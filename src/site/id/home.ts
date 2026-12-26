@@ -2,12 +2,7 @@ import type { HomeCopy } from '../home'
 
 /** The home page in Indonesian. Same order and parts as the English copy; *words* are italic. */
 export const HOME_ID: HomeCopy = {
-  hero: {
-    eyebrow: 'Sunil Tolani · The Clarity Architect',
-    title: 'Pelan dulu. *Lihat dengan jernih, lalu putuskan.*',
-    body: 'Saya mendampingi orang yang sedang berada di persimpangan dan founder yang menghadapi keputusan sulit. Bersama, kita melihat apa yang membentuk keputusan itu dan apa yang bisa Anda ubah berikutnya.',
-    primary: 'Temukan dukungan yang tepat',
-  },
+  hero: { primary: 'Temukan dukungan yang tepat' },
   situations: {
     heading: 'Mana yang *paling mirip dengan Anda?*',
     intro: 'Mulai saja dari apa yang sedang terjadi. Dari situ kita cari bentuk bantuan yang paling pas.',
@@ -57,11 +52,6 @@ export const HOME_ID: HomeCopy = {
     all: 'Semua buku, percakapan, dan usaha',
   },
   along: {
-    heading: 'Orang *di balik pikirannya*',
-    bio: [
-      'Lebih dari 25 tahun saya membangun software, sistem, dan bisnis. Seiring waktu, pertanyaan yang paling menarik perhatian saya bergeser dari bagaimana sebuah sistem berjalan menjadi kenapa orang-orang di dalamnya memutuskan seperti yang mereka lakukan.',
-      'Sekarang saya membantu orang melihat pola yang sudah tidak mereka sadari, mempertanyakan keyakinan yang menahan mereka, dan memilih langkah berikutnya dengan sadar. Saya melakukannya lewat coaching, buku, percakapan, dan Satori Triveka, perusahaan yang saya dirikan.',
-    ],
     stats: [
       { n: '25+', text: 'tahun, dari arsitektur software sampai ruang coaching' },
       { n: '4', text: 'buku, di antaranya *Gue Ogah Ribet* dan *Udah, Gini Aja!*' },
