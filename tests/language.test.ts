@@ -47,11 +47,11 @@ describe('the Indonesian pages', () => {
   })
 
   it('translate the Studio words they know, and show new ones as written', () => {
-    expect(home).toContain('Diliput oleh')
+    expect(journey).toContain('Diliput oleh')
     expect(home).toContain('Mari bicara')
     const changed = structuredClone(seedContent)
     changed.mediaPage.pressHeading = 'Featured in'
-    expect(inLanguage('id', renderHome)(changed)).toContain('Featured in')
+    expect(inLanguage('id', renderJourney)(changed)).toContain('Featured in')
   })
 
   it('quote testimonials in their own words', () => {

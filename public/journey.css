@@ -1,95 +1,104 @@
-/* My Journey: the home page's language (home.css) on one long road. A rail runs down the page with a
-   light travelling along it, each stop lights up as it comes into view, the 2013 turning point sits on
-   an ink panel, then what he brings and his certifications. All motion stops for prefers-reduced-motion. */
+/* My Journey, on the calm layer of the home page (home.css, then calm.css). One long road: the rail fills
+   as the reader moves down it, and each stop takes its own soft colour, from sage to rose.
+   2013 is the only date, on a sunrise. Nothing here moves on its own except the breath behind the portrait. */
 
-/* Hero: the portrait from the profile, with the years in a turning seal */
-.j-hero .v2-hero-photo img { object-position: 50% 35%; }
-.j-hero h1 { font-size: clamp(2.9rem, 5.6vw, 6rem); }
+/* First screen */
+.j-hero { padding: clamp(7rem, 13vh, 9rem) 0 clamp(3rem, 6vw, 5rem); }
+.home-calm .j-hero h1 { font-weight: 300; font-size: clamp(2.7rem, 5vw, 5rem); line-height: 1.04; }
 .j-nowrap { white-space: nowrap; }
-.j-years { position: absolute; z-index: 3; right: -2.25rem; top: -2.25rem; display: grid; place-content: center; text-align: center; width: clamp(7.5rem, 11vw, 9.5rem); aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: var(--paper); box-shadow: 0 1.25rem 2.5rem rgba(16, 15, 14, .25); }
-.j-years::before { content: ""; position: absolute; inset: .45rem; border: 1px dashed rgba(189, 167, 132, .6); border-radius: 50%; animation: v2-spin 30s linear infinite; }
-.j-years b { font: 400 clamp(2.4rem, 4vw, 3.3rem)/1 var(--display); letter-spacing: -.03em; color: var(--sand); }
-.j-years span { margin-top: .2rem; font: 600 .7rem var(--text); letter-spacing: .22em; text-transform: uppercase; }
+.j-hero .v2-hero-visual { justify-self: center; width: min(100%, 27rem); }
+.j-hero .v2-hero-visual::before { display: none; }
+.j-hero .c-breath { z-index: -1; opacity: .95; }
+.home-calm .j-hero .v2-hero-photo { border-radius: 2rem; background: none; box-shadow: var(--glass); }
+.home-calm .j-hero .v2-hero-photo img { object-position: 50% 35%; }
+.j-years { position: absolute; z-index: 3; left: -1.5rem; bottom: 1.75rem; display: flex; align-items: baseline; gap: .5rem; padding: .7rem 1.3rem .8rem; border-radius: 999px; border: 1px solid var(--glass-line); background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--glass); }
+.j-years b { font: 300 2.3rem/1 var(--display); color: var(--wine); }
+.j-years span { color: var(--mute); }
 
 /* The road */
-.j-road { padding: var(--gap) 0; background: var(--cream); }
-.j-steps { --num: 4.75rem; --rail: 3rem; position: relative; max-width: 68rem; margin: 0 auto; }
-/* the rail, and a light that runs down it */
-.j-steps::before { content: ""; position: absolute; top: .5rem; bottom: .5rem; left: calc(var(--num) + var(--rail) / 2); width: 1px; background: linear-gradient(var(--wine), var(--line-dark) 12%, var(--line-dark) 88%, var(--wine)); }
-.j-steps::after { content: ""; position: absolute; top: 0; left: calc(var(--num) + var(--rail) / 2 - 1px); width: 3px; height: 9rem; border-radius: 3px; background: linear-gradient(transparent, var(--wine), transparent); box-shadow: 0 0 1.25rem rgba(129, 37, 45, .45); animation: j-travel 11s cubic-bezier(.45, 0, .55, 1) infinite; }
-.j-step, .j-turn { position: relative; display: grid; grid-template-columns: var(--num) var(--rail) minmax(0, 1fr); align-items: start; padding: clamp(1.75rem, 3.5vw, 2.75rem) 0; }
-.j-step-photo { grid-template-columns: var(--num) var(--rail) minmax(0, 1fr) minmax(0, 17rem); column-gap: 0; }
-.j-n { grid-column: 1; grid-row: 1; margin-top: -.35rem; font: 300 clamp(2.6rem, 4.4vw, 3.7rem)/1 var(--display); color: transparent; -webkit-text-stroke: 1px var(--wine); transition: color .9s .3s; }
-.j-step.in .j-n { color: rgba(129, 37, 45, .12); }
-.j-node { grid-column: 2; grid-row: 1; justify-self: center; position: relative; z-index: 1; width: .95rem; height: .95rem; margin-top: .65rem; border: 1px solid var(--wine); border-radius: 50%; background: var(--cream); transition: background-color .6s .25s, box-shadow .6s .25s; }
-.j-step.in .j-node { background: var(--wine); box-shadow: 0 0 0 .4rem rgba(129, 37, 45, .12), 0 0 1.5rem rgba(129, 37, 45, .35); }
-.j-body { grid-column: 3; padding-right: clamp(0rem, 3vw, 2.5rem); }
-.j-body h3 { font-size: clamp(1.9rem, 3.2vw, 2.8rem); line-height: 1.02; letter-spacing: -.015em; margin-bottom: .8rem; }
-.j-body p { max-width: 40rem; font-size: 1.1rem; line-height: 1.65; color: var(--mute); }
+.j-road, .j-bring, .j-more, .j-certs { padding: var(--gap) 0; }
+.j-steps { --rail: 4rem; position: relative; max-width: 66rem; margin: 0 auto; }
+.j-steps::before, .j-steps::after { content: ""; position: absolute; top: 2rem; bottom: 2rem; left: calc(var(--rail) / 2 - 1px); width: 2px; border-radius: 2px; background: var(--line-dark); }
+.j-steps::after { background: linear-gradient(#8db79b, #8fb3da 28%, #e3b765 62%, #d08a86); transform-origin: top; }
+.j-step, .j-turn { position: relative; display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); padding: .7rem 0; }
+.j-step { --tone: var(--sage); --tone-bg: var(--sage-bg); }
+.j-step:nth-child(2), .j-step:nth-child(4) { --tone: var(--sky); --tone-bg: var(--sky-bg); }
+.j-step:nth-child(5), .j-step:nth-child(6) { --tone: var(--sun); --tone-bg: var(--sun-bg); }
+.j-step:nth-child(7), .j-step:nth-child(8) { --tone: var(--rose); --tone-bg: var(--rose-bg); }
+.j-node { grid-column: 1; grid-row: 1; z-index: 1; justify-self: center; width: 1rem; height: 1rem; margin-top: 2.6rem; border: 3px solid var(--paper); border-radius: 50%; background: var(--tone, var(--wine)); box-shadow: 0 0 0 1px var(--tone, var(--wine)); }
+.j-body, .j-photo { grid-column: 2; }
+.j-body { padding: clamp(1.5rem, 3vw, 2.4rem); border: 1px solid var(--glass-line); border-radius: 1.75rem; background: linear-gradient(155deg, var(--tone-bg), rgba(255, 255, 255, .5) 70%); box-shadow: var(--glass); }
+.j-body h3 { font-weight: 300; font-size: clamp(1.8rem, 2.8vw, 2.5rem); line-height: 1.08; margin-bottom: .7rem; }
+.j-body p { max-width: 42rem; font-size: 1.05rem; line-height: 1.65; color: var(--mute); }
 .j-body em { color: var(--ink); }
-.j-photo { grid-column: 4; position: relative; margin: .35rem 0 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--card); box-shadow: .9rem .9rem 0 var(--wine); }
-.j-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 35% 25%; transition: transform 1.2s var(--ease); }
-.j-step-photo:hover .j-photo img { transform: scale(1.04); }
-.j-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.25rem .8rem .7rem; background: linear-gradient(transparent, rgba(16, 15, 14, .8)); color: var(--paper); font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.j-step-photo { grid-template-columns: var(--rail) minmax(0, 1fr) minmax(0, 17rem); column-gap: 0; }
+.j-step-photo .j-body { border-radius: 1.75rem 0 0 1.75rem; border-right: 0; }
+.j-photo { grid-column: 3; grid-row: 1; position: relative; margin: 0; min-height: 100%; overflow: hidden; border-radius: 0 1.75rem 1.75rem 0; cursor: pointer; }
+.j-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 25%; filter: var(--bw); transition: filter var(--bw-ease) ease; }
+.j-photo:is(:hover, .in-colour) img { filter: none; }
+.j-photo figcaption { position: absolute; left: .8rem; bottom: .8rem; padding: .35rem .8rem; border-radius: 999px; background: rgba(255, 255, 255, .88); font-size: .82rem; }
 
-/* The turning point, on an ink panel across the road */
-.j-node-turn { width: 1.6rem; height: 1.6rem; margin-top: clamp(2rem, 4vw, 3rem); border: 0; background: var(--sand); rotate: 45deg; border-radius: .2rem; }
-.j-turn.in .j-node-turn { background: var(--sand); box-shadow: 0 0 0 .5rem rgba(189, 167, 132, .25), 0 0 2rem rgba(189, 167, 132, .6); }
-.j-turn-panel { grid-column: 1 / -1; grid-row: 1; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; margin-left: calc(var(--num) + var(--rail)); padding: clamp(2rem, 5vw, 4rem); background: var(--ink); color: var(--paper); }
-.j-turn-panel::before { content: ""; position: absolute; z-index: -1; width: 34rem; aspect-ratio: 1; left: -10rem; top: 50%; translate: 0 -50%; border-radius: 50%; background: radial-gradient(circle, rgba(129, 37, 45, .55), transparent 65%); animation: v2-breathe 7s ease-in-out infinite; }
-.j-turn-panel::after { content: ""; position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(rgba(243, 239, 229, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(243, 239, 229, .05) 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%); mask-image: linear-gradient(90deg, transparent, #000 60%); }
-.j-turn .j-turn-year { font: italic 300 clamp(4.5rem, 11vw, 9.5rem)/.9 var(--display); letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px var(--sand); }
-.j-turn h3 { font: 600 .8rem var(--text); letter-spacing: .2em; text-transform: uppercase; color: var(--sand); margin-bottom: 1rem; }
-.j-turn p { font: 400 clamp(1.35rem, 2.1vw, 1.8rem)/1.35 var(--display); color: var(--paper); }
-.j-turn { padding: clamp(1rem, 2vw, 1.5rem) 0; }
+/* 2013, on a sunrise */
+.j-node-turn { width: 1.6rem; height: 1.6rem; align-self: center; margin: 0; background: var(--wine); }
+.j-turn { padding: 1.5rem 0; }
+.j-turn-panel { grid-column: 2; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: clamp(2rem, 5vw, 4rem); border-radius: 2.25rem; border: 1px solid var(--glass-line); background: radial-gradient(90% 130% at 12% 110%, #f6c79f, transparent 62%), radial-gradient(80% 120% at 78% 120%, #f1c3c4, transparent 62%), linear-gradient(#e3ecf6, #fbf3e8); box-shadow: var(--glass); }
+.j-turn .j-turn-year { font: italic 400 clamp(4.5rem, 10vw, 9rem)/.9 var(--display); letter-spacing: -.04em; color: var(--wine); }
+.j-turn h3 { font: 500 .95rem var(--text); color: var(--wine); margin-bottom: .7rem; }
+.j-turn-panel div p { font: 300 clamp(1.3rem, 1.9vw, 1.65rem)/1.4 var(--display); color: var(--ink); }
 
-/* What I bring: four cards, each a list of tags */
-.j-bring { padding: var(--gap) 0; }
-.j-bring-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-.j-card { position: relative; overflow: hidden; padding: clamp(1.6rem, 3vw, 2.5rem); background: var(--card); border: 1px solid var(--line-dark); transition: border-color .3s, transform .5s var(--ease), box-shadow .5s var(--ease); }
-.j-card::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--wine); transform: scaleX(0); transform-origin: left; transition: transform 1s .3s var(--ease); }
-.j-card.in::after { transform: scaleX(1); }
-.j-card:hover { border-color: var(--wine); transform: translateY(-4px); box-shadow: 0 1.5rem 3rem rgba(16, 15, 14, .08); }
+/* What I bring, everything he made, certifications */
+.j-bring-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.j-card { padding: clamp(1.5rem, 2.8vw, 2.25rem); border: 1px solid var(--glass-line); border-radius: 1.75rem; background: linear-gradient(155deg, var(--tone-bg), rgba(255, 255, 255, .5) 70%); box-shadow: var(--glass); }
+.j-card:nth-child(1) { --tone: var(--sky); --tone-bg: var(--sky-bg); }
+.j-card:nth-child(2) { --tone: var(--sun); --tone-bg: var(--sun-bg); }
+.j-card:nth-child(3) { --tone: var(--sage); --tone-bg: var(--sage-bg); }
+.j-card:nth-child(4) { --tone: var(--rose); --tone-bg: var(--rose-bg); }
 .js .j-bring-grid [data-reveal], .js .j-cert-grid [data-reveal] { transition-delay: calc(var(--i, 0) * 110ms); }
-.j-card-icon { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1.4rem; border: 1px solid var(--wine); border-radius: 50%; color: var(--wine); background: var(--paper); }
-.j-icon { width: 1.4rem; height: 1.4rem; }
-.j-card h3 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.05; margin-bottom: 1.1rem; }
+.j-card-icon { display: block; margin-bottom: 1.1rem; color: var(--tone); }
+.j-icon { width: 1.9rem; height: 1.9rem; }
+.j-card h3 { font-weight: 300; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.08; margin-bottom: 1rem; }
 .j-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
-.j-tags li { padding: .4rem .85rem; border: 1px solid var(--line-dark); border-radius: 999px; font-size: .93rem; color: var(--mute); background: var(--paper); }
+.j-tags li { padding: .4rem .9rem; border-radius: 999px; font-size: .93rem; color: var(--mute); background: rgba(255, 255, 255, .7); }
+.j-more h3 { font: 600 .8rem var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--wine); margin-bottom: 1.1rem; }
+.j-books ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.j-lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 2.25rem; border-top: 1px solid var(--line-dark); scroll-margin-top: 5rem; }
+.j-more .v2-media ul { gap: .6rem; }
+.j-certs { padding-top: 0; }
+.j-cert-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+.j-cert { padding: 1.5rem; border: 1px solid var(--glass-line); border-radius: 1.4rem; background: var(--card); box-shadow: var(--glass); font: 300 clamp(1.25rem, 1.7vw, 1.5rem)/1.25 var(--display); }
+.journey-page .v2-close { padding-top: 0; }
 
-/* Certifications, on ink */
-.j-certs { padding: var(--gap) 0; background: var(--ink); color: var(--paper); }
-.j-certs .v2-index { color: var(--sand); }
-.j-certs h2 em { color: var(--sand); }
-.j-cert-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
-.j-cert { display: flex; flex-direction: column; gap: 1.5rem; min-height: 11rem; padding: 1.5rem; border: 1px solid var(--line); font: 400 clamp(1.3rem, 1.9vw, 1.65rem)/1.2 var(--display); transition: border-color .3s, background-color .3s; }
-.j-cert:hover { border-color: var(--sand); background: rgba(243, 239, 229, .04); }
-.j-seal { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--sand); border-radius: 50%; color: var(--sand); font-size: 1rem; animation: v2-spin 20s linear infinite; }
-
-@keyframes j-travel { 0% { top: 0; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { top: calc(100% - 9rem); opacity: 0; } }
+/* The rail fills with the reader, where the browser can tie it to the scroll; elsewhere it is simply full */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .j-steps { view-timeline: --road block; }
+    .j-steps::after { animation: j-fill linear both; animation-timeline: --road; animation-range: entry 45% exit 45%; }
+  }
+}
+@keyframes j-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
 @media (max-width: 1040px) {
-  .j-step-photo { grid-template-columns: var(--num) var(--rail) minmax(0, 1fr); }
-  .j-photo { grid-column: 3; max-width: 22rem; margin-top: 1.5rem; }
-  .j-turn-panel { grid-template-columns: 1fr; }
-  .j-cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .j-years { right: -1rem; }
+  .j-hero .v2-hero-visual { margin-top: 1rem; }
+  .j-step-photo { grid-template-columns: var(--rail) minmax(0, 1fr); }
+  .j-step-photo .j-body { border-radius: 1.75rem 1.75rem 0 0; border-right: 1px solid var(--glass-line); border-bottom: 0; }
+  .j-photo { grid-column: 2; grid-row: 2; min-height: 0; aspect-ratio: 3 / 2; border-radius: 0 0 1.75rem 1.75rem; }
+  .j-books ul, .j-cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .j-lists { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
-  .j-steps { --num: 0rem; --rail: 1.75rem; }
-  .j-n { grid-column: 3; grid-row: 1; margin: 0 0 .5rem; font-size: 2.2rem; }
-  .j-body { grid-row: 2; padding-right: 0; }
-  .j-node { grid-row: 1; margin-top: .9rem; }
-  .j-photo { grid-row: 3; max-width: none; margin-right: .9rem; }
-  .j-turn-panel { padding: 1.75rem 1.5rem; }
-  .j-bring-grid, .j-cert-grid { grid-template-columns: 1fr; }
-  .j-cert { min-height: 0; flex-direction: row; align-items: center; gap: 1rem; }
-  .j-years { right: -.5rem; top: -1.75rem; width: 6.5rem; }
-  .j-hero h1 { font-size: clamp(2.5rem, 10vw, 3.4rem); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .j-years::before, .j-steps::after, .j-turn-panel::before, .j-seal { animation: none !important; }
-  .j-steps::after { display: none; }
-  .j-n, .j-node, .j-card, .j-card::after, .j-photo img, .j-cert { transition: none; }
-  .j-card:hover { transform: none; }
+  .home-calm .j-hero h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
+  .j-hero .v2-hero-proof { flex-direction: row; gap: .2rem 1.1rem; }
+  .j-hero .v2-hero-visual { margin-right: 0; }
+  .home-calm .j-hero .v2-hero-photo { aspect-ratio: 1; }
+  .j-years { left: .9rem; bottom: .9rem; }
+  .j-years b { font-size: 1.8rem; }
+  .j-steps { --rail: 1.6rem; margin-left: -.5rem; }
+  .j-step, .j-turn { column-gap: .4rem; }
+  .j-node { margin-top: 1.9rem; width: .85rem; height: .85rem; }
+  .j-node-turn { width: 1.1rem; height: 1.1rem; margin: 0; }
+  .j-body { padding: 1.35rem; border-radius: 1.4rem; }
+  .j-turn-panel { grid-template-columns: 1fr; gap: 1rem; padding: 1.75rem 1.5rem; border-radius: 1.75rem; }
+  .j-turn .j-turn-year { font-size: 5rem; }
+  .j-bring-grid { grid-template-columns: 1fr; }
+  .j-cert { padding: 1.1rem; font-size: 1.15rem; }
 }

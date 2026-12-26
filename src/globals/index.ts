@@ -52,7 +52,7 @@ export const Profile = contentGlobal('Halaman', 'profile', 'Profil', [
   text('signoff', 'Kalimat penutup', 120),
   text('certifications', 'Sertifikasi', 200),
   photo('photo', 'Foto profil', true, softEdge),
-])
+], 'Foto tampil di homepage dan My Journey. Paragraf pembuka, nilai, dan sertifikasi dibaca mesin pencari dan asisten AI. Teks bio di homepage diatur di kode, bukan di sini.')
 
 export const FieldsPage = contentGlobal('Halaman', 'page-fields', 'Fields', [heading(), intro(), titled('items', 'Bidang', 'Bidang')])
 

@@ -10,7 +10,7 @@ if (window.matchMedia("(hover: hover)").matches && !window.matchMedia("(prefers-
 }
 
 /* Photos sit in black and white. On a touch screen a tap brings one back to colour, and a second tap (or a tap on another photo) returns it. */
-const BW_PHOTOS = ".v2-stage-photo, .v2-room figure, .v2-feature-moment, .v2-media-photo, .v2-about-photo";
+const BW_PHOTOS = ".j-photo, .v2-stage-photo, .v2-room figure, .v2-feature-moment, .v2-media-photo, .v2-about-photo";
 document.addEventListener("click", (e) => {
   const hit = e.target instanceof Element ? e.target.closest(BW_PHOTOS) : null;
   document.querySelectorAll(".in-colour").forEach((el) => { if (el !== hit) el.classList.remove("in-colour"); });
