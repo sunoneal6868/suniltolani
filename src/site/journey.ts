@@ -139,7 +139,7 @@ export function renderJourney(content: SiteContent): string {
   const before = j.before.length
   return `<!DOCTYPE html>
 ${toString(html`<html lang="${lang()}" data-whatsapp="${content.site.whatsapp}" class="home-v2 home-calm journey-page">
-${head(content, { title: j.title, description: j.description, path: JOURNEY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, `/${CALM_STYLES}`, '/journey.css?v=2'] })}
+${head(content, { title: j.title, description: j.description, path: JOURNEY_PATH, data: data(content), styles: [`/${HOME_STYLES}`, `/${CALM_STYLES}`, '/journey.css?v=3'] })}
 <body>
 ${header(content, JOURNEY_PATH)}
 <main id="main">

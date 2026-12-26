@@ -133,6 +133,9 @@
 .home-calm .v2-row b { color: var(--ink); }
 .home-calm .v2-row:is(:hover, :focus-visible) b { color: var(--wine); }
 
+/* the footer links to these lists, so they stop below the menu bar */
+.home-calm :is(#writing, #media, #ventures) { scroll-margin-top: 6.5rem; }
+
 /* The short home page: one book, two essays, one conversation, then who he is in one screen */
 .home-calm .s-shelf .v2-secondary { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: clamp(2.5rem, 5vw, 4rem); }
 .home-calm .s-shelf .v2-feature { grid-template-columns: minmax(0, .6fr) minmax(0, 1fr) minmax(0, .55fr); }
